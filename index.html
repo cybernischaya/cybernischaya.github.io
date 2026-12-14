@@ -145,6 +145,59 @@ footer li{margin-bottom:7px;word-break:break-word}
 .firstline{font-size:14.5px;line-height:1.5;color:#ffb4ad;background:rgba(255,59,48,.10);
   border-left:3px solid #ff3b30;border-radius:0 8px 8px 0;padding:10px 12px;margin:0 0 16px}
 .note a{color:#8fa9c9;text-decoration:underline}
+
+/* ================= preset 2: motion layer =================
+   Ideas taken from animmasterlib.dev (scroll progress, grid drift, hero parallax),
+   Aceternity UI (text generate effect, spotlight, card spotlight, sticky scroll,
+   container scroll) and skiper-ui.com (cursor trail). All plain CSS + a few
+   lines of JS, no framework and no build step.                          */
+
+.progress{position:fixed;left:0;top:0;height:2px;width:0;z-index:60;opacity:0;
+  background:linear-gradient(90deg,#22d3ee,#f5a524);transition:width .12s linear}
+html.anim .progress{opacity:1}
+
+/* scroll reveals (animmasterlib scroll animation, Aceternity container scroll) */
+html.anim .reveal{opacity:0;transform:translateY(22px);
+  transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+html.anim .reveal.in{opacity:1;transform:none}
+html.anim .contact.reveal{transform:translateY(26px) scale(.985)}
+html.anim .contact.reveal.in{transform:none}
+
+/* hero: word-by-word headline (Aceternity text generate effect) */
+html.anim .hero h1 .w{display:inline-block;opacity:0;transform:translateY(16px);
+  transition:opacity .55s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+html.anim .hero h1.words-in .w{opacity:1;transform:none}
+
+/* hero: slow grid drift (animmasterlib grid animation) + pointer glow (Aceternity spotlight) */
+html.anim .hero::after{animation:gridDrift 28s linear infinite}
+@keyframes gridDrift{from{background-position:0 0,0 0}to{background-position:44px 44px,44px 44px}}
+.spot{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity .4s ease;
+  background:radial-gradient(420px 420px at var(--sx,50%) var(--sy,0%),rgba(34,211,238,.10),transparent 70%)}
+html.anim .spot{opacity:1}
+
+/* cards: pointer spotlight (Aceternity card spotlight) */
+html.anim .card{position:relative;overflow:hidden}
+html.anim .card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
+  background:radial-gradient(240px 240px at var(--mx,50%) var(--my,50%),rgba(34,211,238,.16),transparent 72%);
+  transition:opacity .25s ease}
+html.anim .card:hover::after{opacity:1}
+
+/* sticky section headings (Aceternity sticky scroll) */
+html.anim #after h2,html.anim #rules h2{position:sticky;top:62px;z-index:5;padding:6px 0 10px;
+  background:linear-gradient(#070c15 78%,rgba(7,12,21,0))}
+
+/* cursor trail (skiper-ui image cursor trail, reduced to soft dots) */
+.trail{position:fixed;left:0;top:0;width:7px;height:7px;border-radius:50%;background:#22d3ee;
+  pointer-events:none;z-index:70;opacity:0;will-change:transform}
+
+@media(prefers-reduced-motion:reduce){
+  html.anim .reveal{opacity:1!important;transform:none!important;transition:none!important}
+  html.anim .hero h1 .w{opacity:1!important;transform:none!important;transition:none!important}
+  html.anim .hero::after{animation:none!important}
+  html.anim .card::after,.spot,.trail{display:none!important}
+  html.anim #after h2,html.anim #rules h2{position:static;background:none}
+}
+
 </style>
 </head>
 <body>
@@ -509,6 +562,98 @@ footer li{margin-bottom:7px;word-break:break-word}
       })
       .catch(function(){show(errs,true);})
       .then(function(){btn.disabled=false;});
+  });
+})();
+</script>
+
+<script>
+(function(){
+  var root=document.documentElement;
+  var mq=window.matchMedia?window.matchMedia('(prefers-reduced-motion: reduce)'):null;
+  if(mq&&mq.matches){return;}                 /* reduced motion: page behaves exactly like preset 1 */
+  root.classList.add('anim');
+
+  var bar=document.createElement('div'); bar.className='progress'; document.body.appendChild(bar);
+  var spot=document.createElement('div'); spot.className='spot'; document.body.appendChild(spot);
+
+  /* headline, word by word */
+  function splitWords(el){
+    var nodes=[].slice.call(el.childNodes), out=document.createDocumentFragment(), i=0;
+    nodes.forEach(function(n){
+      if(n.nodeType===3){
+        n.textContent.split(/(\s+)/).forEach(function(part){
+          if(!part){return;}
+          if(/^\s+$/.test(part)){out.appendChild(document.createTextNode(' '));return;}
+          var sp=document.createElement('span'); sp.className='w'; sp.textContent=part;
+          sp.style.transitionDelay=(i++*45)+'ms'; out.appendChild(sp);
+        });
+      }else{out.appendChild(n);}
+    });
+    el.innerHTML=''; el.appendChild(out);
+  }
+  var heads=[].slice.call(document.querySelectorAll('.hero h1'));
+  heads.forEach(splitWords);
+  setTimeout(function(){heads.forEach(function(h){h.classList.add('words-in');});},80);
+
+  /* reveals */
+  var targets=[];
+  Array.prototype.forEach.call(document.querySelectorAll('section > .wrap > *'),function(el){targets.push(el);});
+  Array.prototype.forEach.call(document.querySelectorAll('.card, ol.steps > li, ul.rules > li'),function(el){targets.push(el);});
+  targets.forEach(function(el){el.classList.add('reveal');});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+    },{rootMargin:'0px 0px -8% 0px',threshold:0.06});
+    targets.forEach(function(el){io.observe(el);});
+  }else{targets.forEach(function(el){el.classList.add('in');});}
+
+  /* cursor trail, desktop only */
+  var fine=window.matchMedia&&window.matchMedia('(pointer:fine)').matches;
+  var dots=[],N=6;
+  if(fine){
+    for(var i=0;i<N;i++){
+      var d=document.createElement('div'); d.className='trail';
+      d.style.opacity=(0.26*(1-i/N)).toFixed(2); document.body.appendChild(d); dots.push({el:d,x:0,y:0});
+    }
+  }
+
+  /* one animation loop for parallax, spotlight, trail and progress */
+  var hero=document.querySelector('.hero'), px=0, py=0, tx=0, ty=0, mx=0, my=0, active=false, lastMove=0;
+  function loop(){
+    var y=window.scrollY||window.pageYOffset||0;
+    if(hero&&y<1200){hero.style.setProperty('--px',Math.min(y*0.10,80).toFixed(1)+'px');}
+    var doc=document.documentElement, max=doc.scrollHeight-doc.clientHeight;
+    bar.style.width=(max>0?(y/max)*100:0)+'%';
+    px+=(mx-px)*0.18; py+=(my-py)*0.18;
+    spot.style.setProperty('--sx',px.toFixed(0)+'px'); spot.style.setProperty('--sy',py.toFixed(0)+'px');
+    var lx=mx, ly=my;
+    for(var i=0;i<dots.length;i++){
+      var d=dots[i]; d.x+=(lx-d.x)*0.32; d.y+=(ly-d.y)*0.32;
+      d.el.style.transform='translate('+(d.x-3.5).toFixed(1)+'px,'+(d.y-3.5).toFixed(1)+'px)';
+      lx=d.x; ly=d.y;
+    }
+    if(Date.now()-lastMove<450){requestAnimationFrame(loop);}else{active=false;}
+  }
+  function kick(){
+    lastMove=Date.now();
+    if(!active){active=true;requestAnimationFrame(loop);}
+  }
+  window.addEventListener('pointermove',function(e){
+    mx=e.clientX; my=e.clientY;
+    if(px===0&&py===0){px=mx;py=my;}
+    kick();
+  },{passive:true});
+  window.addEventListener('scroll',kick,{passive:true});
+  window.addEventListener('resize',kick,{passive:true});
+  kick();
+
+  /* card spotlight follows the pointer inside each card */
+  Array.prototype.forEach.call(document.querySelectorAll('.card'),function(card){
+    card.addEventListener('pointermove',function(e){
+      var r=card.getBoundingClientRect();
+      card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');
+      card.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%');
+    },{passive:true});
   });
 })();
 </script>
