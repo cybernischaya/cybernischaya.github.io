@@ -138,6 +138,13 @@ footer li{margin-bottom:7px;word-break:break-word}
 
 
 .hint{font-size:13.5px;color:#8fa9c9;margin:0}
+
+.warn{font-size:14px;line-height:1.5;color:#f3d9a4;background:rgba(245,165,36,.10);
+  border-left:3px solid #f5a524;border-radius:0 8px 8px 0;padding:10px 12px;margin:2px 0 0}
+.warn b{color:#ffd08a}
+.firstline{font-size:14.5px;line-height:1.5;color:#ffb4ad;background:rgba(255,59,48,.10);
+  border-left:3px solid #ff3b30;border-radius:0 8px 8px 0;padding:10px 12px;margin:0 0 16px}
+.note a{color:#8fa9c9;text-decoration:underline}
 </style>
 </head>
 <body>
@@ -388,6 +395,9 @@ footer li{margin-bottom:7px;word-break:break-word}
       <p class="hi">कोई मैसेज अजीब लगा, कोई ठगी हो गई, या मदद चाहिए? नीचे छोटा फ़ॉर्म भर दें, हम जवाब देंगे। यह सब मुफ़्त है, NCG किसी से पैसा नहीं लेता।</p>
       <p class="en">Something looked odd, money is gone, or you need help? Fill the short form below and we will reply. This is free, NCG does not charge anyone.</p>
 
+      <p class="firstline hi">पैसा कट गया है? पहले अपने बैंक को बताएँ और 1930 पर कॉल करें। यह फ़ॉर्म उसके बाद NCG तक पहुँचने के लिए है।</p>
+      <p class="firstline en">Money already gone? Tell your bank and call 1930 first. Use this form only to reach NCG after that.</p>
+
       <form id="ncg-form" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="6cb97ab9-712b-46ad-b622-91a57ad12d48">
         <input type="hidden" name="subject" value="NCG website: new message">
@@ -408,6 +418,8 @@ footer li{margin-bottom:7px;word-break:break-word}
         </div>
         <p class="hint hi">ईमेल या फ़ोन, कम से कम एक भर दें, ताकि हम जवाब दे सकें।</p>
         <p class="hint en">Fill at least one of email or phone, so we can reply.</p>
+        <p class="warn hi"><b>ध्यान दें:</b> यहाँ सिर्फ़ छोटा-सा सारांश लिखें। OTP, PIN, पासवर्ड, कार्ड नंबर, खाता संख्या या कोई पहचान संख्या कभी न लिखें।</p>
+        <p class="warn en"><b>Please note:</b> write only a brief summary here. Never enter an OTP, PIN, password, card number, account number or any ID number.</p>
         <div class="field">
           <label for="f-msg"><span class="hi">क्या दिक्कत है? छोटे में लिखें</span><span class="en">What is the problem? A short description</span></label>
           <textarea id="f-msg" name="message" required maxlength="3000"></textarea>
@@ -426,8 +438,8 @@ footer li{margin-bottom:7px;word-break:break-word}
         <span><span class="hi">Instagram पर मैसेज करें</span><span class="en">Message us on Instagram</span><small>@cybernischaya</small></span>
       </a>
 
-      <p class="note hi">आपका नाम, नंबर या ईमेल और आपका मैसेज सिर्फ़ NCG के पास जाता है। यह पेज जानकारी के लिए है, कोई सरकारी वेबसाइट नहीं है और कानूनी सलाह नहीं देता।</p>
-      <p class="note en">Your name, phone or email and your message go only to NCG. This page is for awareness. It is not a government website and does not give legal advice.</p>
+      <p class="note hi">आपका मैसेज Web3Forms के ज़रिए भेजा जाता है, जो उसे प्रोसेस करके NCG के ईमेल पर पहुँचाता है (<a href="https://web3forms.com/privacy" rel="noopener" target="_blank">Web3Forms की privacy policy</a>)। यह पेज जानकारी के लिए है, कोई सरकारी वेबसाइट नहीं है और कानूनी सलाह नहीं देता।</p>
+      <p class="note en">Your message is delivered through Web3Forms, which processes it and passes it to NCG (<a href="https://web3forms.com/privacy" rel="noopener" target="_blank">Web3Forms privacy policy</a>). This page is for awareness. It is not a government website and does not give legal advice.</p>
     </div>
   </div>
 </section>
