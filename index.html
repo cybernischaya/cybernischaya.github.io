@@ -136,6 +136,8 @@ footer li{margin-bottom:7px;word-break:break-word}
 .formmsg.ok{background:rgba(16,185,129,.12);border:1px solid #10704f;color:#a7f3d0}
 .formmsg.err{background:rgba(255,59,48,.12);border:1px solid #5b2020;color:#ffb4ad}
 
+
+.hint{font-size:13.5px;color:#8fa9c9;margin:0}
 </style>
 </head>
 <body>
@@ -397,9 +399,15 @@ footer li{margin-bottom:7px;word-break:break-word}
           <input id="f-name" name="name" type="text" required autocomplete="name" maxlength="80">
         </div>
         <div class="field">
-          <label for="f-contact"><span class="hi">फ़ोन या ईमेल, जवाब देने के लिए</span><span class="en">Phone or email, so we can reply</span></label>
-          <input id="f-contact" name="contact" type="text" required autocomplete="tel" maxlength="120">
+          <label for="f-email"><span class="hi">ईमेल (जवाब पाने के लिए, ज़रूरी नहीं)</span><span class="en">Email (for our reply, optional)</span></label>
+          <input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com">
         </div>
+        <div class="field">
+          <label for="f-phone"><span class="hi">फ़ोन नंबर (जवाब पाने के लिए, ज़रूरी नहीं)</span><span class="en">Phone number (for our reply, optional)</span></label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="+91 ...">
+        </div>
+        <p class="hint hi">ईमेल या फ़ोन, कम से कम एक भर दें, ताकि हम जवाब दे सकें।</p>
+        <p class="hint en">Fill at least one of email or phone, so we can reply.</p>
         <div class="field">
           <label for="f-msg"><span class="hi">क्या दिक्कत है? छोटे में लिखें</span><span class="en">What is the problem? A short description</span></label>
           <textarea id="f-msg" name="message" required maxlength="3000"></textarea>
@@ -473,11 +481,16 @@ footer li{margin-bottom:7px;word-break:break-word}
     e.preventDefault();
     show(oks,false); show(errs,false);
     var name=f.querySelector('[name=name]').value.trim();
-    var contact=f.querySelector('[name=contact]').value.trim();
+    var email=f.querySelector('[name=email]').value.trim();
+    var phone=f.querySelector('[name=phone]').value.trim();
     var msg=f.querySelector('[name=message]').value.trim();
-    if(!name||!contact||!msg){show(errs,true);return;}
+    if(!name||!msg||(!email&&!phone)){show(errs,true);return;}
+    var fd=new FormData(f);
+    // drop empty optional fields so Web3Forms does not validate a blank email
+    if(!email){fd.delete('email');}
+    if(!phone){fd.delete('phone');}
     btn.disabled=true;
-    fetch('https://api.web3forms.com/submit',{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
+    fetch('https://api.web3forms.com/submit',{method:'POST',body:fd,headers:{'Accept':'application/json'}})
       .then(function(r){return r.json();})
       .then(function(j){
         if(j&&j.success){f.reset();show(oks,true);}else{show(errs,true);}
