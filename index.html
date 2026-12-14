@@ -120,6 +120,22 @@ footer li{margin-bottom:7px;word-break:break-word}
 .insta svg{flex:0 0 auto}
 .insta small{display:block;font-weight:600;font-size:12.5px;opacity:.9;letter-spacing:.3px}
 
+
+/* contact form */
+.contact form{display:grid;gap:12px;margin:4px 0 0;max-width:560px}
+.field{display:grid;gap:6px}
+.field label{font-size:14px;color:#9db2cd;font-weight:600}
+.field input,.field textarea{font:inherit;font-size:16px;color:#e6edf7;background:#08121e;
+  border:1px solid #24405f;border-radius:10px;padding:12px 14px;width:100%;max-width:100%}
+.field input:focus,.field textarea:focus{outline:2px solid #22d3ee;outline-offset:1px;border-color:#22d3ee}
+.field textarea{min-height:118px;resize:vertical}
+.btn-send{background:#22d3ee;color:#04121b;border:0;font-weight:800;font-size:16.5px;
+  padding:14px 18px;border-radius:10px;cursor:pointer;justify-self:start}
+.btn-send:disabled{opacity:.6;cursor:progress}
+.formmsg{display:none;font-size:15px;margin:0;padding:12px 14px;border-radius:10px}
+.formmsg.ok{background:rgba(16,185,129,.12);border:1px solid #10704f;color:#a7f3d0}
+.formmsg.err{background:rgba(255,59,48,.12);border:1px solid #5b2020;color:#ffb4ad}
+
 </style>
 </head>
 <body>
@@ -367,16 +383,43 @@ footer li{margin-bottom:7px;word-break:break-word}
     <div class="contact">
       <h2 class="hi">NCG से बात करें</h2>
       <h2 class="en">Talk to NCG</h2>
-      <p class="hi">कोई शक है, कोई मैसेज अजीब लगा, या मदद चाहिए? Instagram पर मैसेज कर दें, हम वहीं जवाब देंगे। यह सब मुफ़्त है, NCG किसी से पैसा नहीं लेता।</p>
-      <p class="en">Not sure about a message, a call or an app? Message us on Instagram and we will reply there. This is free, NCG does not charge anyone.</p>
+      <p class="hi">कोई मैसेज अजीब लगा, कोई ठगी हो गई, या मदद चाहिए? नीचे छोटा फ़ॉर्म भर दें, हम जवाब देंगे। यह सब मुफ़्त है, NCG किसी से पैसा नहीं लेता।</p>
+      <p class="en">Something looked odd, money is gone, or you need help? Fill the short form below and we will reply. This is free, NCG does not charge anyone.</p>
+
+      <form id="ncg-form" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="6cb97ab9-712b-46ad-b622-91a57ad12d48">
+        <input type="hidden" name="subject" value="NCG website: new message">
+        <input type="hidden" name="from_name" value="NCG website">
+        <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+
+        <div class="field">
+          <label for="f-name"><span class="hi">आपका नाम</span><span class="en">Your name</span></label>
+          <input id="f-name" name="name" type="text" required autocomplete="name" maxlength="80">
+        </div>
+        <div class="field">
+          <label for="f-contact"><span class="hi">फ़ोन या ईमेल, जवाब देने के लिए</span><span class="en">Phone or email, so we can reply</span></label>
+          <input id="f-contact" name="contact" type="text" required autocomplete="tel" maxlength="120">
+        </div>
+        <div class="field">
+          <label for="f-msg"><span class="hi">क्या दिक्कत है? छोटे में लिखें</span><span class="en">What is the problem? A short description</span></label>
+          <textarea id="f-msg" name="message" required maxlength="3000"></textarea>
+        </div>
+
+        <button class="btn-send" type="submit"><span class="hi">भेजें</span><span class="en">Send</span></button>
+
+        <p class="formmsg ok hi" role="status">धन्यवाद, आपका मैसेज पहुँच गया। हम जवाब देंगे।</p>
+        <p class="formmsg ok en" role="status">Thank you, your message has reached us. We will reply.</p>
+        <p class="formmsg err hi" role="alert">मैसेज नहीं गया। इंटरनेट जाँच कर फिर भेजें, या Instagram पर मैसेज करें।</p>
+        <p class="formmsg err en" role="alert">Could not send. Check your internet and try again, or message us on Instagram.</p>
+      </form>
 
       <a class="insta" href="https://www.instagram.com/cybernischaya/" rel="noopener" target="_blank">
         <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
         <span><span class="hi">Instagram पर मैसेज करें</span><span class="en">Message us on Instagram</span><small>@cybernischaya</small></span>
       </a>
 
-      <p class="note hi">यह पेज जानकारी के लिए है। यह कोई सरकारी वेबसाइट नहीं है और कानूनी सलाह नहीं देता।</p>
-      <p class="note en">This page is for awareness. It is not a government website and does not give legal advice.</p>
+      <p class="note hi">आपका नाम, नंबर या ईमेल और आपका मैसेज सिर्फ़ NCG के पास जाता है। यह पेज जानकारी के लिए है, कोई सरकारी वेबसाइट नहीं है और कानूनी सलाह नहीं देता।</p>
+      <p class="note en">Your name, phone or email and your message go only to NCG. This page is for awareness. It is not a government website and does not give legal advice.</p>
     </div>
   </div>
 </section>
@@ -416,6 +459,32 @@ footer li{margin-bottom:7px;word-break:break-word}
   set(saved,false);
   hi.addEventListener('click',function(){set('hi',true)});
   en.addEventListener('click',function(){set('en',true)});
+})();
+</script>
+
+<script>
+(function(){
+  var f=document.getElementById('ncg-form'); if(!f) return;
+  var btn=f.querySelector('.btn-send');
+  var oks=f.querySelectorAll('.formmsg.ok'), errs=f.querySelectorAll('.formmsg.err');
+  function show(list,on){for(var i=0;i<list.length;i++){list[i].style.display=on?'block':'none'}}
+  show(oks,false); show(errs,false);
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    show(oks,false); show(errs,false);
+    var name=f.querySelector('[name=name]').value.trim();
+    var contact=f.querySelector('[name=contact]').value.trim();
+    var msg=f.querySelector('[name=message]').value.trim();
+    if(!name||!contact||!msg){show(errs,true);return;}
+    btn.disabled=true;
+    fetch('https://api.web3forms.com/submit',{method:'POST',body:new FormData(f),headers:{'Accept':'application/json'}})
+      .then(function(r){return r.json();})
+      .then(function(j){
+        if(j&&j.success){f.reset();show(oks,true);}else{show(errs,true);}
+      })
+      .catch(function(){show(errs,true);})
+      .then(function(){btn.disabled=false;});
+  });
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "68feb03530f74923aec0c97e09d2aa3e"}'></script><!-- End Cloudflare Web Analytics -->
