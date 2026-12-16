@@ -365,6 +365,9 @@
 
   --ncg-link: #7DE9FF;
   --ncg-link-hover: #B4F4FF;
+  /* the older per-control focus rules use the blue primitive; in dark it must be
+     the accent, or a ring on a card drops under 3:1 */
+  --ncg-blue-700: #35E5FF;
   --ncg-accent: #35E5FF;
   --ncg-accent-ink: #35E5FF;
 

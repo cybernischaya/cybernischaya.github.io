@@ -875,3 +875,50 @@ html:not(.js-ui) .train__signs, html:not(.js-ui) .train__foot { display: none; }
 .ncg-ui .ncg-btn--urgent:hover { background: #A81F1F !important; }
 .ncg-ui .ncg-btn--secondary { background: transparent !important; color: var(--ncg-text) !important; border: 1px solid var(--ncg-border-strong) !important; }
 .ncg-ui .ncg-btn--secondary:hover { border-color: var(--ncg-accent) !important; color: var(--ncg-accent) !important; }
+
+/* ---------- Dark-theme finish: focus ring, glass cards, pill eyebrow ---------- */
+.ncg-ui :focus-visible { outline: 3px solid var(--ncg-accent); outline-offset: 2px; }
+
+/* Glass cards: themed surface, 1px luminous border, soft inner highlight, low
+   shadow. Opaque enough that body text always sits on a known colour. */
+.ncg-ui .ncg-card,
+.ncg-ui .quick,
+.ncg-ui .scam-card,
+.ncg-ui .help-item {
+  background: linear-gradient(180deg, rgba(16, 32, 56, 0.96), rgba(9, 22, 42, 0.96));
+  border: 1px solid var(--ncg-border);
+  box-shadow: inset 0 1px 0 rgba(160, 230, 255, 0.10), 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+/* Pill eyebrow with a dot, as in the reference headers. */
+.ncg-ui .eyebrow {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--ncg-border); border-radius: 999px;
+  background: rgba(0, 200, 255, 0.08);
+  color: var(--ncg-accent);
+  font-size: var(--ncg-fs-100); letter-spacing: 0.08em; text-transform: uppercase;
+}
+.ncg-ui .eyebrow::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--ncg-accent); box-shadow: 0 0 8px var(--ncg-accent); flex: 0 0 6px;
+}
+
+/* One word of the headline carries the blue-to-cyan gradient. Both stops are
+   light enough on the navy ground to clear the text floor on their own. */
+.ncg-ui .grad {
+  background: linear-gradient(90deg, #7DE9FF 0%, #3FA9FF 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* the filled emergency button needs a ring that reads against its own red */
+.ncg-ui .ncg-btn--urgent:focus-visible { outline-color: #FFFFFF; }
+
+/* focus rings: explicit colours for the two cases a token could not reach */
+.ncg-ui .ncg-btn--danger:focus-visible, .ncg-ui .ncg-btn--urgent:focus-visible, .ncg-ui .callbar .ncg-btn:focus-visible { outline-color: #FFFFFF !important; }
+.ncg-ui summary:focus-visible, .ncg-ui .quick summary:focus-visible { outline-color: var(--ncg-accent) !important; }
+
+/* the in-card danger button is the same deliberate red as the hero call button,
+   not a pastel: white text and a white focus ring both clear the floor on it */
+.ncg-ui .ncg-btn--danger { background: #C62828 !important; color: #FFFFFF !important; border-color: #C62828 !important; }
+.ncg-ui .ncg-btn--danger:hover { background: #A81F1F !important; }
