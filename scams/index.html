@@ -22,6 +22,7 @@
 <link rel="stylesheet" href="/assets/tokens.css">
 <link rel="stylesheet" href="/assets/base.css">
 <link rel="stylesheet" href="/assets/components.css">
+<script>document.documentElement.classList.add("js-ui");</script>
 </head>
 <body class="ncg-ui" id="top">
 
@@ -51,6 +52,7 @@
       <ul class="site-nav__list">
         <li><a class="site-nav__link" href="/"><span class="hi">होम</span><span class="en">Home</span></a></li>
         <li><a class="site-nav__link" href="/scams/" aria-current="page"><span class="hi">सुरक्षा सीखें</span><span class="en">Learn safety</span></a></li>
+        <li><a class="site-nav__link" href="/quiz/"><span class="hi">क्विज़</span><span class="en">Quiz</span></a></li>
         <li><a class="site-nav__link" href="/if-scammed/"><span class="hi">ठगी हो गई</span><span class="en">If scammed</span></a></li>
         <li><a class="site-nav__link" href="/help/"><span class="hi">आधिकारिक मदद</span><span class="en">Official help</span></a></li>
         <li><a class="site-nav__link" href="/about/"><span class="hi">NCG के बारे में</span><span class="en">About</span></a></li>
@@ -73,57 +75,81 @@
       <h1><span class="hi">साइबर ठगी के प्रकार और बचाव</span><span class="en">Scam types and how to stay out of them</span></h1>
       <p class="lead-lg"><span class="hi">हर ठगी एक ही चीज़ माँगती है: OTP, PIN, पैसे भेजना, या फ़ोन में रिमोट एक्सेस। जहाँ यह माँगा जाए, वहीं रुक जाएँ। नीचे हर ठगी का अलग पेज है: पहचान, बचाव और ठगी हो जाने पर क्या करें।</span><span class="en">Almost every scam wants one of four things: an OTP, a PIN, money sent to someone, or remote access to your phone. Stop the moment you are asked. Each scam below has its own page: the warning signs, how to stay out of it, and what to do if it already happened.</span></p>
     </div>
-    <div class="card-grid">
-      <article class="ncg-card scam-card">
+    </div>
+    <form class="filters" id="scam-filters" role="search" aria-label="Scam pages">
+      <div class="filters__search">
+        <label class="filters__label" for="scam-q"><span class="hi">पेज खोजें</span><span class="en">Search the pages</span></label>
+        <input class="filters__input" id="scam-q" type="search" name="q" autocomplete="off" placeholder="OTP, नौकरी, लोन, डिलीवरी …">
+      </div>
+      <fieldset class="filters__group">
+        <legend><span class="hi">क्या माँगा जाता है</span><span class="en">What the scam asks for</span></legend>
+        <div class="chips"><button class="chip" type="button" data-filter="needs" data-value="otp-pin" aria-pressed="false"><span class="hi">OTP या PIN</span><span class="en">OTP or PIN</span></button><button class="chip" type="button" data-filter="needs" data-value="money" aria-pressed="false"><span class="hi">पैसा</span><span class="en">Money</span></button><button class="chip" type="button" data-filter="needs" data-value="access" aria-pressed="false"><span class="hi">फ़ोन का रिमोट एक्सेस</span><span class="en">Remote access</span></button><button class="chip" type="button" data-filter="needs" data-value="info" aria-pressed="false"><span class="hi">निजी जानकारी</span><span class="en">Personal details</span></button></div>
+      </fieldset>
+      <fieldset class="filters__group">
+        <legend><span class="hi">किसके लिए सबसे उपयोगी</span><span class="en">Most useful for</span></legend>
+        <div class="chips"><button class="chip" type="button" data-filter="who" data-value="everyone" aria-pressed="false"><span class="hi">हर कोई</span><span class="en">Everyone</span></button><button class="chip" type="button" data-filter="who" data-value="students" aria-pressed="false"><span class="hi">छात्र और नौकरी खोजने वाले</span><span class="en">Students and job seekers</span></button><button class="chip" type="button" data-filter="who" data-value="families" aria-pressed="false"><span class="hi">परिवार और बुज़ुर्ग</span><span class="en">Families and older people</span></button><button class="chip" type="button" data-filter="who" data-value="women" aria-pressed="false"><span class="hi">महिलाएँ</span><span class="en">Women</span></button><button class="chip" type="button" data-filter="who" data-value="investors" aria-pressed="false"><span class="hi">निवेशक</span><span class="en">Investors</span></button><button class="chip" type="button" data-filter="who" data-value="shoppers" aria-pressed="false"><span class="hi">ऑनलाइन खरीदारी करने वाले</span><span class="en">Online shoppers</span></button></div>
+      </fieldset>
+      <div class="filters__foot">
+        <p class="filters__status" id="scam-status" role="status" aria-live="polite"><span class="hi">12 पेज</span><span class="en">12 pages</span></p>
+        <button class="ncg-btn ncg-btn--ghost" type="button" data-reset><span class="hi">सब हटाएँ</span><span class="en">Clear all</span></button>
+      </div>
+    </form>
+    <div class="card-grid" id="scam-cards">
+      <article class="ncg-card scam-card" data-needs="otp-pin money" data-who="everyone">
         <h2 class="scam-card__title"><a href="/scams/upi-otp/"><span class="hi">UPI / OTP ठगी</span><span class="en">UPI / OTP fraud</span></a></h2>
         <p class="scam-card__what"><span class="hi">कोई आपसे पैसे भेजने के बहाने QR स्कैन करने, UPI PIN डालने या OTP बताने को कहता है।</span><span class="en">Someone asks you to scan a QR code, enter your UPI PIN or share an OTP in order to send you money.</span></p>
       </article>
-      <article class="ncg-card scam-card">
+      <article class="ncg-card scam-card" data-needs="otp-pin info" data-who="everyone">
         <h2 class="scam-card__title"><a href="/scams/phishing/"><span class="hi">नकली लिंक / फ़िशिंग</span><span class="en">Fake links / phishing</span></a></h2>
         <p class="scam-card__what"><span class="hi">बैंक, डिलीवरी कंपनी, सरकारी दफ़्तर या जानी-पहचानी सेवा जैसा दिखने वाला लिंक, जो लॉगिन, OTP या छोटा-सा शुल्क माँगता है।</span><span class="en">A link that looks like your bank, a delivery company, a government office or a service you use, asking you to log in, enter an OTP or pay a small fee.</span></p>
       </article>
-      <article class="ncg-card scam-card">
+      <article class="ncg-card scam-card" data-needs="money info" data-who="students">
         <h2 class="scam-card__title"><a href="/scams/job/"><span class="hi">नकली नौकरी / पार्ट-टाइम ऑफ़र</span><span class="en">Fake job / part-time offer</span></a></h2>
         <p class="scam-card__what"><span class="hi">WhatsApp या Telegram पर "घर से काम, रोज़ ₹2,000" जैसे ऑफ़र।</span><span class="en">"Work from home, ₹2,000 a day" offers on WhatsApp or Telegram.</span></p>
       </article>
-      <article class="ncg-card scam-card">
+      <article class="ncg-card scam-card" data-needs="money access info" data-who="students families">
         <h2 class="scam-card__title"><a href="/scams/loan-app/"><span class="hi">लोन ऐप का जाल</span><span class="en">Loan app trap</span></a></h2>
         <p class="scam-card__what"><span class="hi">इंस्टेंट लोन देने का दावा करने वाला ऐप जल्दी पैसा देता है, फिर संपर्क, फ़ोटो और गैलरी तक पहुँच लेकर ब्लैकमेल करता है और ब्याज के नाम पर बहुत ज़्यादा वसूली करता है।</span><span class="en">An app that claims to give instant loans lends quickly, then takes your contacts, photos and gallery to blackmail you, and demands far more than you borrowed in the name of interest.</span></p>
       </article>
-      <article class="ncg-card scam-card">
+      <article class="ncg-card scam-card" data-needs="money otp-pin" data-who="families">
         <h2 class="scam-card__title"><a href="/scams/lottery-kyc/"><span class="hi">लॉटरी / इनाम / KYC</span><span class="en">Lottery / prize / KYC</span></a></h2>
         <p class="scam-card__what"><span class="hi">"आपने ₹25 लाख जीते हैं", "बिजली बिल आज भरो वरना कनेक्शन कट जाएगा", "KYC अपडेट करो": ऐसे मैसेज लालच या डर पर चलते हैं और एक छोटा-सा शुल्क या OTP माँगते हैं।</span><span class="en">"You have won ₹25 lakh", "pay your electricity bill today or the connection is cut", "update your KYC": messages like these run on greed or fear and end up asking for a small fee or an OTP.</span></p>
       </article>
-      <article class="ncg-card scam-card">
+      <article class="ncg-card scam-card" data-needs="money" data-who="women students">
         <h2 class="scam-card__title"><a href="/scams/sextortion/"><span class="hi">सेक्सटॉर्शन / नकली फ़ोटो</span><span class="en">Sextortion / morphed photo</span></a></h2>
         <p class="scam-card__what"><span class="hi">वीडियो कॉल रिकॉर्ड करके, या किसी की नकली या छेड़छाड़ की गई फ़ोटो दिखाकर पैसे माँगना।</span><span class="en">Recording a video call, or showing a faked or morphed photo, then demanding money with the threat of sending it to everyone.</span></p>
       </article>
-      <article class="ncg-card scam-card">
+      <article class="ncg-card scam-card" data-needs="access otp-pin" data-who="everyone families">
         <h2 class="scam-card__title"><a href="/scams/customer-care/"><span class="hi">नकली कस्टमर केयर</span><span class="en">Fake customer care</span></a></h2>
         <p class="scam-card__what"><span class="hi">सर्च में "कस्टमर केयर नंबर" ढूँढने पर ठगी का नंबर मिल जाता है।</span><span class="en">Searching for a "customer care number" can land you on a scam number.</span></p>
       </article>
-      <article class="ncg-card scam-card">
+      <article class="ncg-card scam-card" data-needs="money" data-who="investors">
         <h2 class="scam-card__title"><a href="/scams/investment/"><span class="hi">निवेश / ट्रेडिंग ठगी</span><span class="en">Investment / trading scam</span></a></h2>
         <p class="scam-card__what"><span class="hi">"ट्रेडिंग ग्रुप", "पैसा दोगुना", "लाइक करो पैसे कमाओ": पहले थोड़ा मुनाफ़ा दिखाया जाता है, फिर बड़ी रकम डालने पर निकासी रोक दी जाती है।</span><span class="en">"Trading groups", "double your money", "get paid to like videos": a small profit is shown first, then withdrawals stop once you invest a large amount.</span></p>
       </article>
-      <article class="ncg-card scam-card">
+      <article class="ncg-card scam-card" data-needs="info otp-pin" data-who="everyone students">
         <h2 class="scam-card__title"><a href="/scams/account-takeover/"><span class="hi">सोशल मीडिया अकाउंट हैक</span><span class="en">Social media account takeover</span></a></h2>
         <p class="scam-card__what"><span class="hi">कोई आपके इंस्टाग्राम, फ़ेसबुक या WhatsApp में घुसकर आपके दोस्तों से पैसे या OTP माँगता है, या आपके नाम से धोखाधड़ी वाले मैसेज भेजता है।</span><span class="en">Someone gets into your Instagram, Facebook or WhatsApp and asks your friends for money or OTPs, or sends fraudulent messages in your name.</span></p>
       </article>
-      <article class="ncg-card scam-card">
+      <article class="ncg-card scam-card" data-needs="money info" data-who="families everyone">
         <h2 class="scam-card__title"><a href="/scams/digital-arrest/"><span class="hi">डिजिटल अरेस्ट / नकली पुलिस</span><span class="en">Digital arrest / fake police</span></a></h2>
         <p class="scam-card__what"><span class="hi">वीडियो कॉल पर खुद को पुलिस, CBI या कस्टम अधिकारी बताकर कहा जाता है कि आपके नाम पर पार्सल या केस है, गिरफ़्तारी की धमकी दी जाती है और "जाँच" के नाम पर पैसे माँगे जाते हैं।</span><span class="en">A video call where the caller claims to be police, CBI or customs, says a parcel or a case is in your name, threatens arrest and demands money in the name of an "investigation".</span></p>
       </article>
-      <article class="ncg-card scam-card">
+      <article class="ncg-card scam-card" data-needs="money otp-pin" data-who="shoppers">
         <h2 class="scam-card__title"><a href="/scams/shopping-delivery/"><span class="hi">ऑनलाइन शॉपिंग / डिलीवरी ठगी</span><span class="en">Online shopping / delivery scam</span></a></h2>
         <p class="scam-card__what"><span class="hi">"कस्टम शुल्क भरो", "डिलीवरी फेल हो गई, दोबारा भेजने के लिए भुगतान करें" जैसे मैसेज, या ऐसा दुकानदार जो पैसा लेकर सामान नहीं भेजता।</span><span class="en">Messages like "pay the customs fee" or "delivery failed, pay to resend", or a seller who takes the money and never ships.</span></p>
       </article>
-      <article class="ncg-card scam-card">
+      <article class="ncg-card scam-card" data-needs="access otp-pin" data-who="everyone families">
         <h2 class="scam-card__title"><a href="/scams/remote-access/"><span class="hi">रिमोट एक्सेस / स्क्रीन शेयर</span><span class="en">Remote access / screen sharing</span></a></h2>
         <p class="scam-card__what"><span class="hi">कॉल करने वाला AnyDesk, TeamViewer या कोई "सपोर्ट" ऐप डालने और स्क्रीन शेयर करने को कहता है।</span><span class="en">A caller asks you to install AnyDesk, TeamViewer or a "support" app and share your screen.</span></p>
       </article>
     </div>
-    <p class="stack-gap"><a class="ncg-btn" href="/if-scammed/"><span class="hi">ठगी हो गई है? ज़रूरी कदम</span><span class="en">Already scammed? The steps to take</span></a></p>
+    <div class="empty" id="scam-empty" hidden>
+      <p><span class="hi">इस खोज और इन फ़िल्टर से कोई पेज नहीं मिला।</span><span class="en">No page matches this search and these filters.</span></p>
+      <p><span class="hi">शब्द छोटा करके देखें, या सब फ़िल्टर हटा दें।</span><span class="en">Try a shorter word, or clear the filters.</span></p>
+      <button class="ncg-btn" type="button" data-reset><span class="hi">सब हटाएँ</span><span class="en">Clear all</span></button>
+    </div>
+    <p class="stack-gap"><a class="ncg-btn" href="/if-scammed/"><span class="hi">ठगी हो गई है? ज़रूरी कदम</span><span class="en">Already scammed? The steps to take</span></a> <a class="ncg-btn ncg-btn--ghost" href="/quiz/"><span class="hi">क्विज़ से खुद को जाँचें</span><span class="en">Test yourself with the quiz</span></a></p>
   </div>
 </section>
 </main>
@@ -169,6 +195,7 @@
   <a class="ncg-btn ncg-btn--secondary" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer"><span class="hi">शिकायत</span><span class="en">Complaint</span></a>
 </div>
 
+<script src="/assets/interactive.js" defer></script>
 <script src="/assets/site.js" defer></script>
 <script src="/parth.js?v=1" defer></script>
 </body>

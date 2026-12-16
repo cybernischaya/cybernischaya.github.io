@@ -73,7 +73,7 @@
   });
 
   /* Never leave the menu open when the viewport grows past the breakpoint */
-  var wide = window.matchMedia('(min-width: 900px)');
+  var wide = window.matchMedia('(min-width: 1024px)');
   function syncWide() {
     if (wide.matches) {
       nav.hidden = false;

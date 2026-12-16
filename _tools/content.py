@@ -654,3 +654,429 @@ SCAMS = [
         "sources": [SRC_CYBERCRIME, SRC_CFCFRMS, SRC_1930],
     },
 ]
+
+
+# ---------------------------------------------------------------------------
+# Interactive content for Milestone 5.
+#
+# House rule for this file: a quiz explanation or a practice hint may only
+# restate something the matching scam page already says. Nothing new is
+# claimed here. Every item carries the slug of the page it comes from so the
+# reader can go and read it.
+# ---------------------------------------------------------------------------
+
+# What a scam asks for. Used by the filters on /scams/.
+NEEDS = [
+    ("otp-pin", "OTP या PIN", "OTP or PIN"),
+    ("money", "पैसा", "Money"),
+    ("access", "फ़ोन का रिमोट एक्सेस", "Remote access"),
+    ("info", "निजी जानकारी", "Personal details"),
+]
+
+# Who a page is most useful for. This is a reading aid, not a claim about who
+# gets targeted.
+WHO = [
+    ("everyone", "हर कोई", "Everyone"),
+    ("students", "छात्र और नौकरी खोजने वाले", "Students and job seekers"),
+    ("families", "परिवार और बुज़ुर्ग", "Families and older people"),
+    ("women", "महिलाएँ", "Women"),
+    ("investors", "निवेशक", "Investors"),
+    ("shoppers", "ऑनलाइन खरीदारी करने वाले", "Online shoppers"),
+]
+
+SCAM_TAGS = {
+    "upi-otp": (["otp-pin", "money"], ["everyone"]),
+    "phishing": (["otp-pin", "info"], ["everyone"]),
+    "job": (["money", "info"], ["students"]),
+    "loan-app": (["money", "access", "info"], ["students", "families"]),
+    "lottery-kyc": (["money", "otp-pin"], ["families"]),
+    "sextortion": (["money"], ["women", "students"]),
+    "customer-care": (["access", "otp-pin"], ["everyone", "families"]),
+    "investment": (["money"], ["investors"]),
+    "account-takeover": (["info", "otp-pin"], ["everyone", "students"]),
+    "digital-arrest": (["money", "info"], ["families", "everyone"]),
+    "shopping-delivery": (["money", "otp-pin"], ["shoppers"]),
+    "remote-access": (["access", "otp-pin"], ["everyone", "families"]),
+}
+
+# One question per scam page, twelve in all.
+QUIZ = [
+    {
+        "slug": "upi-otp",
+        "q_hi": "एक अनजान व्यक्ति WhatsApp पर कहता है कि उसने गलती से आपके खाते में ₹2,000 भेज दिए हैं और वापस लेने के लिए आपको QR स्कैन करके UPI PIN डालना होगा। आप क्या करेंगे?",
+        "q_en": "A stranger on WhatsApp says they sent ₹2,000 to your account by mistake and you must scan a QR code and enter your UPI PIN to send it back. What do you do?",
+        "opts_hi": [
+            "QR स्कैन करके PIN डाल दें, पैसा तो उनका ही है।",
+            "कुछ न करें। अपने ऐप में देखें कि पैसा सच में आया या नहीं, और PIN या OTP किसी को न बताएँ।",
+            "स्क्रीन शेयर कर दें ताकि वे खुद देख लें।",
+        ],
+        "opts_en": [
+            "Scan the QR and enter the PIN, the money is theirs anyway.",
+            "Do nothing of the sort. Check inside your own app whether the money actually arrived, and never share the PIN or an OTP.",
+            "Share your screen so they can do it themselves.",
+        ],
+        "ans": 1,
+        "why_hi": "पेज कहता है: पैसा आने के लिए OTP या PIN कभी नहीं लगता। OTP तब आता है जब पैसा कट रहा हो, और PIN डालने का मतलब है भुगतान को मंज़ूरी देना। कलेक्ट रिक्वेस्ट भी तभी स्वीकार करें जब आपने खुद पैसा भेजने का सोचा हो।",
+        "why_en": "The page says receiving money never needs an OTP or a PIN. An OTP arrives when money is being taken, and entering your PIN authorises a payment. Accept a collect request only when you meant to send money yourself.",
+    },
+    {
+        "slug": "phishing",
+        "q_hi": "SMS आता है: \"आपका बिजली कनेक्शन आज कट जाएगा, यहाँ बिल भरें\" और साथ में एक लिंक है जो बिल्कुल आपकी बिजली कंपनी जैसा दिखता है। आप क्या करेंगे?",
+        "q_en": "An SMS says \"your electricity connection is cut today, pay the bill here\" and carries a link that looks exactly like your electricity company. What do you do?",
+        "opts_hi": [
+            "लिंक खोलकर तुरंत बिल भर दें।",
+            "लिंक खोलें, पर OTP न डालें।",
+            "लिंक न खोलें। अपने ऐप या आधिकारिक वेबसाइट पर बिल की स्थिति खुद देखें।",
+        ],
+        "opts_en": [
+            "Open the link and pay at once.",
+            "Open the link but do not enter the OTP.",
+            "Do not open it. Check the bill in your own app or on the official website.",
+        ],
+        "ans": 2,
+        "why_hi": "पेज कहता है: नकली लिंक असली जैसा दिख सकता है और पता एक अक्षर से अलग हो सकता है। मैसेज के लिंक से बैंक या किसी खाते में लॉगिन न करें, और लिंक से खुले पेज पर OTP, PIN, कार्ड नंबर या पासवर्ड न डालें।",
+        "why_en": "The page says a fake link can look like the real thing and the address can differ by a single character. Never log in to your bank or any account from a link in a message, and never type an OTP, PIN, card number or password on a page opened from a link.",
+    },
+    {
+        "slug": "job",
+        "q_hi": "Telegram पर मैसेज आता है: \"घर से काम, रोज़ ₹2,000\"। शुरू करने के लिए ₹500 का रजिस्ट्रेशन माँगा जाता है। आप क्या करेंगे?",
+        "q_en": "A Telegram message says \"work from home, ₹2,000 a day\". To start, they ask for a ₹500 registration fee. What do you do?",
+        "opts_hi": [
+            "₹500 दे दें, रकम छोटी है।",
+            "नौकरी के लिए पैसे न दें। कंपनी का नाम, पता और भर्ती करने वाले को उसके अपने लिंक से नहीं, अलग से जाँचें।",
+            "भरोसा बनाने के लिए आधार और पासबुक की फ़ोटो भेज दें।",
+        ],
+        "opts_en": [
+            "Pay the ₹500, it is a small amount.",
+            "Never pay for a job. Check the company name, address and recruiter independently, not through their own link.",
+            "Send Aadhaar and passbook photos to build trust.",
+        ],
+        "ans": 1,
+        "why_hi": "पेज कहता है: नौकरी के लिए कभी पैसे न दें, अनजान भर्ती करने वाले को आधार, PAN या पासबुक की फ़ोटो न भेजें, और पैसा निकालने के लिए और पैसा जमा न करें।",
+        "why_en": "The page says never pay to get a job, never send Aadhaar, PAN or passbook photos to an unknown recruiter, and never deposit more money to release a withdrawal.",
+    },
+    {
+        "slug": "loan-app",
+        "q_hi": "एक ऐप तुरंत लोन देने का दावा करता है और इंस्टॉल करते ही कॉन्टैक्ट्स, फ़ोटो और गैलरी की अनुमति माँगता है। आप क्या करेंगे?",
+        "q_en": "An app promises an instant loan and, as soon as it is installed, asks for permission to your contacts, photos and gallery. What do you do?",
+        "opts_hi": [
+            "अनुमति दे दें, लोन ज़रूरी है।",
+            "अनुमति न दें और ऐप न रखें। उधार सिर्फ़ बैंक या RBI-रजिस्टर्ड NBFC से लें।",
+            "ऐप स्टोर के बाहर से APK डाउनलोड कर लें।",
+        ],
+        "opts_en": [
+            "Allow it, the loan matters.",
+            "Do not allow it and do not keep the app. Borrow only from a bank or an RBI-registered NBFC.",
+            "Download an APK from outside the app store.",
+        ],
+        "ans": 1,
+        "why_hi": "पेज कहता है: लोन ऐप कॉन्टैक्ट्स, फ़ोटो और गैलरी लेकर ब्लैकमेल करते हैं और उधार से कहीं ज़्यादा माँगते हैं। कॉन्टैक्ट्स, फ़ोटो या गैलरी की अनुमति कभी न दें, स्टोर के बाहर का APK न डालें, और ब्लैकमेल करने वाले को पैसा न दें।",
+        "why_en": "The page says loan apps take your contacts, photos and gallery to blackmail you and demand far more than you borrowed. Never grant contacts, photos or gallery permission, never install an APK from outside the app store, and never pay a blackmailer.",
+    },
+    {
+        "slug": "lottery-kyc",
+        "q_hi": "मैसेज आता है: \"आपने ₹25 लाख का इनाम जीता है। इनाम पाने के लिए ₹5,000 का टैक्स भेजें।\" आप क्या करेंगे?",
+        "q_en": "A message says \"you have won ₹25 lakh. Send ₹5,000 tax to receive the prize.\" What do you do?",
+        "opts_hi": [
+            "₹5,000 भेज दें, इनाम बड़ा है।",
+            "KYC के नाम पर भेजे गए लिंक पर बैंक डिटेल भर दें।",
+            "इनाम के लिए पैसा न भेजें। जिस लॉटरी में आपने हिस्सा ही नहीं लिया, उसे जीता हुआ न मानें।",
+        ],
+        "opts_en": [
+            "Send the ₹5,000, the prize is big.",
+            "Fill in your bank details on the KYC link.",
+            "Send nothing to release a prize. Assume you cannot win a lottery you never entered.",
+        ],
+        "ans": 2,
+        "why_hi": "पेज कहता है: ऐसे मैसेज लालच या डर पर चलते हैं और आख़िर में छोटी फीस या OTP माँगते हैं। इनाम दिलाने के लिए पैसा न भेजें, KYC के नाम पर आए लिंक पर बैंक डिटेल न भरें, और बिल या KYC की स्थिति अपने ऐप, शाखा या आधिकारिक वेबसाइट पर देखें।",
+        "why_en": "The page says these messages run on greed or fear and end up asking for a small fee or an OTP. Never send money to release a prize, never enter bank details on a link sent in the name of KYC, and check a bill or KYC status in your own app, at the branch or on the official website.",
+    },
+    {
+        "slug": "sextortion",
+        "q_hi": "एक अनजान प्रोफ़ाइल से वीडियो कॉल आती है। कुछ देर बाद वही व्यक्ति आपकी एक मॉर्फ्ड फ़ोटो भेजकर कहता है कि सबको भेज देगा अगर ₹20,000 नहीं दिए। आप क्या करेंगे?",
+        "q_en": "A video call comes from an unknown profile. A little later the same person sends a morphed photo of you and says it goes to everyone unless you pay ₹20,000. What do you do?",
+        "opts_hi": [
+            "₹20,000 दे दें ताकि वे चुप रहें।",
+            "पैसा न दें। सबूत सँभालें, भरोसेमंद किसी को बताएँ और शिकायत करें।",
+            "और फ़ोटो भेजकर सफ़ाई देने की कोशिश करें।",
+        ],
+        "opts_en": [
+            "Pay the ₹20,000 so they stay quiet.",
+            "Do not pay. Keep the evidence, tell someone you trust and report it.",
+            "Send more photos to explain yourself.",
+        ],
+        "ans": 1,
+        "why_hi": "पेज कहता है: पैसा देने से माँगें बढ़ती हैं और ख़त्म नहीं होतीं। और फ़ोटो, वीडियो या निजी जानकारी न भेजें, और भरोसेमंद किसी को बताएँ, अकेले न उठाएँ। शिकायत के कदम \"ठगी हो गई\" वाले पेज पर दिए हैं।",
+        "why_en": "The page says paying increases the demands and does not end them. Never send more photos, video or personal details, and tell someone you trust rather than carrying it alone. The reporting steps are on the if-scammed page.",
+    },
+    {
+        "slug": "customer-care",
+        "q_hi": "आपको अपने बैंक के कस्टमर केयर नंबर की ज़रूरत है। नंबर कहाँ से लेंगे?",
+        "q_en": "You need your bank's customer care number. Where do you take it from?",
+        "opts_hi": [
+            "सर्च रिज़ल्ट में सबसे ऊपर दिख रहा नंबर मिला लें।",
+            "बैंक की आधिकारिक वेबसाइट, ऐप या कार्ड के पीछे से।",
+            "मैसेज में आए नंबर पर कॉल करें।",
+        ],
+        "opts_en": [
+            "Use the number at the top of the search results.",
+            "From the bank's official website, its app, or the back of the card.",
+            "Call the number that came in the message.",
+        ],
+        "ans": 1,
+        "why_hi": "पेज कहता है: कस्टमर केयर नंबर खोजने पर नकली नंबर मिल सकता है। नंबर कंपनी की आधिकारिक वेबसाइट, ऐप, कार्ड के पीछे या बिल से लें, और कॉल पर स्क्रीन शेयर या रिमोट एक्सेस न दें।",
+        "why_en": "The page says searching for a customer care number can land you on a scam number. Take the number from the company's official website, app, the back of the card or a bill, and never share your screen or give remote access on a call.",
+    },
+    {
+        "slug": "investment",
+        "q_hi": "एक \"ट्रेडिंग ग्रुप\" कहता है कि ₹10,000 लगाओ और रोज़ मुनाफ़ा मिलेगा। शुरू में थोड़ा मुनाफ़ा दिखता भी है, फिर पैसा निकालने पर नई फीस माँगी जाती है। आप क्या करेंगे?",
+        "q_en": "A \"trading group\" says put in ₹10,000 and earn daily. A little profit does show at first, then a new fee appears when you try to withdraw. What do you do?",
+        "opts_hi": [
+            "फीस भरकर पैसा निकालने की कोशिश करें।",
+            "मुनाफ़ा दिख रहा है, इसलिए और पैसा लगाएँ।",
+            "रुक जाएँ। जिस ब्रोकर या सलाहकार से पैसा जा रहा है, वह SEBI में रजिस्टर्ड है या नहीं, खुद जाँचें।",
+        ],
+        "opts_en": [
+            "Pay the fee to release the money.",
+            "It is showing profit, so put in more.",
+            "Stop. Check for yourself whether the broker or adviser you are paying is registered with SEBI.",
+        ],
+        "ans": 2,
+        "why_hi": "पेज कहता है: पहले छोटा मुनाफ़ा दिखाया जाता है, फिर बड़ी रकम लगने के बाद निकासी रुक जाती है। निकासी के लिए नई फीस न भरें, गारंटीड मुनाफ़े के दावे पर भरोसा न करें, और अनजान ऐप, ग्रुप या निजी खाते में पैसा न भेजें।",
+        "why_en": "The page says a small profit is shown first, then withdrawals stop once a large amount is in. Never pay a new fee to release a withdrawal, never trust a promise of guaranteed profit, and never send money to an unknown app, group or personal account.",
+    },
+    {
+        "slug": "account-takeover",
+        "q_hi": "आपके दोस्त का WhatsApp अकाउंट मैसेज करता है कि उसका अकाउंट फँस गया है और आपको आए 6 अंकों का कोड भेज दे। आप क्या करेंगे?",
+        "q_en": "Your friend's WhatsApp account messages you that it is locked out and asks you to send the six-digit code you just received. What do you do?",
+        "opts_hi": [
+            "कोड भेज दें, दोस्त ही है।",
+            "कोड न भेजें। दोस्त को फ़ोन पर कॉल करके खुद जाँचें, और मामला प्लेटफ़ॉर्म के आधिकारिक तरीके से सुलझाएँ।",
+            "अपना पासवर्ड भी भेज दें।",
+        ],
+        "opts_en": [
+            "Send the code, it is a friend.",
+            "Do not send it. Call the friend on the phone to check, and settle it through the platform's own official route.",
+            "Send your password as well.",
+        ],
+        "ans": 1,
+        "why_hi": "पेज कहता है: लॉगिन या 2FA कोड किसी को न दें, और लिंक से खुले पेज पर सोशल मीडिया पासवर्ड न डालें। अकाउंट उस प्लेटफ़ॉर्म के अपने आधिकारिक तरीके से वापस लें, पासवर्ड बदलें और 2FA चालू करें।",
+        "why_en": "The page says never share a login code or a 2FA code with anyone, and never enter a social media password on a page opened from a link. Recover the account through the platform's own official process, change the password and turn on 2FA.",
+    },
+    {
+        "slug": "digital-arrest",
+        "q_hi": "वीडियो कॉल पर कोई खुद को पुलिस अधिकारी बताता है, कहता है आपके आधार पर भेजे पार्सल में अवैध सामान मिला है, गिरफ़्तारी होगी, और \"जाँच\" के नाम पर ₹1 लाख माँगता है। साथ में कहता है किसी को न बताएँ। आप क्या करेंगे?",
+        "q_en": "On a video call someone says they are a police officer, that a parcel sent on your Aadhaar held illegal goods, that you will be arrested, and asks for ₹1 lakh for the \"investigation\". They also say to tell nobody. What do you do?",
+        "opts_hi": [
+            "पैसा भेज दें ताकि मामला बढ़े नहीं।",
+            "कॉल काट दें। पुलिस वीडियो कॉल पर पूछताछ या पैसा नहीं माँगती। परिवार को तुरंत बताएँ।",
+            "बात मान लें और किसी को न बताएँ।",
+        ],
+        "opts_en": [
+            "Pay so the case does not grow.",
+            "Hang up. Police never question you or demand money over a video call. Tell your family at once.",
+            "Do as they say and tell nobody.",
+        ],
+        "ans": 1,
+        "why_hi": "पेज कहता है: पुलिस वीडियो कॉल पर पूछताछ या पैसा नहीं माँगती। कॉल काटें, पुलिस थाने या 1930 पर खुद जाँचें, और परिवार को तुरंत बताएँ। \"किसी को न बताएँ\" कहने वाली बात कभी न मानें।",
+        "why_en": "The page says police never question you or demand money over a video call. Hang up, check for yourself with the police station or on 1930, and tell a family member immediately. Never follow an instruction to tell nobody.",
+    },
+    {
+        "slug": "shopping-delivery",
+        "q_hi": "ऑनलाइन खरीदी चीज़ के लिए मैसेज आता है: \"डिलीवरी फेल हो गई, ₹99 भेजकर दोबारा डिलीवरी करवाएँ\" और साथ में एक UPI ID दी गई है। आप क्या करेंगे?",
+        "q_en": "A message about something you ordered online says \"delivery failed, send ₹99 to have it delivered again\" and gives a UPI ID. What do you do?",
+        "opts_hi": [
+            "UPI ID पर ₹99 भेज दें।",
+            "मैसेज के लिंक से भुगतान कर दें।",
+            "पैसा न भेजें। डिलीवरी की स्थिति कूरियर की आधिकारिक साइट पर खुद देखें, और भुगतान सिर्फ़ भरोसेमंद ऐप या वेबसाइट के अंदर करें।",
+        ],
+        "opts_en": [
+            "Send ₹99 to the UPI ID.",
+            "Pay through the link in the message.",
+            "Do not pay. Check the delivery status on the courier's official site, and pay only inside a trusted app or website.",
+        ],
+        "ans": 2,
+        "why_hi": "पेज कहता है: किसी के भेजे लिंक से भुगतान न करें और किसी के दिए निजी UPI ID या QR पर पैसा न भेजें। \"रिफ़ंड\" के नाम पर OTP या कार्ड नंबर भी न दें।",
+        "why_en": "The page says never pay through a link someone sent you and never send money to a personal UPI ID or QR you were given. Never give an OTP or card number for a \"refund\" either.",
+    },
+    {
+        "slug": "remote-access",
+        "q_hi": "बैंक से होने का दावा करने वाला कॉल करता है और कहता है कि \"सिस्टम देखने\" के लिए AnyDesk डालकर स्क्रीन शेयर करें। आप क्या करेंगे?",
+        "q_en": "A caller claiming to be from your bank asks you to install AnyDesk and share your screen so they can \"check the system\". What do you do?",
+        "opts_hi": [
+            "स्क्रीन शेयर कर दें, कॉल बैंक से ही है।",
+            "ऐप न डालें और स्क्रीन शेयर न करें। ज़रूरत हो तो बैंक के आधिकारिक नंबर पर खुद कॉल करें।",
+            "सिर्फ़ पाँच मिनट के लिए शेयर कर दें।",
+        ],
+        "opts_en": [
+            "Share the screen, the call is from the bank.",
+            "Do not install it and do not share your screen. If you need help, call the bank's official number yourself.",
+            "Share it for five minutes only.",
+        ],
+        "ans": 1,
+        "why_hi": "पेज कहता है: कॉलर के कहने पर स्क्रीन शेयर न करें, AnyDesk, TeamViewer या अनजान \"सपोर्ट\" ऐप न डालें, और ऐप कोड या OTP न पढ़ें। ऐप पहले से हो तो हटा दें और बैंकिंग ऐप में लॉगिन अलर्ट चालू रखें।",
+        "why_en": "The page says never share your screen because a caller asked, never install AnyDesk, TeamViewer or an unknown support app, and never read out an app code or an OTP. Remove a remote app that is already installed and keep login alerts on.",
+    },
+]
+
+# Training messages for the practice page. Everything here is invented. The
+# addresses end in .invalid, which can never resolve, and the phone number is
+# masked, so nothing in a sample can be clicked into or called by accident.
+PRACTICE = [
+    {
+        "slug": "shopping-delivery",
+        "kind_hi": "SMS", "kind_en": "SMS",
+        "from_hi": "अनजान नंबर", "from_en": "Unknown number",
+        "body_hi": "आपका पार्सल रास्ते में रुक गया है। पता अधूरा है। 24 घंटे में ₹25 री-डिलीवरी चार्ज भरें, वरना पार्सल वापस चला जाएगा: track-parcel-delivery.invalid/pay",
+        "body_en": "Your parcel is stuck in transit. Address incomplete. Pay the ₹25 re-delivery charge within 24 hours, or the parcel goes back: track-parcel-delivery.invalid/pay",
+        "signs": [
+            {"hi": "24 घंटे की समय-सीमा और \"वरना पार्सल वापस\" की धमकी।", "en": "A 24-hour deadline and the threat that the parcel goes back.",
+             "ok": True,
+             "why_hi": "जल्दी में फ़ैसला कराना ठगी का आम तरीका है। डिलीवरी की स्थिति कूरियर की आधिकारिक साइट पर खुद देखें।",
+             "why_en": "Rushing you into a decision is a common scam method. Check the delivery status on the courier's official site yourself."},
+            {"hi": "भुगतान के लिए एक लिंक भेजा गया है।", "en": "A link is sent to take the payment.",
+             "ok": True,
+             "why_hi": "किसी के भेजे लिंक से भुगतान न करें; भुगतान सिर्फ़ भरोसेमंद ऐप या वेबसाइट के अंदर करें।",
+             "why_en": "Never pay through a link someone sent you; pay only inside a trusted app or website."},
+            {"hi": "रकम बहुत छोटी (₹25) माँगी गई है।", "en": "The amount asked for is very small (₹25).",
+             "ok": True,
+             "why_hi": "छोटी रकम देखकर लोग लिंक खोल लेते हैं। रकम छोटी हो तब भी लिंक और भुगतान का तरीका जाँचें।",
+             "why_en": "A small amount makes people open the link. Even when the amount is small, check the link and the way you are being asked to pay."},
+            {"hi": "संदेश में पार्सल का ज़िक्र है।", "en": "The message mentions a parcel.",
+             "ok": False,
+             "why_hi": "पार्सल का ज़िक्र होना अपने आप में ख़तरे का संकेत नहीं है। संकेत यह है कि पैसा लिंक से माँगा जा रहा है।",
+             "why_en": "Mentioning a parcel is not a warning sign by itself. The sign is that money is being asked for through a link."},
+        ],
+    },
+    {
+        "slug": "phishing",
+        "kind_hi": "SMS", "kind_en": "SMS",
+        "from_hi": "अनजान नंबर", "from_en": "Unknown number",
+        "body_hi": "प्रिय ग्राहक, आपका KYC अपडेट नहीं हुआ है। आज रात 12 बजे आपका खाता बंद कर दिया जाएगा। तुरंत अपडेट करें: kyc-update-bank.invalid और अपना OTP दर्ज करें।",
+        "body_en": "Dear customer, your KYC is not updated. Your account will be closed tonight at 12. Update now: kyc-update-bank.invalid and enter your OTP.",
+        "signs": [
+            {"hi": "खाता बंद होने का डर दिखाया गया है।", "en": "It uses the fear of the account being closed.",
+             "ok": True,
+             "why_hi": "डर या लालच पर फ़ैसला कराना ठगी का तरीका है। KYC की स्थिति अपने ऐप, शाखा या आधिकारिक वेबसाइट पर देखें।",
+             "why_en": "Making you decide through fear or greed is a scam method. Check KYC status in your own app, at the branch or on the official website."},
+            {"hi": "OTP दर्ज करने को कहा गया है।", "en": "It asks you to enter an OTP.",
+             "ok": True,
+             "why_hi": "OTP, PIN, कार्ड नंबर या पासवर्ड लिंक से खुले पेज पर कभी न डालें।",
+             "why_en": "Never type an OTP, PIN, card number or password on a page opened from a link."},
+            {"hi": "KYC अपडेट के लिए लिंक भेजा गया है।", "en": "It sends a link to update KYC.",
+             "ok": True,
+             "why_hi": "बैंक या कोई आधिकारिक संस्था KYC के नाम पर SMS लिंक से बैंक डिटेल नहीं माँगती। साइट खुद खोलें।",
+             "why_en": "A bank or an official body does not collect bank details through an SMS link in the name of KYC. Open the site yourself."},
+            {"hi": "संदेश बैंक जैसी भाषा में लिखा है।", "en": "The message is written in the language a bank would use.",
+             "ok": False,
+             "why_hi": "ठग भी बैंक जैसी भाषा लिखते हैं। भाषा से सच्चाई तय नहीं होती; लिंक और OTP की माँग असली संकेत हैं।",
+             "why_en": "Scammers write in a bank's language too. The wording does not settle whether a message is real; the link and the request for an OTP do."},
+        ],
+    },
+    {
+        "slug": "job",
+        "kind_hi": "WhatsApp", "kind_en": "WhatsApp",
+        "from_hi": "अनजान नंबर 98••••••21", "from_en": "Unknown number 98••••••21",
+        "body_hi": "घर बैठे काम! रोज़ ₹2,000 कमाएँ। शुरू करने के लिए ₹500 रजिस्ट्रेशन फीस और आधार कार्ड की फ़ोटो भेजें।",
+        "body_en": "Work from home! Earn ₹2,000 a day. To start, send the ₹500 registration fee and a photo of your Aadhaar card.",
+        "signs": [
+            {"hi": "नौकरी शुरू करने के लिए पैसा माँगा गया है।", "en": "It asks for money to start the job.",
+             "ok": True,
+             "why_hi": "नौकरी के लिए कभी पैसे न दें।",
+             "why_en": "Never pay to get a job."},
+            {"hi": "आधार कार्ड की फ़ोटो माँगी गई है।", "en": "It asks for a photo of your Aadhaar card.",
+             "ok": True,
+             "why_hi": "अनजान भर्ती करने वाले को आधार, PAN या पासबुक की फ़ोटो न भेजें।",
+             "why_en": "Never send photos of Aadhaar, PAN or a passbook to an unknown recruiter."},
+            {"hi": "रोज़ ₹2,000 कमाने का बहुत बड़ा दावा है।", "en": "It makes a very big promise of ₹2,000 a day.",
+             "ok": True,
+             "why_hi": "बहुत ज़्यादा कमाई का दावा ऐसे ही मैसेज में आता है। कंपनी का नाम, पता और भर्ती करने वाले को अलग से जाँचें।",
+             "why_en": "A promise of unusually high earnings is how these messages work. Check the company name, address and recruiter independently."},
+            {"hi": "काम घर से करने की बात है।", "en": "It is a work-from-home job.",
+             "ok": False,
+             "why_hi": "घर से काम करना अपने आप में ठगी नहीं है। संकेत पैसा, दस्तावेज़ और कमाई के दावे हैं।",
+             "why_en": "Working from home is not a scam in itself. The signs are the money, the documents and the earnings claim."},
+        ],
+    },
+    {
+        "slug": "digital-arrest",
+        "kind_hi": "फ़ोन कॉल", "kind_en": "Phone call",
+        "from_hi": "अनजान नंबर", "from_en": "Unknown number",
+        "body_hi": "\"मैं CBI अधिकारी बोल रहा हूँ। आपके आधार कार्ड पर भेजे पार्सल में अवैध सामान मिला है। यह मामला गोपनीय है, किसी को न बताएँ। वीडियो कॉल पर आइए और ₹50,000 का वेरिफिकेशन कीजिए, वरना गिरफ़्तारी होगी।\"",
+        "body_en": "\"I am a CBI officer. A parcel sent on your Aadhaar card held illegal goods. This case is confidential, tell nobody. Come on a video call and complete a ₹50,000 verification, or you will be arrested.\"",
+        "signs": [
+            {"hi": "गिरफ़्तारी की धमकी दी गई है।", "en": "It threatens arrest.",
+             "ok": True,
+             "why_hi": "पुलिस वीडियो कॉल पर पूछताछ या पैसा नहीं माँगती। कॉल काटें और पुलिस थाने या 1930 पर खुद जाँचें।",
+             "why_en": "Police never question you or demand money over a video call. Hang up and check for yourself with the police station or on 1930."},
+            {"hi": "\"किसी को न बताएँ\" कहा गया है।", "en": "It says to tell nobody.",
+             "ok": True,
+             "why_hi": "किसी को न बताने की शर्त कभी न मानें। परिवार को तुरंत बताएँ।",
+             "why_en": "Never follow an instruction to tell nobody. Tell a family member immediately."},
+            {"hi": "वीडियो कॉल पर पैसे या \"वेरिफिकेशन\" की माँग है।", "en": "It asks for money or a \"verification\" over a video call.",
+             "ok": True,
+             "why_hi": "पुलिस या जाँच के नाम पर पैसा न भेजें, और कॉल पर OTP, बैंक डिटेल या दस्तावेज़ न दें।",
+             "why_en": "Never send money in the name of police or an investigation, and never give an OTP, bank details or documents on a call."},
+            {"hi": "कॉलर ने अपना विभाग बताया है (CBI)।", "en": "The caller names a department (CBI).",
+             "ok": False,
+             "why_hi": "बड़े विभाग का नाम लेना भरोसा बनाने का तरीका है। नाम से सच्चाई तय नहीं होती; असली संकेत धमकी, गोपनीयता और पैसे की माँग हैं।",
+             "why_en": "Naming a big department is how trust is built. The name does not settle whether the call is real; the threat, the secrecy and the demand for money are the real signs."},
+        ],
+    },
+]
+
+# Printable checklist. Plain statements a person can tick off on paper.
+CHECKLIST = [
+    {
+        "hi": "खाते और लॉगिन", "en": "Accounts and logins",
+        "items": [
+            ("हर अहम खाते पर दो-कदम पुष्टि (2FA) चालू है।",
+             "Two-step verification (2FA) is on for every important account."),
+            ("हर खाते का पासवर्ड अलग है और कहीं दोबारा इस्तेमाल नहीं हुआ।",
+             "Every account has its own password, not reused anywhere."),
+            ("रिकवरी ईमेल और फ़ोन नंबर अपडेट हैं।",
+             "Recovery email and phone number are up to date."),
+            ("जो लॉगिन (sessions) मैं नहीं पहचानता/पहचानती, वे बंद कर दिए हैं।",
+             "Sessions I do not recognise are signed out."),
+        ],
+    },
+    {
+        "hi": "भुगतान", "en": "Payments",
+        "items": [
+            ("OTP, UPI PIN और CVV किसी को नहीं बताए, बैंक अधिकारी होने का दावा करने वाले को भी नहीं।",
+             "OTP, UPI PIN and CVV are shared with nobody, including anyone claiming to be from the bank."),
+            ("कलेक्ट रिक्वेस्ट सिर्फ़ तब स्वीकार करता/करती हूँ जब मैंने खुद पैसा भेजने का सोचा हो।",
+             "A collect request is accepted only when I meant to send money myself."),
+            ("भुगतान से पहले ऐप में दिख रहा नाम और रकम पढ़ता/पढ़ती हूँ।",
+             "Before paying, I read the name and the amount shown inside the app."),
+            ("बैंक के SMS और ऐप अलर्ट चालू हैं।",
+             "Bank SMS and app alerts are switched on."),
+        ],
+    },
+    {
+        "hi": "फ़ोन और ऐप", "en": "Phone and apps",
+        "items": [
+            ("ऐप सिर्फ़ आधिकारिक ऐप स्टोर से डालता/डालती हूँ, किसी के भेजे APK से नहीं।",
+             "Apps come only from the official app store, never from an APK someone sent."),
+            ("कोई लोन ऐप कॉन्टैक्ट्स, फ़ोटो या गैलरी की अनुमति नहीं माँगता; जो माँगे वह हटा दिया।",
+             "No loan app has contacts, photos or gallery permission; any that asked has been removed."),
+            ("AnyDesk, TeamViewer या कोई अनजान \"सपोर्ट\" ऐप फ़ोन में नहीं है।",
+             "No AnyDesk, TeamViewer or unknown \"support\" app is on the phone."),
+            ("फ़ोन में स्क्रीन लॉक है और सिस्टम अपडेट चालू है।",
+             "The phone has a screen lock and system updates are on."),
+        ],
+    },
+    {
+        "hi": "अगर ठगी हो जाए", "en": "If a fraud happens",
+        "items": [
+            ("पैसा कटते ही 1930 पर कॉल करना और बैंक को बताना याद है।",
+             "I know to call 1930 the moment money is taken, and to tell the bank."),
+            ("SMS में आए स्वीकृति नंबर से cybercrime.gov.in पर शिकायत पूरी करना याद है।",
+             "I know to complete the complaint on cybercrime.gov.in with the acknowledgement number from the SMS."),
+            ("सबूत सँभालकर रखना याद है: स्क्रीनशॉट, ट्रांजैक्शन ID और तारीख।",
+             "I know to keep the evidence: screenshots, the transaction ID and the date."),
+            ("पैसा वापस दिलाने का दावा करने वाले को पैसा नहीं देना, यह याद है।",
+             "I know not to pay anyone who claims they will recover the money."),
+        ],
+    },
+]

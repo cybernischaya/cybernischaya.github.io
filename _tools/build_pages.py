@@ -13,7 +13,8 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from content import SCAMS, LAST_REVIEWED_HI, LAST_REVIEWED_EN  # noqa: E402
+from content import (SCAMS, LAST_REVIEWED_HI, LAST_REVIEWED_EN,  # noqa: E402
+                     QUIZ, PRACTICE, CHECKLIST, NEEDS, WHO, SCAM_TAGS)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://cybernischaya.github.io"
@@ -21,11 +22,15 @@ SITE = "https://cybernischaya.github.io"
 NAV = [
     ("/", "होम", "Home"),
     ("/scams/", "सुरक्षा सीखें", "Learn safety"),
+    ("/quiz/", "क्विज़", "Quiz"),
     ("/if-scammed/", "ठगी हो गई", "If scammed"),
     ("/help/", "आधिकारिक मदद", "Official help"),
     ("/about/", "NCG के बारे में", "About"),
     ("/#contact", "संपर्क", "Contact"),
 ]
+
+JS_UI = '<script>document.documentElement.classList.add("js-ui");</script>\n'
+INTERACTIVE_JS = '<script src="/assets/interactive.js" defer></script>'
 
 SHIELD = """      <svg class="brand__mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
         <rect width="64" height="64" rx="14" fill="#0B1428"/>
@@ -41,7 +46,7 @@ def esc(text):
             .replace('"', "&quot;"))
 
 
-def head(title_hi, title_en, desc, path, active):
+def head(title_hi, title_en, desc, path, active, extra_head=""):
     url = SITE + path
     nav_items = []
     for href, hi, en in NAV:
@@ -75,7 +80,7 @@ def head(title_hi, title_en, desc, path, active):
 <link rel="stylesheet" href="/assets/tokens.css">
 <link rel="stylesheet" href="/assets/base.css">
 <link rel="stylesheet" href="/assets/components.css">
-</head>
+%(extra_head)s</head>
 <body class="ncg-ui" id="top">
 
 <a class="ncg-skip" href="#main">मुख्य सामग्री पर जाएँ / Skip to content</a>
@@ -110,7 +115,7 @@ def head(title_hi, title_en, desc, path, active):
 
 <main id="main">
 """ % dict(title_hi=esc(title_hi), desc=esc(desc), url=url, nav="\n".join(nav_items),
-           shield=SHIELD)
+           shield=SHIELD, extra_head=extra_head)
 
 
 def breadcrumb(trail):
@@ -125,8 +130,15 @@ def breadcrumb(trail):
             '<ol>%s</ol></div></nav>' % "".join(parts))
 
 
-def footer():
-    return """
+def footer(extra_scripts=""):
+    html = _FOOTER
+    if extra_scripts:
+        html = html.replace('<script src="/assets/site.js" defer></script>',
+                            extra_scripts + '\n<script src="/assets/site.js" defer></script>')
+    return html
+
+
+_FOOTER = """
 </main>
 
 <footer class="site-footer">
@@ -266,18 +278,62 @@ def scams_index():
     body.append('      <h1><span class="hi">%s</span><span class="en">%s</span></h1>' % (title_hi, title_en))
     body.append('      <p class="lead-lg"><span class="hi">हर ठगी एक ही चीज़ माँगती है: OTP, PIN, पैसे भेजना, या फ़ोन में रिमोट एक्सेस। जहाँ यह माँगा जाए, वहीं रुक जाएँ। नीचे हर ठगी का अलग पेज है: पहचान, बचाव और ठगी हो जाने पर क्या करें।</span><span class="en">Almost every scam wants one of four things: an OTP, a PIN, money sent to someone, or remote access to your phone. Stop the moment you are asked. Each scam below has its own page: the warning signs, how to stay out of it, and what to do if it already happened.</span></p>')
     body.append("    </div>")
-    body.append('    <div class="card-grid">')
+    body.append("    </div>")
+    body.append(filters())
+    body.append('    <div class="card-grid" id="scam-cards">')
     for s in SCAMS:
-        body.append('      <article class="ncg-card scam-card">\n'
+        needs, who = SCAM_TAGS[s["slug"]]
+        body.append('      <article class="ncg-card scam-card" data-needs="%s" data-who="%s">\n'
                     '        <h2 class="scam-card__title"><a href="/scams/%s/"><span class="hi">%s</span><span class="en">%s</span></a></h2>\n'
                     '        <p class="scam-card__what"><span class="hi">%s</span><span class="en">%s</span></p>\n'
                     '      </article>'
-                    % (s["slug"], s["hi_title"], s["en_title"],
-                       s["hi_lead"].split("।")[0] + "।", s["en_lead"].split(".")[0] + "."))
+                    % (" ".join(needs), " ".join(who), s["slug"], s["hi_title"], s["en_title"],
+                       s["hi_lead"].split("\u0964")[0] + "\u0964", s["en_lead"].split(".")[0] + "."))
     body.append("    </div>")
-    body.append('    <p class="stack-gap"><a class="ncg-btn" href="/if-scammed/"><span class="hi">ठगी हो गई है? ज़रूरी कदम</span><span class="en">Already scammed? The steps to take</span></a></p>')
+    body.append('''    <div class="empty" id="scam-empty" hidden>
+      <p><span class="hi">इस खोज और इन फ़िल्टर से कोई पेज नहीं मिला।</span><span class="en">No page matches this search and these filters.</span></p>
+      <p><span class="hi">शब्द छोटा करके देखें, या सब फ़िल्टर हटा दें।</span><span class="en">Try a shorter word, or clear the filters.</span></p>
+      <button class="ncg-btn" type="button" data-reset><span class="hi">सब हटाएँ</span><span class="en">Clear all</span></button>
+    </div>''')
+    body.append('    <p class="stack-gap"><a class="ncg-btn" href="/if-scammed/"><span class="hi">ठगी हो गई है? ज़रूरी कदम</span><span class="en">Already scammed? The steps to take</span></a> '
+                '<a class="ncg-btn ncg-btn--ghost" href="/quiz/"><span class="hi">क्विज़ से खुद को जाँचें</span><span class="en">Test yourself with the quiz</span></a></p>')
     body.append("  </div>\n</section>")
-    return head(title_hi, title_en, desc, path, "/scams/") + "\n".join(body) + footer()
+    return (head(title_hi, title_en, desc, path, "/scams/", extra_head=JS_UI)
+            + "\n".join(body) + footer(INTERACTIVE_JS))
+
+
+def filters():
+    """Search box and the two filter groups on /scams/.
+
+    With JavaScript off the form is hidden and every card stays on the page,
+    so the page still reads as a plain list.
+    """
+    need_chips = "".join(
+        '<button class="chip" type="button" data-filter="needs" data-value="%s" aria-pressed="false">'
+        '<span class="hi">%s</span><span class="en">%s</span></button>' % (v, hi, en)
+        for v, hi, en in NEEDS)
+    who_chips = "".join(
+        '<button class="chip" type="button" data-filter="who" data-value="%s" aria-pressed="false">'
+        '<span class="hi">%s</span><span class="en">%s</span></button>' % (v, hi, en)
+        for v, hi, en in WHO)
+    return """    <form class="filters" id="scam-filters" role="search" aria-label="Scam pages">
+      <div class="filters__search">
+        <label class="filters__label" for="scam-q"><span class="hi">पेज खोजें</span><span class="en">Search the pages</span></label>
+        <input class="filters__input" id="scam-q" type="search" name="q" autocomplete="off" placeholder="OTP, नौकरी, लोन, डिलीवरी …">
+      </div>
+      <fieldset class="filters__group">
+        <legend><span class="hi">क्या माँगा जाता है</span><span class="en">What the scam asks for</span></legend>
+        <div class="chips">%s</div>
+      </fieldset>
+      <fieldset class="filters__group">
+        <legend><span class="hi">किसके लिए सबसे उपयोगी</span><span class="en">Most useful for</span></legend>
+        <div class="chips">%s</div>
+      </fieldset>
+      <div class="filters__foot">
+        <p class="filters__status" id="scam-status" role="status" aria-live="polite"><span class="hi">%d पेज</span><span class="en">%d pages</span></p>
+        <button class="ncg-btn ncg-btn--ghost" type="button" data-reset><span class="hi">सब हटाएँ</span><span class="en">Clear all</span></button>
+      </div>
+    </form>""" % (need_chips, who_chips, len(SCAMS), len(SCAMS))
 
 
 def if_scammed():
@@ -594,9 +650,176 @@ def help_page():
     return head(title_hi, title_en, desc, path, "/help/") + "\n".join(body) + footer()
 
 
+
+# ---------------------------------------------------------------------------
+# Milestone 5: quiz, practice messages and the printable checklist.
+# All three are client-side only. Nothing a visitor types or ticks leaves the
+# browser, and nothing is stored.
+# ---------------------------------------------------------------------------
+def quiz_page():
+    path = "/quiz/"
+    title_hi = "साइबर सुरक्षा क्विज़: 12 सवाल"
+    title_en = "Cyber safety quiz: 12 questions"
+    desc = "बारह असली जैसी स्थितियाँ, हर जवाब के साथ कारण। कोई नाम या नंबर नहीं माँगा जाता, कुछ भी कहीं नहीं भेजा जाता।"
+    body = []
+    body.append(breadcrumb([("/", "होम", "Home"), (None, "क्विज़", "Quiz")]))
+    body.append('<section class="section">\n  <div class="ncg-container">')
+    body.append('    <div class="section__head">\n      <p class="eyebrow">Quiz</p>')
+    body.append('      <h1><span class="hi">%s</span><span class="en">%s</span></h1>' % (title_hi, title_en))
+    body.append('      <p class="lead-lg"><span class="hi">हर सवाल एक आम स्थिति है। जवाब चुनने के बाद आपको कारण दिखेगा, और वह कारण साइट के उसी पेज से लिया गया है जिससे सवाल बना है। कुल 12 सवाल हैं।</span><span class="en">Each question is an everyday situation. After you choose, you see the reason, and the reason comes from the same page on this site the question was built from. There are 12 questions.</span></p>')
+    body.append('      <p class="form-note"><span class="hi">यह कोई परीक्षा नहीं है। नाम, नंबर या ईमेल नहीं माँगा जाता, जवाब कहीं भेजे नहीं जाते और स्कोर सेव नहीं होता।</span><span class="en">This is not an exam. No name, number or email is asked for, answers are not sent anywhere, and the score is not saved.</span></p>')
+    body.append("    </div>")
+    body.append('    <ol class="quiz" id="quiz">')
+    for n, q in enumerate(QUIZ, 1):
+        opts = []
+        for i, (hi, en) in enumerate(zip(q["opts_hi"], q["opts_en"])):
+            opts.append('          <button class="quiz__opt" type="button" data-i="%d">'
+                        '<span class="quiz__letter" aria-hidden="true">%s</span>'
+                        '<span class="quiz__opttext"><span class="hi">%s</span><span class="en">%s</span></span></button>'
+                        % (i, "ABC"[i], hi, en))
+        body.append('''      <li class="quiz__item" data-ans="%(ans)d">
+        <p class="quiz__count">%(n)d / %(total)d</p>
+        <h2 class="quiz__q"><span class="hi">%(q_hi)s</span><span class="en">%(q_en)s</span></h2>
+        <div class="quiz__opts" role="group" aria-label="Answer options">
+%(opts)s
+        </div>
+        <p class="quiz__verdict quiz__verdict--ok" hidden><span class="hi">सही: यह सुरक्षित तरीका है।</span><span class="en">Correct: that is the safe way.</span></p>
+        <p class="quiz__verdict quiz__verdict--no" hidden><span class="hi">यह सुरक्षित तरीका नहीं है। नीचे पेज का अपना जवाब पढ़ें।</span><span class="en">That is not the safe way. Read the page's own answer below.</span></p>
+        <details class="quiz__key">
+          <summary><span class="hi">जवाब और कारण देखें</span><span class="en">Show the answer and the reason</span></summary>
+          <p class="quiz__why"><span class="hi">%(why_hi)s</span><span class="en">%(why_en)s</span></p>
+          <p class="card-more"><a class="ncg-btn ncg-btn--ghost" href="/scams/%(slug)s/"><span class="hi">पूरा पेज पढ़ें →</span><span class="en">Read the full page →</span></a></p>
+        </details>
+      </li>''' % dict(ans=q["ans"], n=n, total=len(QUIZ), q_hi=q["q_hi"], q_en=q["q_en"],
+                        opts="\n".join(opts), why_hi=q["why_hi"], why_en=q["why_en"], slug=q["slug"]))
+    body.append("    </ol>")
+    body.append('''    <div class="quiz__result" id="quiz-result" hidden>
+      <h2><span class="hi">आपके जवाब</span><span class="en">Your answers</span></h2>
+      <p><span class="hi">आपने <strong class="quiz-score">0</strong> / %(total)d सवाल सही किए।</span><span class="en">You got <strong class="quiz-score">0</strong> / %(total)d right.</span></p>
+      <p><span class="hi">यह स्कोर कहीं सेव नहीं होता और कोई इसे देखता नहीं। जिन सवालों में जवाब छूटा, वहाँ दिया "पूरा पेज पढ़ें" लिंक खोलकर एक बार पढ़ लें।</span><span class="en">This score is not saved anywhere and nobody sees it. For the ones you missed, open the "read the full page" link there and read it once.</span></p>
+      <div class="quiz__actions">
+        <button class="ncg-btn ncg-btn--secondary" type="button" id="quiz-restart"><span class="hi">फिर से करें</span><span class="en">Start again</span></button>
+        <a class="ncg-btn" href="/practice/"><span class="hi">नकली संदेश पहचानें</span><span class="en">Spot the fake message</span></a>
+      </div>
+    </div>''' % dict(total=len(QUIZ)))
+    body.append('    <div class="stack stack-gap">')
+    body.append('''      <section class="ncg-card">
+        <h2><span class="hi">आगे क्या करें</span><span class="en">What to do next</span></h2>
+        <p><span class="hi">जवाबों के कारण उसी ठगी के पेज से आए हैं। किसी पेज को पूरा पढ़ने के लिए <a href="/scams/">साइबर ठगी के प्रकार</a> खोलें, और ठगी हो जाने पर क्या करना है वह <a href="/if-scammed/">यहाँ</a> दिया है।</span><span class="en">The reasons behind the answers come from the page for that scam. To read one in full, open <a href="/scams/">scam types</a>, and the steps after a fraud are <a href="/if-scammed/">here</a>.</span></p>
+      </section>
+      <section class="ncg-card">
+        <h2><span class="hi">अभ्यास और चेकलिस्ट</span><span class="en">Practice and checklist</span></h2>
+        <p><span class="hi">नकली संदेशों में ख़तरे के संकेत पहचानने का अभ्यास करें, और अपने खातों की जाँच के लिए छपने वाली चेकलिस्ट ले जाएँ।</span><span class="en">Practise spotting the warning signs in fake messages, and take the printable checklist for your own accounts.</span></p>
+        <p class="card-more"><a class="ncg-btn ncg-btn--secondary" href="/practice/"><span class="hi">अभ्यास करें</span><span class="en">Practise</span></a> <a class="ncg-btn ncg-btn--ghost" href="/checklist/"><span class="hi">चेकलिस्ट</span><span class="en">Checklist</span></a></p>
+      </section>''')
+    body.append("    </div>")
+    body.append("  </div>\n</section>")
+    return (head(title_hi, title_en, desc, path, "/quiz/", extra_head=JS_UI)
+            + "\n".join(body) + footer(INTERACTIVE_JS))
+
+
+def practice_page():
+    path = "/practice/"
+    title_hi = "अभ्यास: नकली संदेश पहचानें"
+    title_en = "Practice: spot the fake message"
+    desc = "चार नकली संदेश, अभ्यास के लिए बनाए गए। ख़तरे के संकेत चुनें और कारण पढ़ें। कोई असली लिंक या नंबर नहीं है।"
+    body = []
+    body.append(breadcrumb([("/", "होम", "Home"), (None, "अभ्यास", "Practice")]))
+    body.append('<section class="section">\n  <div class="ncg-container">')
+    body.append('    <div class="section__head">\n      <p class="eyebrow">Practice</p>')
+    body.append('      <h1><span class="hi">%s</span><span class="en">%s</span></h1>' % (title_hi, title_en))
+    body.append('      <p class="lead-lg"><span class="hi">नीचे चार संदेश हैं। चारों नकली हैं और सिर्फ़ अभ्यास के लिए बनाए गए हैं। हर संदेश में जो ख़तरे के संकेत दिखें उन्हें चुनें, फिर "जाँचें" दबाएँ।</span><span class="en">Four messages below. All four are fake and made only for practice. In each one, pick the warning signs you can see, then press "check".</span></p>')
+    body.append('      <p class="form-note"><span class="hi">इनमें दिए पते (.invalid) काम नहीं करते और नंबर अधूरा है, ताकि गलती से कोई उन पर क्लिक या कॉल न करे। आप जो चुनते हैं वह कहीं नहीं भेजा जाता।</span><span class="en">The addresses here (.invalid) do not work and the number is incomplete, so nobody can click or call one by accident. What you pick is not sent anywhere.</span></p>')
+    body.append("    </div>")
+    body.append('    <div class="stack" id="practice">')
+    for m in PRACTICE:
+        signs = []
+        for i, sg in enumerate(m["signs"]):
+            signs.append('          <button class="sign" type="button" data-i="%d" data-ok="%d" aria-pressed="false">'
+                         '<span class="sign__box" aria-hidden="true"></span>'
+                         '<span class="hi">%s</span><span class="en">%s</span></button>'
+                         % (i, 1 if sg["ok"] else 0, sg["hi"], sg["en"]))
+        why = []
+        for sg in m["signs"]:
+            why.append('            <li data-ok="%d"><span class="hi"><strong>%s</strong> %s</span>'
+                       '<span class="en"><strong>%s</strong> %s</span></li>'
+                       % (1 if sg["ok"] else 0, sg["hi"], sg["why_hi"], sg["en"], sg["why_en"]))
+        body.append('''      <article class="train" data-slug="%(slug)s">
+        <p class="train__badge"><span class="hi">अभ्यास उदाहरण</span><span class="en">Training example</span></p>
+        <p class="train__meta"><span class="hi">%(kind_hi)s · %(from_hi)s</span><span class="en">%(kind_en)s · %(from_en)s</span></p>
+        <p class="train__body"><span class="hi">%(body_hi)s</span><span class="en">%(body_en)s</span></p>
+        <p class="train__ask"><span class="hi">इस संदेश में ख़तरे के कौन-कौन से संकेत हैं? जो दिखें उन्हें चुनें।</span><span class="en">Which warning signs are in this message? Pick the ones you can see.</span></p>
+        <div class="train__signs" role="group" aria-label="Warning signs">
+%(signs)s
+        </div>
+        <div class="train__foot">
+          <button class="ncg-btn ncg-btn--secondary" type="button" data-check><span class="hi">जाँचें</span><span class="en">Check</span></button>
+          <p class="train__score" hidden><span class="hi">आपने 4 में से <strong class="train__n">0</strong> संकेत पकड़े।</span><span class="en">You caught <strong class="train__n">0</strong> of 4 signs.</span></p>
+        </div>
+        <details class="quiz__key train__key">
+          <summary><span class="hi">संकेत और कारण देखें</span><span class="en">Show the signs and the reasons</span></summary>
+          <ul class="train__why">
+%(why)s
+          </ul>
+          <p class="card-more"><a class="ncg-btn ncg-btn--ghost" href="/scams/%(slug)s/"><span class="hi">इस तरह की ठगी का पेज →</span><span class="en">The page for this scam →</span></a></p>
+        </details>
+      </article>''' % dict(slug=m["slug"], kind_hi=m["kind_hi"], kind_en=m["kind_en"],
+                        from_hi=m["from_hi"], from_en=m["from_en"],
+                        body_hi=m["body_hi"], body_en=m["body_en"],
+                        signs="\n".join(signs), why="\n".join(why)))
+    body.append("    </div>")
+    body.append('''    <div class="stack stack-gap">
+      <section class="ncg-card">
+        <h2><span class="hi">आगे क्या करें</span><span class="en">What to do next</span></h2>
+        <p><span class="hi">इसी तरह का संदेश असली ज़िंदगी में आए तो सबसे सुरक्षित काम है रुक जाना: लिंक न खोलें, पैसा न भेजें, और नंबर अपने आप आधिकारिक साइट से लें।</span><span class="en">If a message like this arrives for real, the safest move is to stop: do not open the link, do not send money, and take the number yourself from the official site.</span></p>
+        <p class="card-more"><a class="ncg-btn" href="/quiz/"><span class="hi">क्विज़ करें</span><span class="en">Take the quiz</span></a> <a class="ncg-btn ncg-btn--ghost" href="/scams/"><span class="hi">सभी ठगियाँ</span><span class="en">All scam types</span></a></p>
+      </section>
+    </div>''')
+    body.append("  </div>\n</section>")
+    return (head(title_hi, title_en, desc, path, "/practice/", extra_head=JS_UI)
+            + "\n".join(body) + footer(INTERACTIVE_JS))
+
+
+def checklist_page():
+    path = "/checklist/"
+    title_hi = "सुरक्षा चेकलिस्ट"
+    title_en = "Safety checklist"
+    desc = "छापने लायक चेकलिस्ट: खाते, भुगतान, फ़ोन और ठगी हो जाने पर ज़रूरी कदम।"
+    body = []
+    body.append(breadcrumb([("/", "होम", "Home"), (None, "चेकलिस्ट", "Checklist")]))
+    body.append('<section class="section">\n  <div class="ncg-container">')
+    body.append('    <div class="section__head">\n      <p class="eyebrow">Checklist</p>')
+    body.append('      <h1><span class="hi">%s</span><span class="en">%s</span></h1>' % (title_hi, title_en))
+    body.append('      <p class="lead-lg"><span class="hi">इसे छापकर या स्क्रीन पर देखकर अपने खातों की जाँच करें। जो ठीक न मिले, उसे उसी दिन ठीक कर लें।</span><span class="en">Print this or read it on screen and go through your own accounts. Fix whatever is not in place the same day.</span></p>')
+    body.append('      <p class="form-note"><span class="hi">जो टिक लगाएँ वे सिर्फ़ इस पेज पर रहते हैं: कहीं सेव नहीं होते, किसी को नहीं भेजे जाते, और पेज दोबारा खोलने पर मिट जाते हैं।</span><span class="en">The ticks stay on this page only: nothing is saved, nothing is sent anywhere, and they clear when the page is reloaded.</span></p>')
+    body.append("    </div>")
+    body.append('    <div class="checklist" id="checklist">')
+    for sec in CHECKLIST:
+        items = []
+        for hi, en in sec["items"]:
+            items.append('          <li><label class="check">'
+                         '<input type="checkbox">'
+                         '<span class="check__box" aria-hidden="true"></span>'
+                         '<span class="check__text"><span class="hi">%s</span><span class="en">%s</span></span>'
+                         '</label></li>' % (hi, en))
+        body.append('      <section class="ncg-card checklist__sec">\n'
+                    '        <h2><span class="hi">%s</span><span class="en">%s</span></h2>\n'
+                    '        <ul class="checklist__list">\n%s\n        </ul>\n'
+                    '      </section>' % (sec["hi"], sec["en"], "\n".join(items)))
+    body.append("    </div>")
+    body.append('''    <p class="stack-gap">
+      <button class="ncg-btn ncg-btn--secondary" type="button" data-print><span class="hi">छापें</span><span class="en">Print</span></button>
+      <a class="ncg-btn ncg-btn--ghost" href="/if-scammed/"><span class="hi">ठगी हो जाए तो क्या करें</span><span class="en">If a fraud happens</span></a>
+    </p>''')
+    body.append("  </div>\n</section>")
+    return (head(title_hi, title_en, desc, path, "/checklist/", extra_head=JS_UI)
+            + "\n".join(body) + footer(INTERACTIVE_JS))
+
+
 def sitemap():
     urls = [("/", "2026-12-16"), ("/scams/", "2026-12-16"), ("/if-scammed/", "2026-12-16"),
-            ("/about/", "2026-12-16"), ("/help/", "2026-12-16")]
+            ("/about/", "2026-12-16"), ("/help/", "2026-12-16"), ("/quiz/", "2026-12-16"),
+            ("/practice/", "2026-12-16"), ("/checklist/", "2026-12-16")]
     for s in SCAMS:
         urls.append(("/scams/%s/" % s["slug"], "2026-12-16"))
     rows = "\n".join(
@@ -613,6 +836,9 @@ def main():
     write("if-scammed/index.html", if_scammed())
     write("about/index.html", about())
     write("help/index.html", help_page())
+    write("quiz/index.html", quiz_page())
+    write("practice/index.html", practice_page())
+    write("checklist/index.html", checklist_page())
     write("sitemap.xml", sitemap())
 
 
