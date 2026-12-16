@@ -796,3 +796,40 @@ html:not(.js-ui) .train__signs, html:not(.js-ui) .train__foot { display: none; }
   .site-nav__link { padding-inline: 6px; font-size: 0.8125rem; }
   .lang button { padding-inline: 8px; font-size: 0.75rem; }
 }
+
+/* ---------- Profile page ---------- */
+.profile {
+  display: grid;
+  gap: var(--ncg-space-5);
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  align-items: start;
+}
+.profile > * { min-width: 0; }
+.profile__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--ncg-radius-lg);
+  border: 1px solid var(--ncg-border);
+  box-shadow: var(--ncg-shadow-sm);
+}
+.profile__text h1 { font-size: var(--ncg-fs-800); line-height: var(--ncg-lh-tight); margin-bottom: var(--ncg-space-2); }
+.profile__role {
+  margin-block-end: var(--ncg-space-3);
+  font-size: var(--ncg-fs-400);
+  font-weight: var(--ncg-fw-bold);
+  color: var(--ncg-ink-700);
+}
+.profile__links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ncg-space-2);
+  margin: var(--ncg-space-4) 0 0;
+  padding: 0;
+}
+.profile__links li { margin: 0; }
+@media (max-width: 719px) {
+  .profile { grid-template-columns: 1fr; gap: var(--ncg-space-4); }
+  .profile__photo { max-width: 15rem; }
+}

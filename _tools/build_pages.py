@@ -162,6 +162,7 @@ _FOOTER = """
           <li><a href="/checklist/"><span class="hi">चेकलिस्ट</span><span class="en">Checklist</span></a></li>
           <li><a href="/#contact"><span class="hi">संपर्क</span><span class="en">Contact</span></a></li>
           <li><a href="/privacy/"><span class="hi">निजता और अस्वीकरण</span><span class="en">Privacy and disclaimer</span></a></li>
+          <li><a href="/profile/"><span class="hi">हरिओम (संस्थापक)</span><span class="en">Hariom (founder)</span></a></li>
         </ul>
       </div>
       <div>
@@ -463,6 +464,7 @@ def about():
          "Sets out the right order of steps after a fraud, and points to the official channels.",
          "Gives an official source and a last-reviewed date with the information.",
          "Corrects mistakes; the route for a correction is below."], "ticklist"))
+    body.append('      <section class="ncg-card">\n        <h2><span class="hi">NCG कौन चलाता है</span><span class="en">Who runs NCG</span></h2>\n        <p><span class="hi">NCG को हरिओम चलाते हैं, जिन्होंने इसे जुलाई 2024 में शुरू किया। उनके बारे में और संपर्क के लिंक <a href="/profile/">प्रोफ़ाइल पेज</a> पर हैं।</span><span class="en">NCG is run by Hariom, who started it in July 2024. His profile and links are on the <a href="/profile/">profile page</a>.</span></p>\n      </section>')
     body.append('      <section class="ncg-card">\n        <h2><span class="hi">संपादकीय नीति</span><span class="en">Editorial policy</span></h2>\n        %s\n        <p><span class="hi">कोई गलती दिखे या कोई जानकारी पुरानी लगे तो <a href="/#contact">संपर्क फ़ॉर्म</a> से बताएँ। हम जाँच कर सुधार करेंगे।</span><span class="en">If you spot a mistake or something that looks out of date, tell us through the <a href="/#contact">contact form</a>. We will check and correct it.</span></p>\n      </section>' % ul(
         ["जहाँ संभव हो, सीधे आधिकारिक स्रोत का लिंक दिया जाता है।",
          "पुष्ट तथ्य और सामान्य सलाह को अलग-अलग रखा जाता है।",
@@ -821,6 +823,37 @@ def checklist_page():
 
 
 
+
+def profile_page():
+    path = "/profile/"
+    title_hi = "हरिओम, संस्थापक"
+    title_en = "Hariom, founder"
+    desc = "हरिओम: निश्चय साइबर गार्जियन्स के संस्थापक। पहचान और लिंक।"
+    body = []
+    body.append(breadcrumb([("/", "होम", "Home"), (None, "हरिओम", "Hariom")]))
+    body.append('<section class="section">\n  <div class="ncg-container">')
+    body.append('''    <div class="profile">
+      <div class="profile__photo">
+        <img src="/assets/img/hariom-800.jpg" width="800" height="800" alt="हरिओम — Hariom, founder of Nischaya Cyber Guardians">
+      </div>
+      <div class="profile__text">
+        <p class="eyebrow">Profile</p>
+        <h1>Hariom</h1>
+        <p class="profile__role"><span class="hi">संस्थापक, निश्चय साइबर गार्जियन्स</span><span class="en">Founder, Nischaya Cyber Guardians</span></p>
+        <p><span class="hi">निश्चय साइबर गार्जियन्स (NCG) जुलाई 2024 में शुरू हुआ, और इसे हरिओम चलाते हैं। यह एक मुफ़्त जागरूकता पहल है: साइबर ठगियाँ आसान भाषा में समझाना, और ठगी हो जाने पर आधिकारिक शिकायत तक का सही रास्ता बताना।</span><span class="en">Nischaya Cyber Guardians (NCG) started in July 2024 and is run by Hariom. It is a free awareness initiative: scams explained in plain language, and the right route to an official complaint if a fraud has already happened.</span></p>
+        <p><span class="hi">यहाँ के पेज वह खुद लिखते और जाँचते हैं: हर नंबर और नियम आधिकारिक साइट पर देखकर, और हर पेज पर जाँच की तारीख के साथ। कोई गलती दिखे तो सुधारते भी हैं।</span><span class="en">He writes and checks the pages here himself, confirming each number and rule on the official site and putting a checked date on every page. When a mistake is pointed out, he corrects it.</span></p>
+        <ul class="profile__links">
+          <li><a class="ncg-btn ncg-btn--secondary" href="https://www.linkedin.com/in/hariom-mishra-7a09a0447" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a class="ncg-btn ncg-btn--secondary" href="https://www.instagram.com/hariom_ietg/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a class="ncg-btn ncg-btn--secondary" href="https://github.com/cybernischaya" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </div>
+    </div>''')
+    body.append("  </div>\n</section>")
+    return (head(title_hi, title_en, desc, path, "/profile/")
+            + "\n".join(body) + footer())
+
+
 def privacy_page():
     path = "/privacy/"
     title_hi = "निजता और अस्वीकरण"
@@ -895,7 +928,7 @@ def sitemap():
     urls = [("/", "2026-12-16"), ("/scams/", "2026-12-16"), ("/if-scammed/", "2026-12-16"),
             ("/about/", "2026-12-16"), ("/help/", "2026-12-16"), ("/quiz/", "2026-12-16"),
             ("/practice/", "2026-12-16"), ("/checklist/", "2026-12-16"),
-            ("/privacy/", "2026-12-16")]
+            ("/privacy/", "2026-12-16"), ("/profile/", "2026-12-16")]
     for s in SCAMS:
         urls.append(("/scams/%s/" % s["slug"], "2026-12-16"))
     rows = "\n".join(
@@ -916,6 +949,7 @@ def main():
     write("practice/index.html", practice_page())
     write("checklist/index.html", checklist_page())
     write("privacy/index.html", privacy_page())
+    write("profile/index.html", profile_page())
     write("sitemap.xml", sitemap())
 
 
