@@ -22,7 +22,7 @@ NAV = [
     ("/", "होम", "Home"),
     ("/scams/", "सुरक्षा सीखें", "Learn safety"),
     ("/if-scammed/", "ठगी हो गई", "If scammed"),
-    ("/#help", "आधिकारिक मदद", "Official help"),
+    ("/help/", "आधिकारिक मदद", "Official help"),
     ("/about/", "NCG के बारे में", "About"),
     ("/#contact", "संपर्क", "Contact"),
 ]
@@ -425,9 +425,178 @@ def about():
     return head(title_hi, title_en, desc, path, "/about/") + "\n".join(body) + footer()
 
 
+# ---------------------------------------------------------------------------
+# Official help directory.
+# Every entry below was fetched from the organisation's own site on the date
+# shown. A phone number appears only where that official page displays it.
+# CERT-In's own "Incident Reporting" deep link returned "URL not found", so only
+# the site root is published for it.
+# ---------------------------------------------------------------------------
+HELP = [
+    {
+        "name_hi": "1930, राष्ट्रीय साइबर ठगी हेल्पलाइन",
+        "name_en": "1930, national cyber fraud helpline",
+        "what_hi": "पैसों की साइबर ठगी की तुरंत शिकायत के लिए सरकारी हेल्पलाइन। पैसा कटते ही कॉल करें।",
+        "what_en": "The government helpline for reporting financial cyber fraud immediately. Call it the moment money is taken.",
+        "phone": "1930",
+        "url": None,
+        "src_hi": "cyberpolice.nic.in, CFCFRMS FAQ (1930 हेल्पलाइन) और CSIR-NAL, Cyber Jaagrookta (24x7)",
+        "src_en": "cyberpolice.nic.in, CFCFRMS FAQ (1930 helpline) and CSIR-NAL, Cyber Jaagrookta (24x7)",
+        "src_url": "https://www.nal.res.in/en/cyber-jagrookta",
+    },
+    {
+        "name_hi": "राष्ट्रीय साइबर अपराध रिपोर्टिंग पोर्टल (NCRP)",
+        "name_en": "National Cyber Crime Reporting Portal (NCRP)",
+        "what_hi": "सभी तरह के साइबर अपराध की ऑनलाइन शिकायत। पोर्टल का विशेष ध्यान महिलाओं और बच्चों के खिलाफ साइबर अपराध पर है। शिकायत पुलिस के पास जाती है।",
+        "what_en": "Online complaints for all cyber crime, with a special focus on cyber crime against women and children. Complaints are handled by the police.",
+        "phone": None,
+        "url": "https://cybercrime.gov.in/",
+        "src_hi": "cybercrime.gov.in FAQ पेज",
+        "src_en": "cybercrime.gov.in FAQ page",
+        "src_url": "https://cybercrime.gov.in/Webform/Accept.aspx/FAQ.aspx",
+    },
+    {
+        "name_hi": "112, पुलिस और आपातकालीन हेल्पलाइन",
+        "name_en": "112, police and emergency helpline",
+        "what_hi": "तुरंत खतरे, हिंसा या आपात स्थिति के लिए राष्ट्रीय पुलिस हेल्पलाइन।",
+        "what_en": "The national police helpline for immediate danger, violence or an emergency.",
+        "phone": "112",
+        "url": None,
+        "src_hi": "cybercrime.gov.in FAQ",
+        "src_en": "cybercrime.gov.in FAQ",
+        "src_url": "https://cybercrime.gov.in/Webform/Accept.aspx/FAQ.aspx",
+    },
+    {
+        "name_hi": "181, महिला हेल्पलाइन",
+        "name_en": "181, women's helpline",
+        "what_hi": "महिलाओं के लिए राष्ट्रीय हेल्पलाइन। सेक्सटॉर्शन, धमकी या घरेलू हिंसा में मदद और सहारा।",
+        "what_en": "The national helpline for women. Support in cases of sextortion, threats or domestic violence.",
+        "phone": "181",
+        "url": None,
+        "src_hi": "cybercrime.gov.in FAQ",
+        "src_en": "cybercrime.gov.in FAQ",
+        "src_url": "https://cybercrime.gov.in/Webform/Accept.aspx/FAQ.aspx",
+    },
+    {
+        "name_hi": "भारतीय रिज़र्व बैंक (RBI)",
+        "name_en": "Reserve Bank of India (RBI)",
+        "what_hi": "देश का केंद्रीय बैंक। बैंकों और RBI में रजिस्टर्ड संस्थाओं से जुड़ी शिकायत का रास्ता इसकी वेबसाइट पर है। साइबर ठगी की शिकायत 1930 और cybercrime.gov.in पर होती है, RBI पर नहीं।",
+        "what_en": "The country's central bank. Its site carries the route for complaints about banks and RBI-regulated entities. Cyber fraud itself is reported on 1930 and cybercrime.gov.in, not to the RBI.",
+        "phone": None,
+        "url": "https://www.rbi.org.in/",
+        "src_hi": "rbi.org.in मुखपृष्ठ",
+        "src_en": "rbi.org.in home page",
+        "src_url": "https://www.rbi.org.in/",
+    },
+    {
+        "name_hi": "नेशनल पेमेंट्स कॉरपोरेशन ऑफ़ इंडिया (NPCI)",
+        "name_en": "National Payments Corporation of India (NPCI)",
+        "what_hi": "UPI और दूसरे रिटेल पेमेंट सिस्टम चलाने वाली संस्था। यह उपभोक्ता शिकायत का पोर्टल नहीं है; पेमेंट से जुड़ी शिकायत अपने बैंक या पेमेंट ऐप से करें।",
+        "what_en": "The body that runs UPI and other retail payment systems. It is not a consumer complaints desk; take a payment complaint to your bank or payment app.",
+        "phone": None,
+        "url": "https://www.npci.org.in/",
+        "src_hi": "npci.org.in मुखपृष्ठ",
+        "src_en": "npci.org.in home page",
+        "src_url": "https://www.npci.org.in/",
+    },
+    {
+        "name_hi": "भारतीय प्रतिभूति और विनिमय बोर्ड (SEBI)",
+        "name_en": "Securities and Exchange Board of India (SEBI)",
+        "what_hi": "शेयर बाज़ार और निवेश का नियामक। निवेश की शिकायत के लिए टोल फ्री हेल्पलाइन और ऑनलाइन शिकायत का रास्ता इसकी वेबसाइट पर है। जिस ब्रोकर या सलाहकार से निवेश कर रहे हैं, वह SEBI में रजिस्टर्ड है या नहीं, यहीं जाँचें।",
+        "what_en": "The regulator for the securities market and investments. Its site carries a toll-free helpline and an online complaint route. Check here whether a broker or adviser you are dealing with is registered with SEBI.",
+        "phone": "1800 266 7575 / 1800 22 7575",
+        "url": "https://www.sebi.gov.in/",
+        "src_hi": "sebi.gov.in मुखपृष्ठ (Toll Free Helpline)",
+        "src_en": "sebi.gov.in home page (Toll Free Helpline)",
+        "src_url": "https://www.sebi.gov.in/",
+    },
+    {
+        "name_hi": "इंडियन कंप्यूटर इमरजेंसी रिस्पॉन्स टीम (CERT-In)",
+        "name_en": "Indian Computer Emergency Response Team (CERT-In)",
+        "what_hi": "कंप्यूटर सुरक्षा घटनाओं पर काम करने वाली राष्ट्रीय नोडल एजेंसी। वेबसाइट पर घटना और भेद्यता की रिपोर्टिंग का अलग हिस्सा है।",
+        "what_en": "The national nodal agency for responding to computer security incidents. Its site has a separate incident and vulnerability reporting section.",
+        "phone": None,
+        "url": "https://www.cert-in.org.in/",
+        "src_hi": "cert-in.org.in मुखपृष्ठ",
+        "src_en": "cert-in.org.in home page",
+        "src_url": "https://www.cert-in.org.in/",
+    },
+    {
+        "name_hi": "संचार साथी, चक्षु (धोखाधड़ी वाली कॉल और SMS)",
+        "name_en": "Sanchar Saathi, Chakshu (fraud calls and SMS)",
+        "what_hi": "संदिग्ध ठगी वाली कॉल, SMS या WhatsApp संदेश की शिकायत। पोर्टल पर लिखा है कि शिकायत 30 दिन के अंदर करें।",
+        "what_en": "Report a suspected fraud call, SMS or WhatsApp message. The portal states that the report should be made within 30 days.",
+        "phone": None,
+        "url": "https://www.sancharsaathi.gov.in/sfc/",
+        "src_hi": "sancharsaathi.gov.in/sfc",
+        "src_en": "sancharsaathi.gov.in/sfc",
+        "src_url": "https://www.sancharsaathi.gov.in/sfc/",
+    },
+    {
+        "name_hi": "राष्ट्रीय उपभोक्ता हेल्पलाइन (NCH)",
+        "name_en": "National Consumer Helpline (NCH)",
+        "what_hi": "सामान या सेवा से जुड़ी उपभोक्ता शिकायत के लिए। ऑनलाइन शिकायत, WhatsApp और ऐप से भी शिकायत की सुविधा है।",
+        "what_en": "For consumer complaints about goods or services. It takes complaints through its website, WhatsApp and an app as well.",
+        "phone": "8800001915",
+        "url": "https://consumerhelpline.gov.in/",
+        "src_hi": "consumerhelpline.gov.in मुखपृष्ठ",
+        "src_en": "consumerhelpline.gov.in home page",
+        "src_url": "https://consumerhelpline.gov.in/",
+    },
+]
+
+
+def help_page():
+    path = "/help/"
+    title_hi = "आधिकारिक मदद: सरकारी नंबर और पोर्टल"
+    title_en = "Official help: government numbers and portals"
+    desc = "जाँचे हुए आधिकारिक नंबर और पोर्टल: 1930, cybercrime.gov.in, 112, 181, RBI, NPCI, SEBI, CERT-In, संचार साथी और उपभोक्ता हेल्पलाइन।"
+    body = []
+    body.append(breadcrumb([("/", "होम", "Home"), (None, "आधिकारिक मदद", "Official help")]))
+    body.append('<section class="section">\n  <div class="ncg-container">')
+    body.append('    <div class="section__head">\n      <p class="eyebrow">Official help</p>')
+    body.append('      <h1><span class="hi">%s</span><span class="en">%s</span></h1>' % (title_hi, title_en))
+    body.append('      <p class="lead-lg"><span class="hi">नीचे दिए हर नंबर और लिंक को उसकी आधिकारिक वेबसाइट पर 16 दिसंबर 2026 को जाँचा गया है। नंबर और प्रक्रिया बदल सकते हैं, इसलिए शिकायत से पहले आधिकारिक साइट पर मौजूदा जानकारी देख लें।</span><span class="en">Every number and link below was checked on the organisation\'s own website on 16 December 2026. Numbers and procedures change, so check the current instructions on the official site before you act.</span></p>')
+    body.append("    </div>")
+    body.append("""    <div class="urgent urgent--compact">
+      <p><span class="hi"><strong>पैसा कट गया है?</strong> पहले <a href="tel:1930">1930</a> पर कॉल करें और अपने बैंक को बताएँ।</span><span class="en"><strong>Money already gone?</strong> Call <a href="tel:1930">1930</a> first and tell your bank.</span></p>
+    </div>""")
+    body.append('    <div class="stack">')
+    for e in HELP:
+        parts = ['      <section class="ncg-card help-item">']
+        parts.append('        <h2><span class="hi">%s</span><span class="en">%s</span></h2>' % (e["name_hi"], e["name_en"]))
+        parts.append('        <p><span class="hi">%s</span><span class="en">%s</span></p>' % (e["what_hi"], e["what_en"]))
+        contact = []
+        if e["phone"]:
+            tel = e["phone"].split(" / ")[0].replace(" ", "")
+            contact.append('<a class="ncg-btn ncg-btn--danger" href="tel:%s">%s %s</a>'
+                           % (tel, PHONE_ICON, e["phone"]))
+        if e["url"]:
+            contact.append('<a class="ncg-btn ncg-btn--secondary" href="%s" target="_blank" rel="noopener noreferrer">%s</a>'
+                           % (e["url"], e["url"].split("//")[-1].rstrip("/")))
+        if contact:
+            parts.append('        <div class="help-item__actions">%s</div>' % "".join(contact))
+        parts.append('        <p class="form-note"><span class="hi">स्रोत: <a href="%s" target="_blank" rel="noopener noreferrer">%s</a>, 16 दिसंबर 2026 को जाँचा गया।</span><span class="en">Source: <a href="%s" target="_blank" rel="noopener noreferrer">%s</a>, checked 16 December 2026.</span></p>'
+                     % (e["src_url"], e["src_hi"], e["src_url"], e["src_en"]))
+        parts.append('      </section>')
+        body.append("\n".join(parts))
+    body.append('      <section class="ncg-card ncg-card--plain">\n        <h2><span class="hi">इन बातों का ध्यान रखें</span><span class="en">Keep these in mind</span></h2>\n        %s\n      </section>'
+                % ul(["कोई भी शिकायत पैसा वापस मिलने की गारंटी नहीं है।",
+                      "NCG इनमें से कोई संस्था नहीं है और कोई शिकायत दर्ज नहीं करता।",
+                      "नंबर हमेशा आधिकारिक वेबसाइट से लें, सर्च रिज़ल्ट या WhatsApp फ़ॉरवर्ड से नहीं।",
+                      "किसी भी हेल्पलाइन पर OTP, PIN या पासवर्ड न बताएँ; कोई सरकारी हेल्पलाइन यह नहीं माँगती।"],
+                     ["No complaint guarantees that money comes back.",
+                      "NCG is none of these organisations and files no complaints.",
+                      "Always take a number from the official website, not from a search result or a WhatsApp forward.",
+                      "Never give an OTP, PIN or password on any helpline; no government helpline asks for one."], "neverlist"))
+    body.append("    </div>")
+    body.append("  </div>\n</section>")
+    return head(title_hi, title_en, desc, path, "/help/") + "\n".join(body) + footer()
+
+
 def sitemap():
     urls = [("/", "2026-12-16"), ("/scams/", "2026-12-16"), ("/if-scammed/", "2026-12-16"),
-            ("/about/", "2026-12-16")]
+            ("/about/", "2026-12-16"), ("/help/", "2026-12-16")]
     for s in SCAMS:
         urls.append(("/scams/%s/" % s["slug"], "2026-12-16"))
     rows = "\n".join(
@@ -443,6 +612,7 @@ def main():
     write("scams/index.html", scams_index())
     write("if-scammed/index.html", if_scammed())
     write("about/index.html", about())
+    write("help/index.html", help_page())
     write("sitemap.xml", sitemap())
 
 

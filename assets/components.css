@@ -448,3 +448,8 @@
 .scam-card__title { font-size: var(--ncg-fs-500); margin-bottom: var(--ncg-space-2); }
 .scam-card__title a { text-decoration: none; color: var(--ncg-navy-900); }
 .scam-card__title a:hover { color: var(--ncg-link-hover); text-decoration: underline; }
+
+/* ---------- Official help directory ---------- */
+.help-item h2 { font-size: var(--ncg-fs-500); }
+.help-item__actions { display: flex; flex-wrap: wrap; gap: var(--ncg-space-2); margin-block: var(--ncg-space-3) var(--ncg-space-2); }
+.help-item__actions .ncg-btn { min-width: 0; }
