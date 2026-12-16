@@ -9,6 +9,7 @@ _tools/ starts with an underscore, so GitHub Pages' Jekyll build leaves it out
 of the published site.
 """
 
+import datetime
 import os
 import sys
 
@@ -152,8 +153,13 @@ def breadcrumb(trail):
             '<ol>%s</ol></div></nav>' % "".join(parts))
 
 
+YEAR = datetime.date.today().year
+
+
 def footer(extra_scripts=""):
-    html = _FOOTER
+    # The copyright year is generated at build time, not typed in, so a rebuild
+    # in a later year never leaves a stale year in the footer.
+    html = _FOOTER.replace("© 2026", "© %d" % YEAR)
     if extra_scripts:
         html = html.replace('<script src="/assets/site.js" defer></script>',
                             extra_scripts + '\n<script src="/assets/site.js" defer></script>')
