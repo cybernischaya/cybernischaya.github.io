@@ -10,7 +10,9 @@ of the published site.
 """
 
 import datetime
+import hashlib
 import os
+import re
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -19,6 +21,22 @@ from content import (SCAMS, LAST_REVIEWED_HI, LAST_REVIEWED_EN,  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://cybernischaya.github.io"
+def _asset_v(rel):
+    """Content hash of one asset file, 8 hex chars, for cache-busting.
+
+    GitHub Pages serves everything with cache-control: max-age=600, so a deploy
+    can otherwise pair new HTML with ten-minute-old CSS. The URL changes whenever
+    the bytes change, so a deploy can never serve a stale stylesheet.
+    """
+    path = os.path.join(ROOT, rel)
+    with open(path, "rb") as fh:
+        return hashlib.sha1(fh.read()).hexdigest()[:8]
+
+
+def asset_url(rel):
+    return "/%s?v=%s" % (rel, _asset_v(rel))
+
+
 
 NAV = [
     ("/", "होम", "Home"),
@@ -31,7 +49,7 @@ NAV = [
 ]
 
 JS_UI = '<script>document.documentElement.classList.add("js-ui");</script>\n'
-INTERACTIVE_JS = '<script src="/assets/interactive.js" defer></script>'
+INTERACTIVE_JS = '<script src="%s" defer></script>' % asset_url("assets/interactive.js")
 
 SHIELD = """      <svg class="brand__mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
         <rect width="64" height="64" rx="14" fill="#0B1428"/>
@@ -99,9 +117,9 @@ def head(title_hi, title_en, desc, path, active, extra_head="", jsonld=""):
 <meta name="twitter:title" content="%(title_hi)s">
 <meta name="twitter:description" content="%(desc)s">
 <link rel="icon" href="data:image/svg+xml,%%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%%3E%%3Crect width='64' height='64' rx='12' fill='%%230B1428'/%%3E%%3Cpath d='M32 12l14 6v12c0 10-6 17-14 22-8-5-14-12-14-22V18z' fill='none' stroke='%%2321D4FD' stroke-width='4'/%%3E%%3C/svg%%3E">
-<link rel="stylesheet" href="/assets/tokens.css">
-<link rel="stylesheet" href="/assets/base.css">
-<link rel="stylesheet" href="/assets/components.css">
+<link rel="stylesheet" href="%(css_tokens)s">
+<link rel="stylesheet" href="%(css_base)s">
+<link rel="stylesheet" href="%(css_components)s">
 %(extra_head)s%(jsonld)s</head>
 <body class="ncg-ui" id="top">
 
@@ -138,7 +156,12 @@ def head(title_hi, title_en, desc, path, active, extra_head="", jsonld=""):
 <main id="main">
 """ % dict(title_hi=esc(title_hi), desc=esc(desc), url=url, nav="\n".join(nav_items),
            shield=SHIELD, extra_head=extra_head, jsonld=jsonld,
-           og_url=SITE + og_path, og_alt=esc(og_alt))
+           og_url=SITE + og_path, og_alt=esc(og_alt),
+           css_tokens=asset_url("assets/tokens.css"),
+           css_base=asset_url("assets/base.css"),
+           css_components=asset_url("assets/components.css"),
+           js_site=asset_url("assets/site.js"),
+           js_parth=asset_url("parth.js"))
 
 
 def breadcrumb(trail):
@@ -215,8 +238,8 @@ _FOOTER = """
   <a class="ncg-btn ncg-btn--secondary" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer"><span class="hi">शिकायत</span><span class="en">Complaint</span></a>
 </div>
 
-<script src="/assets/site.js" defer></script>
-<script src="/parth.js?v=1" defer></script>
+<script src="%(js_site)s" defer></script>
+<script src="%(js_parth)s" defer></script>
 </body>
 </html>
 """
@@ -973,6 +996,23 @@ def sitemap():
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n%s\n</urlset>\n' % rows)
 
 
+def stamp_index():
+    """Put the same content-hash query on the asset links in index.html.
+
+    index.html is maintained by hand, so this step keeps its cache-busting
+    generated rather than hand-edited. Idempotent: the pattern matches an
+    existing ?v=... and replaces it with the current hash.
+    """
+    path = os.path.join(ROOT, "index.html")
+    with open(path, encoding="utf-8") as fh:
+        html = fh.read()
+    for rel in ("assets/tokens.css", "assets/base.css", "assets/components.css",
+                "assets/site.js", "assets/interactive.js", "parth.js"):
+        html = re.sub(re.escape("/" + rel) + r"(\?v=[0-9a-f]+)?", asset_url(rel), html)
+    with open(path, "w", encoding="utf-8") as fh:
+        fh.write(html)
+
+
 def main():
     for s in SCAMS:
         write("scams/%s/index.html" % s["slug"], scam_page(s))
@@ -986,6 +1026,7 @@ def main():
     write("privacy/index.html", privacy_page())
     write("profile/index.html", profile_page())
     write("sitemap.xml", sitemap())
+    stamp_index()
 
 
 if __name__ == "__main__":

@@ -156,7 +156,7 @@
 
 /* --- Focus: one visible, high-contrast ring everywhere ------------------- */
 .ncg-ui :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
-  outline: 3px solid var(--ncg-blue-700);
+  outline: 3px solid var(--ncg-accent);
   outline-offset: 2px;
   border-radius: var(--ncg-radius-xs);
 }
@@ -297,7 +297,7 @@
   border-radius: var(--ncg-radius-sm);
   width: 100%;
 }
-.ncg-input:focus-visible { outline: 3px solid var(--ncg-blue-700); outline-offset: 1px; }
+.ncg-input:focus-visible { outline: 3px solid var(--ncg-accent); outline-offset: 1px; }
 .ncg-hint { font-size: var(--ncg-fs-200); color: var(--ncg-text-muted); }
 .ncg-error { font-size: var(--ncg-fs-200); color: var(--ncg-danger-600); font-weight: var(--ncg-fw-medium); }
 
@@ -367,7 +367,7 @@
   --ncg-link-hover: #B4F4FF;
   /* the older per-control focus rules use the blue primitive; in dark it must be
      the accent, or a ring on a card drops under 3:1 */
-  --ncg-blue-700: #35E5FF;
+  --ncg-blue-700: #0A63C9;   /* primary fill; white text is 5.7:1 on it */
   --ncg-accent: #35E5FF;
   --ncg-accent-ink: #35E5FF;
 

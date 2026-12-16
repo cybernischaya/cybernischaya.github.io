@@ -245,7 +245,7 @@
   flex: 0 0 auto;
 }
 .quick details[open] summary::after { content: "\2212"; }
-.quick summary:focus-visible { outline: 3px solid var(--ncg-blue-700); outline-offset: 2px; border-radius: var(--ncg-radius-md); }
+.quick summary:focus-visible { outline: 3px solid var(--ncg-accent); outline-offset: 2px; border-radius: var(--ncg-radius-md); }
 .quick__body { padding: 0 var(--ncg-space-4) var(--ncg-space-4); }
 .quick__body ol { margin: 0; }
 .quick__body li { margin-block-end: var(--ncg-space-2); }
@@ -495,7 +495,7 @@ html:not(.js-ui) .filters { display: none; }
   border: 1px solid var(--ncg-border-strong);
   border-radius: var(--ncg-radius-sm);
 }
-.filters__input:focus-visible { outline: 3px solid var(--ncg-blue-700); outline-offset: 2px; }
+.filters__input:focus-visible { outline: 3px solid var(--ncg-accent); outline-offset: 2px; }
 .filters__group { border: 0; margin: 0; padding: 0; min-width: 0; }
 .filters__group legend {
   padding: 0;
@@ -520,7 +520,7 @@ html:not(.js-ui) .filters { display: none; }
   cursor: pointer;
 }
 .chip:hover { border-color: var(--ncg-blue-600); color: var(--ncg-link-hover); }
-.chip:focus-visible { outline: 3px solid var(--ncg-blue-700); outline-offset: 2px; }
+.chip:focus-visible { outline: 3px solid var(--ncg-accent); outline-offset: 2px; }
 .chip[aria-pressed="true"] { background: var(--ncg-surface-strong); border-color: var(--ncg-text); color: var(--ncg-text-on-dark); }
 .chip[aria-pressed="true"]::before { content: "\2713"; margin-inline-end: var(--ncg-space-2); font-weight: var(--ncg-fw-bold); }
 .filters__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ncg-space-3); }
@@ -574,7 +574,7 @@ html:not(.js-ui) .quiz__opts { display: none; }
   cursor: pointer;
 }
 .quiz__opt:hover { border-color: var(--ncg-blue-600); background: var(--ncg-blue-100); }
-.quiz__opt:focus-visible { outline: 3px solid var(--ncg-blue-700); outline-offset: 2px; }
+.quiz__opt:focus-visible { outline: 3px solid var(--ncg-accent); outline-offset: 2px; }
 .quiz__letter {
   flex: 0 0 1.6rem;
   width: 1.6rem;
@@ -619,7 +619,7 @@ html:not(.js-ui) .quiz__opts { display: none; }
 .quiz__key summary::-webkit-details-marker { display: none; }
 .quiz__key summary::after { content: "+"; font-size: 1.15rem; line-height: 1; }
 .quiz__key[open] summary::after { content: "\2212"; }
-.quiz__key summary:focus-visible { outline: 3px solid var(--ncg-blue-700); outline-offset: 2px; border-radius: var(--ncg-radius-sm); }
+.quiz__key summary:focus-visible { outline: 3px solid var(--ncg-accent); outline-offset: 2px; border-radius: var(--ncg-radius-sm); }
 .quiz__why { margin-block: var(--ncg-space-2) 0; font-size: var(--ncg-fs-200); color: var(--ncg-ink-700); }
 
 .quiz__result {
@@ -631,7 +631,7 @@ html:not(.js-ui) .quiz__opts { display: none; }
   border-radius: var(--ncg-radius-lg);
 }
 .quiz__result h2 { font-size: var(--ncg-fs-600); }
-.quiz__result:focus-visible { outline: 3px solid var(--ncg-blue-700); outline-offset: 3px; }
+.quiz__result:focus-visible { outline: 3px solid var(--ncg-accent); outline-offset: 3px; }
 .quiz__actions { display: flex; flex-wrap: wrap; gap: var(--ncg-space-3); }
 
 /* ---------- Practice messages ---------- */
@@ -693,7 +693,7 @@ html:not(.js-ui) .train__signs, html:not(.js-ui) .train__foot { display: none; }
   cursor: pointer;
 }
 .sign:hover { border-color: var(--ncg-blue-600); }
-.sign:focus-visible { outline: 3px solid var(--ncg-blue-700); outline-offset: 2px; }
+.sign:focus-visible { outline: 3px solid var(--ncg-accent); outline-offset: 2px; }
 .sign__box {
   flex: 0 0 1.35rem;
   width: 1.35rem;
@@ -775,7 +775,7 @@ html:not(.js-ui) .train__signs, html:not(.js-ui) .train__foot { display: none; }
 }
 .check input:checked + .check__box { background: var(--ncg-ok-600); border-color: var(--ncg-ok-600); }
 .check input:checked + .check__box::before { content: "\2713"; }
-.check input:focus-visible + .check__box { outline: 3px solid var(--ncg-blue-700); outline-offset: 2px; }
+.check input:focus-visible + .check__box { outline: 3px solid var(--ncg-accent); outline-offset: 2px; }
 .check__text { min-width: 0; }
 
 /* ---------- Print: the checklist on paper, without the site chrome ---------- */
@@ -922,3 +922,8 @@ html:not(.js-ui) .train__signs, html:not(.js-ui) .train__foot { display: none; }
    not a pastel: white text and a white focus ring both clear the floor on it */
 .ncg-ui .ncg-btn--danger { background: #C62828 !important; color: #FFFFFF !important; border-color: #C62828 !important; }
 .ncg-ui .ncg-btn--danger:hover { background: #A81F1F !important; }
+
+/* Default (primary) button: a solid blue with white text, 5.7:1. The accent
+   cyan is a highlight colour, not a fill for white text (that was 1.52:1). */
+.ncg-ui .ncg-btn:not([class*="--"]) { background: #0A63C9 !important; color: #FFFFFF !important; border-color: #0A63C9 !important; }
+.ncg-ui .ncg-btn:not([class*="--"]):hover { background: #08539F !important; }
