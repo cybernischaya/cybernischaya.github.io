@@ -14,7 +14,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from content import (SCAMS, LAST_REVIEWED_HI, LAST_REVIEWED_EN,  # noqa: E402
-                     QUIZ, PRACTICE, CHECKLIST, NEEDS, WHO, SCAM_TAGS)
+                     QUIZ, PRACTICE, CHECKLIST, NEEDS, WHO, SCAM_TAGS, OG_CARDS)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = "https://cybernischaya.github.io"
@@ -46,8 +46,20 @@ def esc(text):
             .replace('"', "&quot;"))
 
 
+DEFAULT_OG = "/assets/img/og-1200x630.jpg"
+DEFAULT_OG_ALT = ("Nischaya Cyber Guardians — साइबर ठगी से बचाव, "
+                  "cyber safety in Hindi and English")
+
+
 def head(title_hi, title_en, desc, path, active, extra_head="", jsonld=""):
     url = SITE + path
+    # One card per shareable page, built from the same table by build_og.py.
+    card = OG_CARDS.get(path)
+    if card:
+        og_path = "/assets/img/og/" + card[3]
+        og_alt = "%s. %s" % (card[1], card[2])
+    else:
+        og_path, og_alt = DEFAULT_OG, DEFAULT_OG_ALT
     nav_items = []
     for href, hi, en in NAV:
         current = ' aria-current="page"' if href == active else ""
@@ -75,14 +87,14 @@ def head(title_hi, title_en, desc, path, active, extra_head="", jsonld=""):
 <meta property="og:url" content="%(url)s">
 <meta property="og:locale" content="hi_IN">
 <meta property="og:locale:alternate" content="en_IN">
-<meta property="og:image" content="https://cybernischaya.github.io/assets/img/og-1200x630.jpg">
+<meta property="og:image" content="%(og_url)s">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Nischaya Cyber Guardians — साइबर ठगी से बचाव, cyber safety in Hindi and English">
+<meta property="og:image:alt" content="%(og_alt)s">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://cybernischaya.github.io/assets/img/og-1200x630.jpg">
-<meta name="twitter:image:alt" content="Nischaya Cyber Guardians — साइबर ठगी से बचाव">
+<meta name="twitter:image" content="%(og_url)s">
+<meta name="twitter:image:alt" content="%(og_alt)s">
 <meta name="twitter:title" content="%(title_hi)s">
 <meta name="twitter:description" content="%(desc)s">
 <link rel="icon" href="data:image/svg+xml,%%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%%3E%%3Crect width='64' height='64' rx='12' fill='%%230B1428'/%%3E%%3Cpath d='M32 12l14 6v12c0 10-6 17-14 22-8-5-14-12-14-22V18z' fill='none' stroke='%%2321D4FD' stroke-width='4'/%%3E%%3C/svg%%3E">
@@ -124,7 +136,8 @@ def head(title_hi, title_en, desc, path, active, extra_head="", jsonld=""):
 
 <main id="main">
 """ % dict(title_hi=esc(title_hi), desc=esc(desc), url=url, nav="\n".join(nav_items),
-           shield=SHIELD, extra_head=extra_head, jsonld=jsonld)
+           shield=SHIELD, extra_head=extra_head, jsonld=jsonld,
+           og_url=SITE + og_path, og_alt=esc(og_alt))
 
 
 def breadcrumb(trail):

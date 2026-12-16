@@ -1080,3 +1080,53 @@ CHECKLIST = [
         ],
     },
 ]
+
+
+# ---------------------------------------------------------------------------
+# Open Graph cards: one 1200x630 image per page people actually share.
+# Built by _tools/build_og.py from this table, and referenced from head() in
+# build_pages.py, so the image and the tag can never drift apart.
+# Fields: eyebrow label, English page title, one-line subtitle, file name.
+# English only on the cards: a preview that ships tofu boxes for Devanagari
+# would be worse than a plain English card.
+# ---------------------------------------------------------------------------
+OG_CARDS = {
+    "/scams/upi-otp/": ("SCAM EXPLAINED", "UPI / OTP fraud",
+                        "How the OTP trick works, and the 1930 route to report it", "upi-otp.jpg"),
+    "/scams/phishing/": ("SCAM EXPLAINED", "Fake links / phishing",
+                         "The link looks real. Check the domain before you tap.", "phishing.jpg"),
+    "/scams/job/": ("SCAM EXPLAINED", "Fake job / part-time offer",
+                    "No real employer asks for a fee, a deposit or your bank details", "job.jpg"),
+    "/scams/loan-app/": ("SCAM EXPLAINED", "Loan app trap",
+                         "Contacts, photos and blackmail: what these apps take", "loan-app.jpg"),
+    "/scams/lottery-kyc/": ("SCAM EXPLAINED", "Lottery / prize / KYC",
+                            "A prize you never entered is never yours", "lottery-kyc.jpg"),
+    "/scams/sextortion/": ("SCAM EXPLAINED", "Sextortion / morphed photo",
+                           "Do not pay. Report it. The law is on your side.", "sextortion.jpg"),
+    "/scams/customer-care/": ("SCAM EXPLAINED", "Fake customer care",
+                              "Search results can be ads for a fake support desk", "customer-care.jpg"),
+    "/scams/investment/": ("SCAM EXPLAINED", "Investment / trading scam",
+                           "Guaranteed returns are the oldest line there is", "investment.jpg"),
+    "/scams/account-takeover/": ("SCAM EXPLAINED", "Social media account takeover",
+                                 "How accounts are taken, and how to get yours back", "account-takeover.jpg"),
+    "/scams/digital-arrest/": ("SCAM EXPLAINED", "Digital arrest / fake police",
+                               "No police force arrests you over a video call", "digital-arrest.jpg"),
+    "/scams/shopping-delivery/": ("SCAM EXPLAINED", "Online shopping / delivery scam",
+                                  "Fake tracking links and 'parcel held' calls", "shopping-delivery.jpg"),
+    "/scams/remote-access/": ("SCAM EXPLAINED", "Remote access / screen sharing",
+                              "Screen sharing hands your bank to a stranger", "remote-access.jpg"),
+    "/if-scammed/": ("WHAT TO DO", "Scammed? Do this, in this order",
+                     "Six steps, starting with the 1930 call", "if-scammed.jpg"),
+    "/help/": ("OFFICIAL HELP", "Official help: numbers and portals",
+               "1930, cybercrime.gov.in and the other official routes", "help.jpg"),
+    "/quiz/": ("QUIZ", "Cyber safety quiz: 12 questions",
+               "Twelve questions on the scams people meet every day", "quiz.jpg"),
+    "/practice/": ("PRACTICE", "Practice: spot the fake message",
+                   "Fake messages, marked up: spot the tell", "practice.jpg"),
+    "/checklist/": ("CHECKLIST", "Safety checklist",
+                    "A short list to lock down your phone and accounts", "checklist.jpg"),
+    "/about/": ("ABOUT", "About NCG",
+                "Free cyber-safety awareness in Hindi and English", "about.jpg"),
+    "/profile/": ("PROFILE", "Hariom, Founder",
+                  "Nischaya Cyber Guardians", "profile.jpg"),
+}
