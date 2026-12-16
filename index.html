@@ -19,9 +19,9 @@
 <meta name="twitter:title" content="Nischaya Cyber Guardians — साइबर ठगी से बचाव">
 <meta name="twitter:description" content="साइबर ठगी पहचानें, बचें, और ठगी हो जाए तो सही कदम उठाएँ।">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B1428'/%3E%3Cpath d='M32 12l14 6v12c0 10-6 17-14 22-8-5-14-12-14-22V18z' fill='none' stroke='%2321D4FD' stroke-width='4'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="assets/tokens.css">
-<link rel="stylesheet" href="assets/base.css">
-<link rel="stylesheet" href="assets/components.css">
+<link rel="stylesheet" href="/assets/tokens.css">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/components.css">
 </head>
 <body class="ncg-ui" id="top">
 
@@ -49,12 +49,12 @@
 
     <nav class="site-nav" id="site-nav" aria-label="Main">
       <ul class="site-nav__list">
-        <li><a class="site-nav__link" href="#top" aria-current="page"><span class="hi">होम</span><span class="en">Home</span></a></li>
-        <li><a class="site-nav__link" href="#scams"><span class="hi">ठगियाँ</span><span class="en">Scam types</span></a></li>
-        <li><a class="site-nav__link" href="#if-scammed"><span class="hi">ठगी हो गई</span><span class="en">If scammed</span></a></li>
-        <li><a class="site-nav__link" href="#rights"><span class="hi">आपके हक़</span><span class="en">Your rights</span></a></li>
-        <li><a class="site-nav__link" href="#help"><span class="hi">आधिकारिक मदद</span><span class="en">Official help</span></a></li>
-        <li><a class="site-nav__link" href="#contact"><span class="hi">संपर्क</span><span class="en">Contact</span></a></li>
+        <li><a class="site-nav__link" href="/" aria-current="page"><span class="hi">होम</span><span class="en">Home</span></a></li>
+        <li><a class="site-nav__link" href="/scams/"><span class="hi">सुरक्षा सीखें</span><span class="en">Learn safety</span></a></li>
+        <li><a class="site-nav__link" href="/if-scammed/"><span class="hi">ठगी हो गई</span><span class="en">If scammed</span></a></li>
+        <li><a class="site-nav__link" href="/#help"><span class="hi">आधिकारिक मदद</span><span class="en">Official help</span></a></li>
+        <li><a class="site-nav__link" href="/about/"><span class="hi">NCG के बारे में</span><span class="en">About</span></a></li>
+        <li><a class="site-nav__link" href="/#contact"><span class="hi">संपर्क</span><span class="en">Contact</span></a></li>
       </ul>
       <div class="lang" role="group" aria-label="Language / भाषा">
         <button class="lang__btn" type="button" data-lang="hi" aria-pressed="true" lang="hi">हिंदी</button>
@@ -211,62 +211,62 @@
     </div>
     <div class="card-grid">
       <article class="ncg-card scam-card">
-        <h3><span class="hi">UPI / OTP ठगी</span><span class="en">UPI / OTP fraud</span></h3>
+        <h3><a href="/scams/upi-otp/"><span class="hi">UPI / OTP ठगी</span><span class="en">UPI / OTP fraud</span></a></h3>
         <p class="scam-card__what"><span class="hi">कोई "पैसे भेजने" के लिए QR स्कैन करने या OTP बताने को कहता है। पैसा आने के लिए कभी OTP या PIN नहीं लगता; OTP सिर्फ़ पैसा कटने पर आता है।</span><span class="en">Someone asks you to scan a QR code or share an OTP "to receive money". You never need an OTP or PIN to receive money; an OTP means money is being taken.</span></p>
         <p class="scam-card__safe"><span class="tick" aria-hidden="true">✓</span> <span class="hi">OTP, UPI PIN या CVV किसी को न बताएँ। कॉलर के कहने पर स्क्रीन शेयर करने वाला ऐप न डालें।</span><span class="en">Never share an OTP, UPI PIN or CVV. Never install a screen-sharing app for a caller.</span></p>
       </article>
       <article class="ncg-card scam-card">
-        <h3><span class="hi">नकली लिंक / फ़िशिंग</span><span class="en">Fake links / phishing</span></h3>
+        <h3><a href="/scams/phishing/"><span class="hi">नकली लिंक / फ़िशिंग</span><span class="en">Fake links / phishing</span></a></h3>
         <p class="scam-card__what"><span class="hi">बैंक, डिलीवरी कंपनी या सरकारी दफ़्तर जैसा दिखने वाला लिंक, जो लॉगिन या छोटा-सा शुल्क माँगता है। पता (address) देखे बिना कुछ न लिखें।</span><span class="en">A link that looks like your bank, a delivery company or a government office, asking you to log in or pay a small fee. Never type anything before checking the address.</span></p>
         <p class="scam-card__safe"><span class="tick" aria-hidden="true">✓</span> <span class="hi">लिंक पर क्लिक न करें। बैंक या कंपनी की साइट अपने बुकमार्क या ऐप से खोलें।</span><span class="en">Do not click the link. Open the bank or company site from your own bookmark or app.</span></p>
       </article>
       <article class="ncg-card scam-card">
-        <h3><span class="hi">नकली नौकरी / पार्ट-टाइम ऑफ़र</span><span class="en">Fake job / part-time offer</span></h3>
+        <h3><a href="/scams/job/"><span class="hi">नकली नौकरी / पार्ट-टाइम ऑफ़र</span><span class="en">Fake job / part-time offer</span></a></h3>
         <p class="scam-card__what"><span class="hi">WhatsApp या Telegram पर "घर से काम, रोज़ ₹2,000" जैसा ऑफ़र। पहले थोड़ा पैसा देते हैं, फिर बड़ी रकम वाले "टास्क" में फँसा देते हैं।</span><span class="en">"Work from home, ₹2,000 a day" offers on WhatsApp or Telegram. They pay a small amount first, then trap you in a bigger "task" that needs your money.</span></p>
         <p class="scam-card__safe"><span class="tick" aria-hidden="true">✓</span> <span class="hi">काम के लिए पहले पैसा माँगने वाला ऑफ़र ठगी है। सच्ची नौकरी में इंटरव्यू और ऑफ़र लेटर होता है।</span><span class="en">Any job that asks you to pay first is a scam. A real job comes with an interview and an offer letter.</span></p>
       </article>
       <article class="ncg-card scam-card">
-        <h3><span class="hi">लोन ऐप का जाल</span><span class="en">Loan app trap</span></h3>
+        <h3><a href="/scams/loan-app/"><span class="hi">लोन ऐप का जाल</span><span class="en">Loan app trap</span></a></h3>
         <p class="scam-card__what"><span class="hi">इंस्टेंट लोन ऐप तुरंत पैसा देता है, फिर संपर्क और फ़ोटो चुराकर ब्लैकमेल करता है और बहुत ज़्यादा वसूली करता है।</span><span class="en">An instant loan app gives money fast, then steals your contacts and photos to blackmail you and demands far more than you borrowed.</span></p>
         <p class="scam-card__safe"><span class="tick" aria-hidden="true">✓</span> <span class="hi">सिर्फ़ बैंक या RBI में रजिस्टर्ड NBFC से लोन लें। जो ऐप संपर्क या फ़ोटो माँगे, उसे तुरंत हटा दें।</span><span class="en">Borrow only from a bank or an RBI-registered NBFC. If an app demands contacts or photos, uninstall it.</span></p>
       </article>
       <article class="ncg-card scam-card">
-        <h3><span class="hi">लॉटरी / इनाम / KYC</span><span class="en">Lottery / prize / KYC</span></h3>
+        <h3><a href="/scams/lottery-kyc/"><span class="hi">लॉटरी / इनाम / KYC</span><span class="en">Lottery / prize / KYC</span></a></h3>
         <p class="scam-card__what"><span class="hi">"आपने ₹25 लाख जीते हैं", "बिजली बिल भर दो वरना रात में काट देंगे", "KYC अपडेट करो" जैसे मैसेज डराने और लालच देने के लिए होते हैं।</span><span class="en">"You have won ₹25 lakh", "pay your electricity bill tonight or we will cut it", "update your KYC": all of these use fear or greed.</span></p>
         <p class="scam-card__safe"><span class="tick" aria-hidden="true">✓</span> <span class="hi">जो लॉटरी आपने खेली ही नहीं, वह जीत नहीं सकते। लिंक पर क्लिक न करें; ऐप या शाखा में जाकर जाँचें।</span><span class="en">You cannot win a lottery you never entered. Do not click the link; check through the official app or your branch.</span></p>
       </article>
       <article class="ncg-card scam-card">
-        <h3><span class="hi">सेक्सटॉर्शन / नकली फ़ोटो</span><span class="en">Sextortion / morphed photo</span></h3>
+        <h3><a href="/scams/sextortion/"><span class="hi">सेक्सटॉर्शन / नकली फ़ोटो</span><span class="en">Sextortion / morphed photo</span></a></h3>
         <p class="scam-card__what"><span class="hi">वीडियो कॉल रिकॉर्ड करके, या नकली फ़ोटो दिखाकर पैसे माँगना। डराने के लिए कहते हैं "सबको भेज देंगे"।</span><span class="en">Recording a video call, or showing a fake or morphed photo, then demanding money and threatening to send it to everyone.</span></p>
         <p class="scam-card__safe"><span class="tick" aria-hidden="true">✓</span> <span class="hi">पैसा बिल्कुल न दें, देने से माँग बढ़ती है। सब कुछ सहेज कर रखें और 1930 पर शिकायत करें। महिलाएँ 181 पर भी कॉल कर सकती हैं।</span><span class="en">Do not pay; paying increases the demands. Save everything and report on 1930. Women can also call 181.</span></p>
       </article>
       <article class="ncg-card scam-card">
-        <h3><span class="hi">नकली कस्टमर केयर</span><span class="en">Fake customer care</span></h3>
+        <h3><a href="/scams/customer-care/"><span class="hi">नकली कस्टमर केयर</span><span class="en">Fake customer care</span></a></h3>
         <p class="scam-card__what"><span class="hi">Google पर "कस्टमर केयर नंबर" ढूँढने पर ठगी का नंबर मिल जाता है। वे रिमोट एक्सेस ऐप डलवाकर खाता खाली कर देते हैं।</span><span class="en">Searching online for a "customer care number" often lands on a scam number. They ask you to install a remote-access app and empty your account.</span></p>
         <p class="scam-card__safe"><span class="tick" aria-hidden="true">✓</span> <span class="hi">नंबर सिर्फ़ कंपनी की आधिकारिक वेबसाइट या ऐप से लें। कॉल पर कभी स्क्रीन शेयर या OTP न दें।</span><span class="en">Take the number only from the company's official website or app. Never share your screen or an OTP on a call.</span></p>
       </article>
       <article class="ncg-card scam-card">
-        <h3><span class="hi">निवेश / ट्रेडिंग ठगी</span><span class="en">Investment / trading scam</span></h3>
+        <h3><a href="/scams/investment/"><span class="hi">निवेश / ट्रेडिंग ठगी</span><span class="en">Investment / trading scam</span></a></h3>
         <p class="scam-card__what"><span class="hi">"ट्रेडिंग ग्रुप", "पैसा दोगुना", "लाइक करो पैसे कमाओ": पहले थोड़ा मुनाफ़ा दिखाते हैं, फिर बड़ी रकम डालने पर निकालने नहीं देते।</span><span class="en">"Trading groups", "double your money", "get paid to like videos": they show a small profit first, then block withdrawals once you invest big.</span></p>
         <p class="scam-card__safe"><span class="tick" aria-hidden="true">✓</span> <span class="hi">पक्का मुनाफ़े का वादा झूठ होता है। SEBI में रजिस्टर्ड ब्रोकर के बिना निवेश न करें।</span><span class="en">A guaranteed return is a lie. Invest only through a SEBI-registered broker.</span></p>
       </article>
       <article class="ncg-card scam-card">
-        <h3><span class="hi">सोशल मीडिया अकाउंट हैक</span><span class="en">Social media account takeover</span></h3>
+        <h3><a href="/scams/account-takeover/"><span class="hi">सोशल मीडिया अकाउंट हैक</span><span class="en">Social media account takeover</span></a></h3>
         <p class="scam-card__what"><span class="hi">कोई आपके इंस्टाग्राम या फ़ेसबुक में घुसकर आपके दोस्तों से पैसे या OTP माँगता है।</span><span class="en">Someone gets into your Instagram or Facebook and asks your friends for money or OTPs.</span></p>
         <p class="scam-card__safe"><span class="tick" aria-hidden="true">✓</span> <span class="hi">प्लेटफ़ॉर्म के अपने recovery से अकाउंट वापस लें, भरोसेमंद डिवाइस से पासवर्ड बदलें, 2FA चालू करें और संपर्कों को बता दें।</span><span class="en">Recover the account through the platform's own process, change the password from a trusted device, turn on 2FA and warn your contacts.</span></p>
       </article>
       <article class="ncg-card scam-card">
-        <h3><span class="hi">डिजिटल अरेस्ट / नकली पुलिस</span><span class="en">Digital arrest / fake police</span></h3>
+        <h3><a href="/scams/digital-arrest/"><span class="hi">डिजिटल अरेस्ट / नकली पुलिस</span><span class="en">Digital arrest / fake police</span></a></h3>
         <p class="scam-card__what"><span class="hi">वीडियो कॉल पर पुलिस या CBI अफ़सर बनकर कहते हैं "आपके नाम पर पार्सल मिला है, गिरफ़्तार हो जाएँगे", डराते हैं और पैसे माँगते हैं।</span><span class="en">A caller poses as police or CBI on video, claims a parcel or case in your name, threatens arrest and demands money.</span></p>
         <p class="scam-card__safe"><span class="tick" aria-hidden="true">✓</span> <span class="hi">पुलिस कभी वीडियो कॉल पर पूछताछ या पैसा नहीं माँगती। कॉल काट दें, 1930 पर शिकायत करें, घर वालों को बताएँ।</span><span class="en">Police never question you or demand money over a video call. Hang up, report on 1930, and tell your family.</span></p>
       </article>
       <article class="ncg-card scam-card">
-        <h3><span class="hi">ऑनलाइन शॉपिंग / डिलीवरी</span><span class="en">Online shopping / delivery</span></h3>
+        <h3><a href="/scams/shopping-delivery/"><span class="hi">ऑनलाइन शॉपिंग / डिलीवरी</span><span class="en">Online shopping / delivery</span></a></h3>
         <p class="scam-card__what"><span class="hi">"कस्टम शुल्क भरो", "डिलीवरी फेल हो गई" जैसे मैसेज, या ऐसा दुकानदार जो पैसा लेकर सामान नहीं भेजता।</span><span class="en">"Pay the customs fee", "your delivery failed": or a seller who takes the money and never ships.</span></p>
         <p class="scam-card__safe"><span class="tick" aria-hidden="true">✓</span> <span class="hi">भुगतान भरोसेमंद ऐप या वेबसाइट से करें, किसी के भेजे लिंक से नहीं। अनजान दुकानदार का पता और समीक्षा पहले देखें।</span><span class="en">Pay through a trusted app or website, never through a link someone sent. Check an unfamiliar seller's address and reviews first.</span></p>
       </article>
       <article class="ncg-card scam-card">
-        <h3><span class="hi">रिमोट एक्सेस / स्क्रीन शेयर</span><span class="en">Remote access / screen sharing</span></h3>
+        <h3><a href="/scams/remote-access/"><span class="hi">रिमोट एक्सेस / स्क्रीन शेयर</span><span class="en">Remote access / screen sharing</span></a></h3>
         <p class="scam-card__what"><span class="hi">कॉलर AnyDesk, TeamViewer या कोई "सपोर्ट" ऐप डालने और स्क्रीन शेयर करने को कहता है। इससे आपका बैंकिंग ऐप उसके हाथ में चला जाता है।</span><span class="en">A caller asks you to install AnyDesk, TeamViewer or a "support" app and share your screen. That hands your banking app to them.</span></p>
         <p class="scam-card__safe"><span class="tick" aria-hidden="true">✓</span> <span class="hi">किसी कॉलर के कहने पर स्क्रीन शेयर या रिमोट ऐप कभी न डालें। पहले से हो तो हटा दें।</span><span class="en">Never share your screen or install a remote app because a caller asks. If one is already installed, remove it.</span></p>
       </article>
@@ -543,7 +543,7 @@
   });
 })();
 </script>
-<script src="assets/site.js" defer></script>
+<script src="/assets/site.js" defer></script>
 <script src="/parth.js?v=1" defer></script>
 </body>
 </html>

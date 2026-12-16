@@ -383,3 +383,68 @@
 @media (min-width: 900px) and (max-width: 1199px) {
   .ncg-container { padding-inline-end: calc(var(--ncg-gutter) + 4.5rem); }
 }
+
+/* ---------- Breadcrumb ---------- */
+.crumbs { background: var(--ncg-bg-sunken); border-bottom: 1px solid var(--ncg-border); }
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ncg-space-1);
+  list-style: none;
+  margin: 0;
+  padding: var(--ncg-space-2) 0;
+  font-size: var(--ncg-fs-200);
+}
+.crumbs li { margin: 0; display: inline-flex; align-items: center; gap: var(--ncg-space-1); }
+.crumbs li + li::before { content: "/"; color: var(--ncg-text-meta); margin-inline-end: var(--ncg-space-1); }
+.crumbs li a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.crumbs li[aria-current] { color: var(--ncg-text-muted); }
+
+/* ---------- Page building blocks ---------- */
+.lead-lg { font-size: var(--ncg-fs-500); color: var(--ncg-ink-700); max-width: 66ch; }
+.stack { display: grid; gap: var(--ncg-space-4); }
+/* grid and flex items default to min-width:auto, which lets one long word
+   push the whole column wider than the viewport */
+.stack > *, .card-grid > *, .steps > li, .form-grid > * { min-width: 0; }
+.ncg-card { min-width: 0; overflow-wrap: break-word; }
+.stack-gap { margin-block-start: var(--ncg-space-6); }
+.ncg-card--plain { box-shadow: none; background: var(--ncg-bg-sunken); }
+.ncg-card h2 { font-size: var(--ncg-fs-600); margin-bottom: var(--ncg-space-3); }
+.ncg-card > ul, .ncg-card > ol { margin-block-end: 0; }
+.card-more { margin-block: var(--ncg-space-4) 0; }
+.card-more .ncg-btn { padding-inline: 0; }
+
+/* Marker lists: shape and colour both change, never colour alone */
+.ticklist, .neverlist, .signlist { list-style: none; padding-inline-start: 0; }
+.ticklist li, .neverlist li, .signlist li {
+  position: relative;
+  padding-inline-start: 1.9rem;
+  margin-block-end: var(--ncg-space-3);
+}
+.ticklist li::before, .neverlist li::before, .signlist li::before {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.15em;
+  width: 1.35rem;
+  height: 1.35rem;
+  display: grid;
+  place-items: center;
+  border-radius: var(--ncg-radius-pill);
+  font-size: 0.75rem;
+  font-weight: var(--ncg-fw-bold);
+  line-height: 1;
+}
+.ticklist li::before { content: "\2713"; background: var(--ncg-ok-50); color: var(--ncg-ok-600); border: 1px solid var(--ncg-ok-600); }
+.neverlist li::before { content: "\00D7"; background: var(--ncg-danger-50); color: var(--ncg-danger-600); border: 1px solid var(--ncg-danger-600); }
+.signlist li::before { content: "!"; background: var(--ncg-warn-50); color: var(--ncg-warn-600); border: 1px solid var(--ncg-warn-600); }
+
+/* Compact urgent strip used at the top of every scam page */
+.urgent--compact { padding: var(--ncg-space-3) var(--ncg-space-4); margin-block-end: var(--ncg-space-5); }
+.urgent--compact p { margin: 0; font-size: var(--ncg-fs-300); }
+.urgent--compact h2 { display: none; }
+
+/* Scam cards on the /scams/ hub carry their own h2 */
+.scam-card__title { font-size: var(--ncg-fs-500); margin-bottom: var(--ncg-space-2); }
+.scam-card__title a { text-decoration: none; color: var(--ncg-navy-900); }
+.scam-card__title a:hover { color: var(--ncg-link-hover); text-decoration: underline; }
