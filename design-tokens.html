@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>NCG design tokens — internal preview</title>
+<link rel="stylesheet" href="assets/tokens.css">
+<style>
+  body { margin: 0; }
+  .sw { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+  .sw div { border-radius: 12px; padding: 14px; font: 600 12px/1.3 var(--ncg-font-mono); border: 1px solid var(--ncg-border); }
+  .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-block: 12px 28px; }
+  section { padding-block: 28px; border-bottom: 1px solid var(--ncg-border); }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--ncg-border); }
+</style>
+</head>
+<body class="ncg-ui">
+<a class="ncg-skip" href="#main">Skip to content</a>
+
+<div class="ncg-on-dark" style="padding: 20px 0;">
+  <div class="ncg-container">
+    <strong style="font-size:19px;">NCG design tokens</strong>
+    <span style="color:var(--ncg-text-on-dark-muted); font-size:14px;"> — internal preview, not linked from the site</span>
+  </div>
+</div>
+
+<main id="main" class="ncg-container">
+
+<section>
+  <h1>Design system preview</h1>
+  <p class="ncg-hint">Milestone 1 · Phase 1 of the brief. Everything below is driven by <code>assets/tokens.css</code>.</p>
+
+  <h2>Colour</h2>
+  <div class="sw">
+    <div style="background:#0B1428;color:#fff;">navy-900<br>#0B1428</div>
+    <div style="background:#142B4A;color:#fff;">navy-800<br>#142B4A</div>
+    <div style="background:#168BFF;color:#fff;">blue-600<br>#168BFF</div>
+    <div style="background:#0B62C4;color:#fff;">blue-700<br>#0B62C4</div>
+    <div style="background:#21D4FD;color:#0B1428;">cyan-400<br>#21D4FD</div>
+    <div style="background:#F5F8FF;color:#0B1428;">mist-50<br>#F5F8FF</div>
+    <div style="background:#B3261E;color:#fff;">danger-600<br>#B3261E</div>
+    <div style="background:#146C43;color:#fff;">ok-600<br>#146C43</div>
+  </div>
+</section>
+
+<section>
+  <h2>Type scale</h2>
+  <p style="font-size:var(--ncg-fs-900);line-height:1.15;margin:0;">सुरक्षित रहें। जागरूक बनें।</p>
+  <p style="font-size:var(--ncg-fs-500);margin:0 0 8px;">Stay Safe in the Digital World.</p>
+  <h3>Body copy, Devanagari and Latin together</h3>
+  <p>OTP, UPI PIN और CVV कभी किसी को न बताएँ। Never share an OTP, PIN, CVV or password with anyone who calls you. Body text is 17px with 1.65 line height so Devanagari matras stay clear.</p>
+  <p class="ncg-hint">Meta line at 13px — "Last reviewed: 16 December 2026 · Source: cybercrime.gov.in"</p>
+</section>
+
+<section>
+  <h2>Buttons</h2>
+  <div class="row">
+    <a class="ncg-btn ncg-btn--urgent" href="#"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg> 1930 पर कॉल करें</a>
+    <a class="ncg-btn" href="#">Learn cyber safety</a>
+    <a class="ncg-btn ncg-btn--secondary" href="#">What to do if scammed</a>
+    <a class="ncg-btn ncg-btn--ghost" href="#">Read the guide →</a>
+    <a class="ncg-btn ncg-btn--danger" href="#">Report now</a>
+    <button class="ncg-btn" disabled>Disabled</button>
+  </div>
+</section>
+
+<section>
+  <h2>Cards</h2>
+  <div class="grid2">
+    <article class="ncg-card">
+      <p class="ncg-card__eyebrow">Scam type 01</p>
+      <h3>UPI / OTP fraud</h3>
+      <p>Someone asks you to scan a QR code or share an OTP "to receive money". You never need an OTP or PIN to receive money.</p>
+      <a class="ncg-btn ncg-btn--ghost" href="#">Read more →</a>
+    </article>
+    <article class="ncg-card">
+      <p class="ncg-card__eyebrow">Scam type 02</p>
+      <h3>Digital arrest</h3>
+      <p>A caller poses as police on a video call and demands money. Police never question you or demand money over a video call.</p>
+      <a class="ncg-btn ncg-btn--ghost" href="#">Read more →</a>
+    </article>
+  </div>
+</section>
+
+<section>
+  <h2>Callouts — never colour alone</h2>
+  <div class="ncg-note ncg-note--danger"><span class="ncg-note__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></span><div><strong>Danger.</strong> Money already gone? Call 1930 first, then your bank.</div></div>
+  <div class="ncg-note ncg-note--warn" style="margin-top:12px;"><span class="ncg-note__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></span><div><strong>Careful.</strong> Report within 30 days on Sanchar Saathi.</div></div>
+  <div class="ncg-note ncg-note--ok" style="margin-top:12px;"><span class="ncg-note__icon" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></span><div><strong>Good habit.</strong> Turn on two-factor authentication today.</div></div>
+</section>
+
+<section>
+  <h2>Form controls</h2>
+  <div class="grid2">
+    <div class="ncg-field">
+      <label class="ncg-label" for="d-name">Your name</label>
+      <input class="ncg-input" id="d-name" placeholder="Optional">
+      <span class="ncg-hint">We use this only to reply.</span>
+    </div>
+    <div class="ncg-field">
+      <label class="ncg-label" for="d-msg">What happened?</label>
+      <textarea class="ncg-input" id="d-msg" rows="3"></textarea>
+      <span class="ncg-error">Write a short summary — never an OTP, PIN or account number.</span>
+    </div>
+  </div>
+</section>
+
+<section style="border-bottom:0;">
+  <h2>Contrast results</h2>
+  <table>
+    <tr><th>Pair</th><th>Ratio</th><th>AA (4.5:1)</th></tr>
+    <tr><td>Body text on mist</td><td>17.3:1</td><td>Pass</td></tr>
+    <tr><td>Muted text on mist</td><td>7.2:1</td><td>Pass</td></tr>
+    <tr><td>White on blue-700 (primary button)</td><td>5.9:1</td><td>Pass</td></tr>
+    <tr><td>White on danger-600 (1930 button)</td><td>6.5:1</td><td>Pass</td></tr>
+    <tr><td>Link on mist</td><td>6.4:1</td><td>Pass</td></tr>
+    <tr><td>White on blue-600</td><td>3.4:1</td><td>Large text only — used for accents, not body</td></tr>
+  </table>
+</section>
+
+</main>
+</body>
+</html>
