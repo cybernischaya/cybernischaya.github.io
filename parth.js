@@ -7,7 +7,15 @@
   var API = 'https://parth-ncg.radhekrishna-mandir.workers.dev/chat';
   var GREET_HI = 'नमस्कार, मैं सारथी हूँ, निश्चय साइबर गार्जियन्स का सहायक। आपको किस तरह की दिक्कत आई है?';
   var GREET_EN = 'Namaskar, I am Sarthi, the Nischaya Cyber assistant. What kind of problem are you facing?';
-  var isEN = function () { return document.body.classList.contains('en'); };
+  // The site switches language two ways: it toggles class 'en' on <body> (the
+  // CSS that hides the other language hangs off that) and sets lang on <html>.
+  // Read both, so the widget greets in the language the page is actually in.
+  var isEN = function () {
+    var b = document.body, h = document.documentElement;
+    if (b && b.classList && b.classList.contains('en')) return true;
+    if (h && h.getAttribute('lang') === 'en') return true;
+    return false;
+  };
 
   var css = ''
     + '#prt-root{position:fixed;z-index:60;right:16px;bottom:22px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",Arial,sans-serif}'
@@ -73,7 +81,7 @@
     +   '</span>'
     + '</button>'
     + '<div id="prt-panel" role="dialog" aria-modal="false" aria-label="सारथी - NCG साइबर सहायक">'
-    +   '<div id="prt-head"><span class="av" aria-hidden="true">पा</span>'
+    +   '<div id="prt-head"><span class="av" aria-hidden="true"><svg viewBox="0 0 64 64" width="22" height="22" fill="none" aria-hidden="true"><path d="M32 8l16 7v13c0 11-7 19-16 24-9-5-16-13-16-24V15l16-7z" stroke="#21D4FD" stroke-width="4.5" stroke-linejoin="round"/><path d="M23.5 32.5l6 6L41 25.5" stroke="#FFFFFF" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>'
     +     '<span class="who"><span class="ttl">सारथी</span><span class="sub">NCG साइबर सहायक · AI</span></span>'
     +     '<button id="prt-close" type="button" aria-label="बंद करें">&times;</button>'
     +   '</div>'
@@ -96,6 +104,8 @@
   var closeBtn = document.getElementById('prt-close');
 
   var history = [];
+  var greetEl = null;
+  var greetLang = null;
   var greeted = false;
   var busy = false;
 
@@ -122,16 +132,40 @@
     }
   }
 
+  function ensureGreeting() {
+    var en = isEN();
+    var text = en ? GREET_EN : GREET_HI;
+    if (!greetEl) {
+      greetEl = add('a', text);
+      greetLang = en;
+      history.push({ role: 'assistant', content: text });
+      return;
+    }
+    // Only the greeting is on screen and the language changed: swap it, so a
+    // visitor who flips the site to English does not keep a Hindi opener, and
+    // the other way round. Once they have sent something, leave it alone.
+    if (greetLang !== en && history.length === 1) {
+      greetEl.textContent = text;
+      greetLang = en;
+      history[0] = { role: 'assistant', content: text };
+    }
+  }
+
   function open() {
     panel.classList.add('open');
     fab.setAttribute('aria-expanded', 'true');
-    if (!greeted) {
-      greeted = true;
-      add('a', isEN() ? GREET_EN : GREET_HI);
-      history.push({ role: 'assistant', content: isEN() ? GREET_EN : GREET_HI });
-    }
+    greeted = true;
+    ensureGreeting();
     setTimeout(function () { try { input.focus(); } catch (e) {} }, 60);
   }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    while (t && t !== document) {
+      if (t.getAttribute && t.getAttribute('data-lang')) { setTimeout(ensureGreeting, 0); return; }
+      t = t.parentNode;
+    }
+  }, true);
 
   function shut() {
     panel.classList.remove('open');
