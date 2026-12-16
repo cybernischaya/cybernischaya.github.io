@@ -7,6 +7,14 @@ html { -webkit-text-size-adjust: 100%; }
 
 body {
   margin: 0;
+  /* Sticky footer: the page is a column at least one viewport tall, main takes
+     the slack, and the footer is always the last thing in the document. Without
+     this a short page (profile, checklist) ends above the fold and the space
+     under the navy footer shows as a white band. 100vh, not 100svh: vh is the
+     large viewport, so the document never becomes shorter than the visible area
+     when a phone's URL bar hides, and nothing shifts as the bar moves. */
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
   background: var(--ncg-bg);
   color: var(--ncg-text);
@@ -14,6 +22,8 @@ body {
   font-size: var(--ncg-fs-400);
   line-height: var(--ncg-lh-body);
 }
+
+main { flex: 1 0 auto; }
 
 /* Language switch: the page ships both languages, one is hidden. */
 body .en { display: none; }

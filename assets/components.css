@@ -342,7 +342,10 @@
 .callbar .ncg-btn { flex: 1 1 0; min-width: 0; padding-inline: var(--ncg-space-3); }
 @media (max-width: 899px) {
   .callbar { display: flex; }
-  body { padding-bottom: 5rem; }
+  /* The call bar is fixed over the bottom of the page. The room it needs is
+     taken inside the navy footer, not as body padding: body padding paints a
+     white strip under the footer at exactly the spot the bar covers. */
+  .site-footer { padding-block-end: calc(var(--ncg-space-5) + 5rem); }
 }
 
 /* ---------- Small screens ---------- */
