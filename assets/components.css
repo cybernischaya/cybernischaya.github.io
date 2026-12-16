@@ -9,7 +9,7 @@
   position: sticky;
   top: 0;
   z-index: var(--ncg-z-header);
-  background: rgba(255, 255, 255, 0.96);
+  background: var(--ncg-bg-raised);
   backdrop-filter: saturate(1.4) blur(8px);
   border-bottom: 1px solid var(--ncg-border);
 }
@@ -338,7 +338,7 @@
   z-index: var(--ncg-z-sticky);
   gap: var(--ncg-space-2);
   padding: var(--ncg-space-2) var(--ncg-space-3) calc(var(--ncg-space-2) + env(safe-area-inset-bottom, 0px));
-  background: rgba(255, 255, 255, 0.97);
+  background: var(--ncg-bg-raised);
   border-top: 1px solid var(--ncg-border);
   box-shadow: 0 -6px 20px rgba(11, 20, 40, 0.08);
 }
@@ -854,3 +854,24 @@ html:not(.js-ui) .train__signs, html:not(.js-ui) .train__foot { display: none; }
 /* header brand + the urgent 1930 button: themed colours that beat the link defaults */
 .ncg-ui .site-header .brand, .ncg-ui .site-header .brand__name, .ncg-ui .site-header .brand__text { color: var(--ncg-text) !important; }
 .ncg-ui .ncg-btn--urgent, .ncg-ui .ncg-btn--danger { background: var(--ncg-danger-600) !important; color: #2C1216 !important; border-color: var(--ncg-danger-600) !important; }
+
+/* Header chrome: brand lockup, nav links and menu button take the themed text
+   colour. These are the elements the audit's checker missed, because the sticky
+   header paints a translucent surface it could not resolve. */
+.ncg-ui .site-header,
+.ncg-ui .site-header .brand,
+.ncg-ui .site-header .brand__name,
+.ncg-ui .site-header .nav-toggle,
+.ncg-ui .site-header .nav-toggle span { color: var(--ncg-text) !important; }
+.ncg-ui .site-header .brand__sub,
+.ncg-ui .site-header .site-nav__link { color: var(--ncg-text-muted) !important; }
+.ncg-ui .site-header .site-nav__link:hover,
+.ncg-ui .site-header .site-nav__link[aria-current="page"] { color: var(--ncg-accent) !important; }
+.ncg-ui .site-header .lang__btn { color: var(--ncg-text) !important; border-color: var(--ncg-border-strong); }
+
+/* Buttons: one loud action, one ghost. The emergency call is the only filled
+   button on the first screen; the second action is an outline. */
+.ncg-ui .ncg-btn--urgent { background: #C62828 !important; color: #FFFFFF !important; border-color: #C62828 !important; }
+.ncg-ui .ncg-btn--urgent:hover { background: #A81F1F !important; }
+.ncg-ui .ncg-btn--secondary { background: transparent !important; color: var(--ncg-text) !important; border: 1px solid var(--ncg-border-strong) !important; }
+.ncg-ui .ncg-btn--secondary:hover { border-color: var(--ncg-accent) !important; color: var(--ncg-accent) !important; }
