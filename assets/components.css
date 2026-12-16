@@ -290,7 +290,7 @@
 .rules .num {
   font-family: var(--ncg-font-mono);
   font-weight: var(--ncg-fw-bold);
-  color: var(--ncg-accent);
+  color: var(--ncg-accent-ink);
 }
 
 /* ---------- Contact form ---------- */
@@ -303,7 +303,10 @@
 /* ---------- Footer ---------- */
 .site-footer { background: var(--ncg-navy-900); color: var(--ncg-text-on-dark); padding-block: var(--ncg-space-7) var(--ncg-space-5); }
 .site-footer a { color: #9CD2FF; }
-.site-footer a:hover { color: var(--ncg-white); }
+/* The link colour in tokens.css is a dark blue meant for light backgrounds;
+   on the navy footer it drops to 2.7:1, so the footer keeps its own colour. */
+.ncg-ui .site-footer a:not(.ncg-btn) { color: #9CD2FF; }
+.site-footer a:hover, .ncg-ui .site-footer a:not(.ncg-btn):hover { color: var(--ncg-white); }
 .footer-grid { display: grid; gap: var(--ncg-space-6); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
 .footer-grid h2 { color: var(--ncg-white); font-size: var(--ncg-fs-400); margin-bottom: var(--ncg-space-3); }
 .footer-list { list-style: none; margin: 0; padding: 0; font-size: var(--ncg-fs-200); }

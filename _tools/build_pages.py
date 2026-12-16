@@ -46,7 +46,7 @@ def esc(text):
             .replace('"', "&quot;"))
 
 
-def head(title_hi, title_en, desc, path, active, extra_head=""):
+def head(title_hi, title_en, desc, path, active, extra_head="", jsonld=""):
     url = SITE + path
     nav_items = []
     for href, hi, en in NAV:
@@ -63,7 +63,9 @@ def head(title_hi, title_en, desc, path, active, extra_head=""):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>%(title_hi)s | Nischaya Cyber Guardians</title>
 <meta name="description" content="%(desc)s">
-<meta name="theme-color" content="#0B1428">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com https://parth-ncg.radhekrishna-mandir.workers.dev; form-action https://api.web3forms.com; base-uri 'self'; object-src 'none'">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="%(url)s">
 <meta property="og:type" content="article">
@@ -73,14 +75,21 @@ def head(title_hi, title_en, desc, path, active, extra_head=""):
 <meta property="og:url" content="%(url)s">
 <meta property="og:locale" content="hi_IN">
 <meta property="og:locale:alternate" content="en_IN">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://cybernischaya.github.io/assets/img/og-1200x630.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Nischaya Cyber Guardians — साइबर ठगी से बचाव, cyber safety in Hindi and English">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://cybernischaya.github.io/assets/img/og-1200x630.jpg">
+<meta name="twitter:image:alt" content="Nischaya Cyber Guardians — साइबर ठगी से बचाव">
 <meta name="twitter:title" content="%(title_hi)s">
 <meta name="twitter:description" content="%(desc)s">
 <link rel="icon" href="data:image/svg+xml,%%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%%3E%%3Crect width='64' height='64' rx='12' fill='%%230B1428'/%%3E%%3Cpath d='M32 12l14 6v12c0 10-6 17-14 22-8-5-14-12-14-22V18z' fill='none' stroke='%%2321D4FD' stroke-width='4'/%%3E%%3C/svg%%3E">
 <link rel="stylesheet" href="/assets/tokens.css">
 <link rel="stylesheet" href="/assets/base.css">
 <link rel="stylesheet" href="/assets/components.css">
-%(extra_head)s</head>
+%(extra_head)s%(jsonld)s</head>
 <body class="ncg-ui" id="top">
 
 <a class="ncg-skip" href="#main"><span class="hi">मुख्य सामग्री पर जाएँ</span><span class="en">Skip to content</span></a>
@@ -115,7 +124,7 @@ def head(title_hi, title_en, desc, path, active, extra_head=""):
 
 <main id="main">
 """ % dict(title_hi=esc(title_hi), desc=esc(desc), url=url, nav="\n".join(nav_items),
-           shield=SHIELD, extra_head=extra_head)
+           shield=SHIELD, extra_head=extra_head, jsonld=jsonld)
 
 
 def breadcrumb(trail):
@@ -275,7 +284,7 @@ def scams_index():
     path = "/scams/"
     title_hi = "साइबर ठगी के प्रकार और बचाव"
     title_en = "Scam types and how to stay out of them"
-    desc = "आम साइबर ठगियाँ: UPI/OTP, नकली लिंक, नकली नौकरी, लोन ऐप, डिजिटल अरेस्ट और अन्य। पहचानें और बचें।"
+    desc = "बारह आम साइबर ठगियाँ: UPI/OTP, नकली लिंक, नकली नौकरी, लोन ऐप, डिजिटल अरेस्ट और अन्य। पहचानें, बचें, और खोज व फ़िल्टर से अपना पेज चुनें।"
     body = []
     body.append(breadcrumb([("/", "होम", "Home"), (None, "साइबर ठगी के प्रकार", "Scam types")]))
     body.append('<section class="section">\n  <div class="ncg-container">')
@@ -345,7 +354,7 @@ def if_scammed():
     path = "/if-scammed/"
     title_hi = "ठगी हो गई? यह करें, इसी क्रम में"
     title_en = "Scammed? Do this, in this order"
-    desc = "पैसा कट गया, OTP बता दिया, अकाउंट हैक हो गया या कोई धमका रहा है: सही क्रम में क्या करें।"
+    desc = "पैसा कट गया, OTP बता दिया, अकाउंट हैक हो गया या कोई धमका रहा है: 1930, बैंक, cybercrime.gov.in और सबूत — सही क्रम में क्या करें।"
     body = []
     body.append(breadcrumb([("/", "होम", "Home"), (None, "ठगी हो गई", "If scammed")]))
     body.append('<section class="section">\n  <div class="ncg-container">')
@@ -437,7 +446,7 @@ def about():
     path = "/about/"
     title_hi = "NCG के बारे में"
     title_en = "About NCG"
-    desc = "निश्चय साइबर गार्जियन्स: एक स्वतंत्र साइबर सुरक्षा जागरूकता पहल। NCG क्या करता है और क्या नहीं।"
+    desc = "निश्चय साइबर गार्जियन्स: एक स्वतंत्र साइबर सुरक्षा जागरूकता पहल, जुलाई 2024 में शुरू। NCG क्या करता है, किस स्रोत से लिखता है और क्या नहीं है।"
     body = []
     body.append(breadcrumb([("/", "होम", "Home"), (None, "NCG के बारे में", "About NCG")]))
     body.append('<section class="section">\n  <div class="ncg-container">')
@@ -728,7 +737,7 @@ def practice_page():
     path = "/practice/"
     title_hi = "अभ्यास: नकली संदेश पहचानें"
     title_en = "Practice: spot the fake message"
-    desc = "चार नकली संदेश, अभ्यास के लिए बनाए गए। ख़तरे के संकेत चुनें और कारण पढ़ें। कोई असली लिंक या नंबर नहीं है।"
+    desc = "चार नकली संदेश, सिर्फ़ अभ्यास के लिए। ख़तरे के संकेत चुनें और हर संकेत का कारण पढ़ें। इनमें कोई काम करने वाला लिंक या असली नंबर नहीं है।"
     body = []
     body.append(breadcrumb([("/", "होम", "Home"), (None, "अभ्यास", "Practice")]))
     body.append('<section class="section">\n  <div class="ncg-container">')
@@ -790,7 +799,7 @@ def checklist_page():
     path = "/checklist/"
     title_hi = "सुरक्षा चेकलिस्ट"
     title_en = "Safety checklist"
-    desc = "छापने लायक चेकलिस्ट: खाते, भुगतान, फ़ोन और ठगी हो जाने पर ज़रूरी कदम।"
+    desc = "छापने लायक सुरक्षा चेकलिस्ट: खाते और लॉगिन, भुगतान, फ़ोन और ऐप, और ठगी हो जाने पर ज़रूरी कदम। टिक सिर्फ़ आपके ब्राउज़र में रहते हैं।"
     body = []
     body.append(breadcrumb([("/", "होम", "Home"), (None, "चेकलिस्ट", "Checklist")]))
     body.append('<section class="section">\n  <div class="ncg-container">')
@@ -828,7 +837,7 @@ def profile_page():
     path = "/profile/"
     title_hi = "हरिओम, संस्थापक"
     title_en = "Hariom, founder"
-    desc = "हरिओम: निश्चय साइबर गार्जियन्स के संस्थापक। पहचान और लिंक।"
+    desc = "हरिओम: निश्चय साइबर गार्जियन्स के संस्थापक। NCG जुलाई 2024 में शुरू हुआ। पहचान, काम और LinkedIn, Instagram व GitHub के लिंक।"
     body = []
     body.append(breadcrumb([("/", "होम", "Home"), (None, "हरिओम", "Hariom")]))
     body.append('<section class="section">\n  <div class="ncg-container">')
@@ -850,7 +859,10 @@ def profile_page():
       </div>
     </div>''')
     body.append("  </div>\n</section>")
-    return (head(title_hi, title_en, desc, path, "/profile/")
+    person = '''<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Hariom","jobTitle":"Founder","url":"https://cybernischaya.github.io/profile/","image":"https://cybernischaya.github.io/assets/img/hariom-800.jpg","worksFor":{"@type":"Organization","name":"Nischaya Cyber Guardians","url":"https://cybernischaya.github.io/"},"sameAs":["https://www.linkedin.com/in/hariom-mishra-7a09a0447","https://www.instagram.com/hariom_ietg/","https://github.com/cybernischaya"]}
+</script>\n'''
+    return (head(title_hi, title_en, desc, path, "/profile/", jsonld=person)
             + "\n".join(body) + footer())
 
 
@@ -858,7 +870,7 @@ def privacy_page():
     path = "/privacy/"
     title_hi = "निजता और अस्वीकरण"
     title_en = "Privacy and disclaimer"
-    desc = "यह साइट क्या सेव करती है, क्या नहीं; Parth से बात करने पर क्या होता है; और NCG क्या नहीं है।"
+    desc = "यह साइट क्या सेव करती है और क्या नहीं, संपर्क फ़ॉर्म क्या जमा करता है, Parth से बात करने पर क्या होता है, और NCG क्या नहीं है।"
     body = []
     body.append(breadcrumb([("/", "होम", "Home"), (None, "निजता और अस्वीकरण", "Privacy and disclaimer")]))
     body.append('<section class="section">\n  <div class="ncg-container">')
@@ -905,6 +917,10 @@ def privacy_page():
       </section>''')
 
     body.append('''      <section class="ncg-card">
+        <h2><span class="hi">पुराना पेज /preset-1/</span><span class="en">The old /preset-1/ page</span></h2>
+        <p><span class="hi">साइट पर एक पुराना पेज <code>/preset-1/</code> भी मौजूद है, जो इस नए डिज़ाइन से अलग है। उस पेज पर Cloudflare Web Analytics लगा हुआ है, जो बिना कुकी के बुनियादी आँकड़े (कौन-सा पेज खुला, कहाँ से आया) दर्ज करता है। बाकी पेजों पर कोई एनालिटिक्स नहीं है।</span><span class="en">The site also still carries an older page at <code>/preset-1/</code>, separate from this design. That one page runs Cloudflare Web Analytics, which records basic figures (which page opened, roughly where from) without cookies. No other page has any analytics.</span></p>
+      </section>
+      <section class="ncg-card">
         <h2><span class="hi">बाहरी लिंक और दूसरी साइटें</span><span class="en">External links and other sites</span></h2>
         <p><span class="hi">इस साइट से खुलने वाले सरकारी और दूसरे लिंक उनकी अपनी वेबसाइटों पर ले जाते हैं। वहाँ कौन-सी जानकारी ली जाती है, यह उनकी नीति पर है, NCG के हाथ में नहीं। पता (domain) खुद देखें।</span><span class="en">The government and other links here open their own websites. What those sites collect is up to their own policies, not NCG's. Check the domain yourself.</span></p>
       </section>''')

@@ -52,7 +52,7 @@
   /* Accent for small text: the decorative accent is 4.87:1 on white but
      4.19:1 on the sunken section background, so small uppercase labels use
      this darker teal, which is 6.6:1 on white and 5.97:1 on sunken. */
-  --ncg-accent-ink: #0C7E94;
+  --ncg-accent-ink: #0B6E80;
   /* --- Type ------------------------------------------------------------- */
   /* System stack first for speed; Devanagari fallbacks follow. No web font
      request, so no layout shift and no third-party font dependency.        */
