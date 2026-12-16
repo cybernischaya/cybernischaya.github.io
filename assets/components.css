@@ -27,7 +27,7 @@
   min-height: var(--ncg-tap);
   gap: var(--ncg-space-3);
   text-decoration: none;
-  color: var(--ncg-navy-900);
+  color: var(--ncg-text);
   flex: 1 1 auto;
   min-width: 0;
 }
@@ -83,7 +83,7 @@
   font-size: var(--ncg-fs-200);
   font-weight: var(--ncg-fw-bold);
   color: var(--ncg-navy-800);
-  background: var(--ncg-white);
+  background: var(--ncg-bg-raised);
   border: 1px solid var(--ncg-border-strong);
   border-radius: var(--ncg-radius-sm);
   cursor: pointer;
@@ -105,7 +105,7 @@
     left: 0;
     right: 0;
     top: 100%;
-    background: var(--ncg-white);
+    background: var(--ncg-bg-raised);
     border-bottom: 1px solid var(--ncg-border);
     box-shadow: var(--ncg-shadow-lg);
     padding: var(--ncg-space-3) var(--ncg-gutter) var(--ncg-space-4);
@@ -130,7 +130,7 @@
   flex: 0 0 auto;
   border: 1px solid var(--ncg-border-strong);
   border-radius: var(--ncg-radius-pill);
-  background: var(--ncg-white);
+  background: var(--ncg-bg-raised);
   overflow: hidden;
 }
 .lang button {
@@ -144,7 +144,7 @@
   color: var(--ncg-ink-600);
   cursor: pointer;
 }
-.lang button[aria-pressed="true"] { background: var(--ncg-navy-900); color: var(--ncg-white); }
+.lang button[aria-pressed="true"] { background: var(--ncg-surface-strong); color: var(--ncg-text-on-dark); }
 
 /* ---------- Hero ---------- */
 .hero {
@@ -161,7 +161,7 @@
   font-size: var(--ncg-fs-900);
   line-height: var(--ncg-lh-tight);
   margin: 0 0 var(--ncg-space-3);
-  color: var(--ncg-navy-900);
+  color: var(--ncg-text);
 }
 .hero__tagline {
   font-family: var(--ncg-font-mono);
@@ -187,7 +187,7 @@
   border-radius: var(--ncg-radius-lg);
   padding: clamp(1.15rem, 3vw, 1.75rem);
 }
-.urgent h2 { color: #7C1A14; }
+.urgent h2 { color: var(--ncg-danger-600); }
 .urgent__actions { display: flex; flex-wrap: wrap; gap: var(--ncg-space-3); margin-block: var(--ncg-space-4); }
 .urgent__list { margin: 0; padding-inline-start: 1.15rem; }
 .urgent__list li { margin-block-end: var(--ncg-space-2); }
@@ -208,7 +208,7 @@
   background: var(--ncg-ok-50);
   border-left: 3px solid var(--ncg-ok-600);
   font-size: var(--ncg-fs-200);
-  color: #0F4C31;
+  color: var(--ncg-ok-600);
 }
 .scam-card__safe .tick { font-weight: var(--ncg-fw-bold); }
 
@@ -265,8 +265,8 @@
   display: grid;
   place-items: center;
   border-radius: var(--ncg-radius-pill);
-  background: var(--ncg-navy-900);
-  color: var(--ncg-white);
+  background: var(--ncg-surface-strong);
+  color: var(--ncg-text-on-dark);
   font-weight: var(--ncg-fw-bold);
   font-size: var(--ncg-fs-200);
 }
@@ -297,18 +297,18 @@
 .form-grid { display: grid; gap: var(--ncg-space-4); grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
 .form-note { font-size: var(--ncg-fs-200); color: var(--ncg-text-muted); }
 .formmsg { display: none; margin-block-start: var(--ncg-space-4); padding: var(--ncg-space-3) var(--ncg-space-4); border-radius: var(--ncg-radius-sm); font-weight: var(--ncg-fw-medium); }
-.formmsg.ok { background: var(--ncg-ok-50); border-left: 4px solid var(--ncg-ok-600); color: #0F4C31; }
-.formmsg.err { background: var(--ncg-danger-50); border-left: 4px solid var(--ncg-danger-600); color: #7C1A14; }
+.formmsg.ok { background: var(--ncg-ok-50); border-left: 4px solid var(--ncg-ok-600); color: var(--ncg-ok-600); }
+.formmsg.err { background: var(--ncg-danger-50); border-left: 4px solid var(--ncg-danger-600); color: var(--ncg-danger-600); }
 
 /* ---------- Footer ---------- */
-.site-footer { background: var(--ncg-navy-900); color: var(--ncg-text-on-dark); padding-block: var(--ncg-space-7) var(--ncg-space-5); }
+.site-footer { background: var(--ncg-surface-strong); color: var(--ncg-text-on-dark); padding-block: var(--ncg-space-7) var(--ncg-space-5); }
 .site-footer a { color: #9CD2FF; }
 /* The link colour in tokens.css is a dark blue meant for light backgrounds;
    on the navy footer it drops to 2.7:1, so the footer keeps its own colour. */
 .ncg-ui .site-footer a:not(.ncg-btn) { color: #9CD2FF; }
-.site-footer a:hover, .ncg-ui .site-footer a:not(.ncg-btn):hover { color: var(--ncg-white); }
+.site-footer a:hover, .ncg-ui .site-footer a:not(.ncg-btn):hover { color: var(--ncg-text-on-dark); }
 .footer-grid { display: grid; gap: var(--ncg-space-6); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
-.footer-grid h2 { color: var(--ncg-white); font-size: var(--ncg-fs-400); margin-bottom: var(--ncg-space-3); }
+.footer-grid h2 { color: var(--ncg-text-on-dark); font-size: var(--ncg-fs-400); margin-bottom: var(--ncg-space-3); }
 .footer-list { list-style: none; margin: 0; padding: 0; font-size: var(--ncg-fs-200); }
 .footer-list li { margin-block-end: 0; }
 .footer-list a {
@@ -454,7 +454,7 @@
 
 /* Scam cards on the /scams/ hub carry their own h2 */
 .scam-card__title { font-size: var(--ncg-fs-500); margin-bottom: var(--ncg-space-2); }
-.scam-card__title a { text-decoration: none; color: var(--ncg-navy-900); }
+.scam-card__title a { text-decoration: none; color: var(--ncg-text); }
 .scam-card__title a:hover { color: var(--ncg-link-hover); text-decoration: underline; }
 
 /* ---------- Official help directory ---------- */
@@ -488,7 +488,7 @@ html:not(.js-ui) .filters { display: none; }
   min-height: var(--ncg-tap);
   padding: var(--ncg-space-2) var(--ncg-space-3);
   color: var(--ncg-text);
-  background: var(--ncg-white);
+  background: var(--ncg-bg-raised);
   border: 1px solid var(--ncg-border-strong);
   border-radius: var(--ncg-radius-sm);
 }
@@ -511,14 +511,14 @@ html:not(.js-ui) .filters { display: none; }
   font-size: var(--ncg-fs-200);
   font-weight: var(--ncg-fw-medium);
   color: var(--ncg-ink-700);
-  background: var(--ncg-white);
+  background: var(--ncg-bg-raised);
   border: 1px solid var(--ncg-border-strong);
   border-radius: var(--ncg-radius-pill);
   cursor: pointer;
 }
 .chip:hover { border-color: var(--ncg-blue-600); color: var(--ncg-link-hover); }
 .chip:focus-visible { outline: 3px solid var(--ncg-blue-700); outline-offset: 2px; }
-.chip[aria-pressed="true"] { background: var(--ncg-navy-900); border-color: var(--ncg-navy-900); color: var(--ncg-white); }
+.chip[aria-pressed="true"] { background: var(--ncg-surface-strong); border-color: var(--ncg-text); color: var(--ncg-text-on-dark); }
 .chip[aria-pressed="true"]::before { content: "\2713"; margin-inline-end: var(--ncg-space-2); font-weight: var(--ncg-fw-bold); }
 .filters__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ncg-space-3); }
 .filters__status { margin: 0; font-size: var(--ncg-fs-200); color: var(--ncg-text-muted); }
@@ -565,7 +565,7 @@ html:not(.js-ui) .quiz__opts { display: none; }
   font-size: var(--ncg-fs-300);
   text-align: start;
   color: var(--ncg-text);
-  background: var(--ncg-white);
+  background: var(--ncg-bg-raised);
   border: 1px solid var(--ncg-border-strong);
   border-radius: var(--ncg-radius-md);
   cursor: pointer;
@@ -586,20 +586,20 @@ html:not(.js-ui) .quiz__opts { display: none; }
   color: var(--ncg-ink-700);
 }
 .quiz__opttext { min-width: 0; }
-.quiz__opt[aria-pressed="true"] { border-color: var(--ncg-navy-900); box-shadow: inset 0 0 0 1px var(--ncg-navy-900); }
+.quiz__opt[aria-pressed="true"] { border-color: var(--ncg-text); box-shadow: inset 0 0 0 1px var(--ncg-surface-strong); }
 .quiz__opt.is-correct { background: var(--ncg-ok-50); border-color: var(--ncg-ok-600); }
-.quiz__opt.is-correct .quiz__letter { background: var(--ncg-ok-600); border-color: var(--ncg-ok-600); color: var(--ncg-white); font-size: 0; }
+.quiz__opt.is-correct .quiz__letter { background: var(--ncg-ok-600); border-color: var(--ncg-ok-600); color: var(--ncg-text-on-dark); font-size: 0; }
 .quiz__opt.is-correct .quiz__letter::before { content: "\2713"; font-size: 0.9rem; }
 .quiz__opt.is-wrong { background: var(--ncg-danger-50); border-color: var(--ncg-danger-600); }
-.quiz__opt.is-wrong .quiz__letter { background: var(--ncg-danger-600); border-color: var(--ncg-danger-600); color: var(--ncg-white); font-size: 0; }
+.quiz__opt.is-wrong .quiz__letter { background: var(--ncg-danger-600); border-color: var(--ncg-danger-600); color: var(--ncg-text-on-dark); font-size: 0; }
 .quiz__opt.is-wrong .quiz__letter::before { content: "\00D7"; font-size: 1.1rem; }
 .quiz__item.is-answered .quiz__opt { cursor: default; }
-.quiz__item.is-answered .quiz__opt:hover { border-color: var(--ncg-border-strong); background: var(--ncg-white); }
+.quiz__item.is-answered .quiz__opt:hover { border-color: var(--ncg-border-strong); background: var(--ncg-bg-raised); }
 .quiz__item.is-answered .quiz__opt.is-correct:hover { border-color: var(--ncg-ok-600); background: var(--ncg-ok-50); }
 .quiz__item.is-answered .quiz__opt.is-wrong:hover { border-color: var(--ncg-danger-600); background: var(--ncg-danger-50); }
 .quiz__verdict { margin-block: var(--ncg-space-3) 0; font-weight: var(--ncg-fw-bold); }
-.quiz__verdict--ok { color: #0F4C31; }
-.quiz__verdict--no { color: #7C1A14; }
+.quiz__verdict--ok { color: var(--ncg-ok-600); }
+.quiz__verdict--no { color: var(--ncg-danger-600); }
 
 .quiz__key { margin-block-start: var(--ncg-space-3); padding-block-start: var(--ncg-space-2); border-top: 1px solid var(--ncg-border); }
 .quiz__key summary {
@@ -666,7 +666,7 @@ html:not(.js-ui) .quiz__opts { display: none; }
   margin: 0 0 var(--ncg-space-4);
   padding: var(--ncg-space-4);
   font-size: var(--ncg-fs-300);
-  background: var(--ncg-mist-50);
+  background: var(--ncg-bg);
   border: 1px solid var(--ncg-border);
   border-radius: var(--ncg-radius-md);
 }
@@ -684,7 +684,7 @@ html:not(.js-ui) .train__signs, html:not(.js-ui) .train__foot { display: none; }
   font-size: var(--ncg-fs-300);
   text-align: start;
   color: var(--ncg-text);
-  background: var(--ncg-white);
+  background: var(--ncg-bg-raised);
   border: 1px solid var(--ncg-border-strong);
   border-radius: var(--ncg-radius-md);
   cursor: pointer;
@@ -699,17 +699,17 @@ html:not(.js-ui) .train__signs, html:not(.js-ui) .train__foot { display: none; }
   place-items: center;
   font-size: 0.8rem;
   font-weight: var(--ncg-fw-bold);
-  color: var(--ncg-white);
-  background: var(--ncg-white);
+  color: var(--ncg-text-on-dark);
+  background: var(--ncg-bg-raised);
   border: 2px solid var(--ncg-border-strong);
   border-radius: var(--ncg-radius-xs);
 }
-.sign[aria-pressed="true"] { border-color: var(--ncg-navy-900); background: var(--ncg-blue-100); }
-.sign[aria-pressed="true"] .sign__box { background: var(--ncg-navy-900); border-color: var(--ncg-navy-900); }
+.sign[aria-pressed="true"] { border-color: var(--ncg-text); background: var(--ncg-blue-100); }
+.sign[aria-pressed="true"] .sign__box { background: var(--ncg-surface-strong); border-color: var(--ncg-text); }
 .sign[aria-pressed="true"] .sign__box::before { content: "\2713"; }
 .is-checked .sign[data-ok="1"] { background: var(--ncg-ok-50); border-color: var(--ncg-ok-600); }
 .is-checked .sign.is-caught .sign__box { background: var(--ncg-ok-600); border-color: var(--ncg-ok-600); }
-.is-checked .sign.is-missed { border-style: dashed; border-color: var(--ncg-warn-600); background: var(--ncg-white); }
+.is-checked .sign.is-missed { border-style: dashed; border-color: var(--ncg-warn-600); background: var(--ncg-bg-raised); }
 .is-checked .sign.is-missed .sign__box { color: var(--ncg-warn-600); background: var(--ncg-warn-50); border-color: var(--ncg-warn-600); }
 .is-checked .sign.is-missed .sign__box::before { content: "!"; }
 .is-checked .sign.is-wrong { background: var(--ncg-danger-50); border-color: var(--ncg-danger-600); }
@@ -763,10 +763,10 @@ html:not(.js-ui) .train__signs, html:not(.js-ui) .train__foot { display: none; }
   height: 1.5rem;
   display: grid;
   place-items: center;
-  background: var(--ncg-white);
+  background: var(--ncg-bg-raised);
   border: 2px solid var(--ncg-border-strong);
   border-radius: var(--ncg-radius-xs);
-  color: var(--ncg-white);
+  color: var(--ncg-text-on-dark);
   font-size: 0.9rem;
   font-weight: var(--ncg-fw-bold);
 }
@@ -839,3 +839,11 @@ html:not(.js-ui) .train__signs, html:not(.js-ui) .train__foot { display: none; }
   .profile { grid-template-columns: 1fr; gap: var(--ncg-space-4); }
   .profile__photo { max-width: 15rem; }
 }
+
+/* nav toggle label inherits the themed text colour */
+.ncg-ui .nav-toggle, .ncg-ui .nav-toggle span, .ncg-ui .nav-toggle svg { color: var(--ncg-text); }
+
+/* brand name and filled danger buttons take themed colours */
+.ncg-ui .brand__name { color: var(--ncg-text); }
+.ncg-ui .ncg-btn--danger { background: var(--ncg-danger-600); color: #2C1216; border-color: var(--ncg-danger-600); }
+.ncg-ui .ncg-btn--danger:hover { background: #FFB7AE; color: #2C1216; }

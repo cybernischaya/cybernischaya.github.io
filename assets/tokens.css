@@ -34,6 +34,10 @@
   --ncg-ok-50:      #E7F6EE;
 
   /* --- Semantic roles ---------------------------------------------------- */
+  /* Theme switch. Dark navy is the default (owner's decision, 16 Dec 2026);
+     the light palette lives in the [data-theme="light"] block at the end of
+     this file, so restoring it is one attribute on <html>. */
+  --ncg-surface-strong: var(--ncg-navy-900);
   --ncg-bg:            var(--ncg-mist-50);
   --ncg-bg-raised:     var(--ncg-white);
   --ncg-bg-sunken:     #EAF0FB;
@@ -137,7 +141,7 @@
 }
 
 .ncg-ui :where(h1, h2, h3, h4) {
-  color: var(--ncg-navy-900);
+  color: var(--ncg-text);
   line-height: var(--ncg-lh-snug);
   letter-spacing: var(--ncg-ls-tight);
   margin-block: 0 var(--ncg-space-3);
@@ -167,7 +171,7 @@
   left: var(--ncg-space-2);
   top: -100px;
   z-index: var(--ncg-z-modal);
-  background: var(--ncg-white);
+  background: var(--ncg-bg-raised);
   color: var(--ncg-link);
   padding: var(--ncg-space-2) var(--ncg-space-4);
   border-radius: var(--ncg-radius-sm);
@@ -288,7 +292,7 @@
   font: inherit;
   font-size: var(--ncg-fs-300);   /* 16px stops iOS zoom-on-focus */
   color: var(--ncg-text);
-  background: var(--ncg-white);
+  background: var(--ncg-bg-raised);
   border: 1px solid var(--ncg-border-strong);
   border-radius: var(--ncg-radius-sm);
   width: 100%;
@@ -328,4 +332,81 @@
 @media (forced-colors: active) {
   .ncg-btn, .ncg-card, .ncg-note, .ncg-input { border: 1px solid CanvasText; }
   .ncg-ui :where(a, button):focus-visible { outline: 3px solid Highlight; }
+}
+
+/* ==========================================================================
+   Dark theme (default). Every role below is semantic: components read these,
+   never a brand primitive, so the palette changes in one place.
+   Targets: body text >= 4.5:1 on --ncg-bg and on --ncg-bg-raised, large text
+   >= 3:1, borders >= 3:1 against their surface.
+   ========================================================================== */
+:root {
+  --ncg-mist-50: #050B16;
+  --ncg-ink-900: #EAF5FF;
+  --ncg-ink-700: #D6E4F2;
+  --ncg-ink-600: #AFC2D6;
+  --ncg-ink-500: #9BB1C8;
+  --ncg-bg: #050B16;
+  --ncg-bg-raised: #0D1B30;
+  --ncg-bg-sunken: #081426;
+  --ncg-bg-inverse: #0D1B30;
+  --ncg-surface-strong: #16294A;
+
+  --ncg-text: #EAF5FF;
+  --ncg-text-muted: #AFC2D6;
+  --ncg-text-meta: #9BB1C8;
+  --ncg-text-on-dark: #EAF5FF;
+  --ncg-text-on-dark-muted: #AFC2D6;
+
+  --ncg-border: rgba(0, 200, 255, 0.28);
+  --ncg-border-strong: rgba(0, 200, 255, 0.55);
+  --ncg-line-200: rgba(0, 200, 255, 0.28);
+  --ncg-line-300: rgba(0, 200, 255, 0.55);
+
+  --ncg-link: #7DE9FF;
+  --ncg-link-hover: #B4F4FF;
+  --ncg-accent: #35E5FF;
+  --ncg-accent-ink: #35E5FF;
+
+  --ncg-danger-600: #FF9A90;
+  --ncg-danger-50: #2C1216;
+  --ncg-warn-600: #FFD27A;
+  --ncg-warn-50: #2B2008;
+  --ncg-ok-600: #8CE8B4;
+  --ncg-ok-50: #0C2418;
+  --ncg-blue-100: #16294A;
+}
+
+/* Light theme, kept recoverable: add data-theme="light" to <html>. */
+:root[data-theme="light"] {
+  --ncg-mist-50: #F5F8FF;
+  --ncg-ink-900: #0B1428;
+  --ncg-ink-700: #2A3A55;
+  --ncg-ink-600: #44546F;
+  --ncg-ink-500: #5C6B85;
+  --ncg-bg: #F5F8FF;
+  --ncg-bg-raised: #FFFFFF;
+  --ncg-bg-sunken: #EAF0FB;
+  --ncg-bg-inverse: #0B1428;
+  --ncg-surface-strong: #0B1428;
+  --ncg-text: #0B1428;
+  --ncg-text-muted: #44546F;
+  --ncg-text-meta: #5C6B85;
+  --ncg-text-on-dark: #EAF1FB;
+  --ncg-text-on-dark-muted: #A9BDD8;
+  --ncg-border: #D6E0F0;
+  --ncg-border-strong: #BAC8DE;
+  --ncg-line-200: #D6E0F0;
+  --ncg-line-300: #BAC8DE;
+  --ncg-link: #0B5AAE;
+  --ncg-link-hover: #08406F;
+  --ncg-accent: #0E8FA8;
+  --ncg-accent-ink: #0B6E80;
+  --ncg-danger-600: #B3261E;
+  --ncg-danger-50: #FDECEA;
+  --ncg-warn-600: #8A5A00;
+  --ncg-warn-50: #FFF4DB;
+  --ncg-ok-600: #146C43;
+  --ncg-ok-50: #E7F6EE;
+  --ncg-blue-100: #DCEBFF;
 }
