@@ -5,8 +5,8 @@
   window.__parthLoaded = true;
 
   var API = 'https://parth-ncg.radhekrishna-mandir.workers.dev/chat';
-  var GREET_HI = 'नमस्कार, मैं निश्चय साइबर का एजेंट पार्थ बोल रहा हूँ। आपको किस तरह की दिक्कत आई है?';
-  var GREET_EN = 'Namaskar, I am Parth, the Nischaya Cyber assistant. What kind of problem are you facing?';
+  var GREET_HI = 'नमस्कार, मैं सारथी हूँ, निश्चय साइबर गार्जियन्स का सहायक। आपको किस तरह की दिक्कत आई है?';
+  var GREET_EN = 'Namaskar, I am Sarthi, the Nischaya Cyber assistant. What kind of problem are you facing?';
   var isEN = function () { return document.body.classList.contains('en'); };
 
   var css = ''
@@ -66,15 +66,15 @@
   var root = document.createElement('div');
   root.id = 'prt-root';
   root.innerHTML = ''
-    + '<button id="prt-fab" type="button" aria-label="पार्थ से बात करें - NCG साइबर सहायक" aria-expanded="false" aria-controls="prt-panel">'
-    +   '<span class="lbl">पार्थ<small>NCG सहायक</small></span>'
+    + '<button id="prt-fab" type="button" aria-label="सारथी से बात करें - NCG साइबर सहायक" aria-expanded="false" aria-controls="prt-panel">'
+    +   '<span class="lbl">सारथी<small>NCG सहायक</small></span>'
     +   '<span class="dot"><span class="pulse"></span>'
     +     '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 3l7 3v5.5c0 4.6-2.9 8.2-7 9.5-4.1-1.3-7-4.9-7-9.5V6l7-3z" stroke="#f5a524" stroke-width="1.7" stroke-linejoin="round"/><path d="M9.4 11.9l1.9 1.9 3.4-3.6" stroke="#6ee7ff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>'
     +   '</span>'
     + '</button>'
-    + '<div id="prt-panel" role="dialog" aria-modal="false" aria-label="पार्थ - NCG साइबर सहायक">'
+    + '<div id="prt-panel" role="dialog" aria-modal="false" aria-label="सारथी - NCG साइबर सहायक">'
     +   '<div id="prt-head"><span class="av" aria-hidden="true">पा</span>'
-    +     '<span class="who"><span class="ttl">पार्थ</span><span class="sub">NCG साइबर सहायक · AI</span></span>'
+    +     '<span class="who"><span class="ttl">सारथी</span><span class="sub">NCG साइबर सहायक · AI</span></span>'
     +     '<button id="prt-close" type="button" aria-label="बंद करें">&times;</button>'
     +   '</div>'
     +   '<div id="prt-body" aria-live="polite"></div>'

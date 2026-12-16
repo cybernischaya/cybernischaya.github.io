@@ -889,7 +889,7 @@ def privacy_page():
     path = "/privacy/"
     title_hi = "निजता और अस्वीकरण"
     title_en = "Privacy and disclaimer"
-    desc = "यह साइट क्या सेव करती है और क्या नहीं, संपर्क फ़ॉर्म क्या जमा करता है, Parth से बात करने पर क्या होता है, और NCG क्या नहीं है।"
+    desc = "यह साइट क्या सेव करती है और क्या नहीं, संपर्क फ़ॉर्म क्या जमा करता है, सारथी से बात करने पर क्या होता है, और NCG क्या नहीं है।"
     body = []
     body.append(breadcrumb([("/", "होम", "Home"), (None, "निजता और अस्वीकरण", "Privacy and disclaimer")]))
     body.append('<section class="section">\n  <div class="ncg-container">')
@@ -910,10 +910,10 @@ def privacy_page():
       </section>''')
 
     body.append('''      <section class="ncg-card">
-        <h2><span class="hi">Parth से बात करने पर</span><span class="en">When you talk to Parth</span></h2>
-        <p><span class="hi">Parth इस साइट का सहायक है, जो हर पेज के कोने में गोल बटन से खुलता है। आप जो लिखते हैं, वह जवाब पाने के लिए सहायक सेवा को भेजा जाता है। यह साइट का वह हिस्सा है जहाँ आपका लिखा हुआ ब्राउज़र से बाहर जाता है।</span><span class="en">Parth is this site's assistant and opens from the round button in the corner of every page. What you type is sent to the assistant service to get an answer. This is the one part of the site where something you write leaves your browser.</span></p>
+        <h2><span class="hi">सारथी से बात करने पर</span><span class="en">When you talk to Sarthi</span></h2>
+        <p><span class="hi">सारथी इस साइट का सहायक है, जो हर पेज के कोने में गोल बटन से खुलता है। आप जो लिखते हैं, वह जवाब पाने के लिए सहायक सेवा को भेजा जाता है। यह साइट का वह हिस्सा है जहाँ आपका लिखा हुआ ब्राउज़र से बाहर जाता है।</span><span class="en">Sarthi is this site's assistant and opens from the round button in the corner of every page. What you type is sent to the assistant service to get an answer. This is the one part of the site where something you write leaves your browser.</span></p>
         <p><span class="hi">इस साइट के पेज उस बातचीत की कॉपी नहीं रखते। सहायक सेवा की अपनी नीति हो सकती है, इसलिए वहाँ OTP, PIN, पासवर्ड, कार्ड नंबर या कोई पहचान संख्या कभी न लिखें। ऐसी कोई बात किसी भी सहायक से न कहें।</span><span class="en">The pages of this site keep no copy of that conversation. The assistant service may have its own policy, so never type an OTP, PIN, password, card number or any ID number there. Do not tell any assistant that kind of thing.</span></p>
-        <p><span class="hi">Parth एक सहायक है, आधिकारिक हेल्पलाइन नहीं। पैसा कट गया हो तो पहले <a href="tel:1930">1930</a> पर कॉल करें और अपने बैंक को बताएँ।</span><span class="en">Parth is an assistant, not an official helpline. If money has been taken, call <a href="tel:1930">1930</a> first and tell your bank.</span></p>
+        <p><span class="hi">सारथी एक सहायक है, आधिकारिक हेल्पलाइन नहीं। पैसा कट गया हो तो पहले <a href="tel:1930">1930</a> पर कॉल करें और अपने बैंक को बताएँ।</span><span class="en">Sarthi is an assistant, not an official helpline. If money has been taken, call <a href="tel:1930">1930</a> first and tell your bank.</span></p>
       </section>''')
 
     body.append('''      <section class="ncg-card">
@@ -930,7 +930,7 @@ def privacy_page():
       <section class="ncg-card">
         <h2><span class="hi">दूसरे रास्ते</span><span class="en">Other routes</span></h2>
         <ul class="ticklist">
-          <li><span class="hi">सवाल पूछने के लिए Parth इस्तेमाल करें।</span><span class="en">Use Parth for questions.</span></li>
+          <li><span class="hi">सवाल पूछने के लिए सारथी इस्तेमाल करें।</span><span class="en">Use Sarthi for questions.</span></li>
           <li><span class="hi">किसी पेज में गलती दिखे तो <a href="https://github.com/cybernischaya/cybernischaya.github.io/issues" target="_blank" rel="noopener noreferrer">सार्वजनिक repository के issues</a> पर लिखें। वहाँ लिखी बात मालिक तक पहुँचती है।</span><span class="en">If a page has a mistake, write it on the <a href="https://github.com/cybernischaya/cybernischaya.github.io/issues" target="_blank" rel="noopener noreferrer">public repository's issues</a>. What is written there reaches the owner.</span></li>
         </ul>
       </section>''')
