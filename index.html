@@ -30,7 +30,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B1428'/%3E%3Cpath d='M32 12l14 6v12c0 10-6 17-14 22-8-5-14-12-14-22V18z' fill='none' stroke='%2321D4FD' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="/assets/tokens.61c8f8bb.css">
 <link rel="stylesheet" href="/assets/base.ce5667a7.css">
-<link rel="stylesheet" href="/assets/components.8019d116.css">
+<link rel="stylesheet" href="/assets/components.f918cb68.css">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"Organization","@id":"https://cybernischaya.github.io/#org","name":"Nischaya Cyber Guardians","alternateName":"NCG","url":"https://cybernischaya.github.io/","logo":"https://cybernischaya.github.io/assets/img/og-1200x630.jpg","founder":{"@type":"Person","name":"Hariom","url":"https://cybernischaya.github.io/profile/"},"foundingDate":"2024-07","description":"An independent, free cyber-safety awareness initiative in Hindi and English. Not a government body, bank, regulator or complaint portal.","sameAs":["https://www.linkedin.com/in/hariom-mishra-7a09a0447","https://www.instagram.com/hariom_ietg/","https://github.com/cybernischaya"]},
@@ -84,7 +84,242 @@
 
 <section class="hero">
   <div class="ncg-container hero__inner">
-    <p class="eyebrow">NCG-01 · Cyber safety · India</p>
+    <div class="hero__top">
+      <p class="eyebrow">NCG-01 · Cyber safety · India</p>
+  <!-- HERO-ART-START -->
+  <!-- Variant: the shield as a field of code characters, on a dark body so it
+       sits in front of the navy instead of reading as a watermark. The tick is
+       real geometry, not glyphs: it has to be unmistakable at any size. -->
+  <svg class="hero__art" viewBox="0 0 240 300" aria-hidden="true" focusable="false">
+    <style>
+      .hero__art .is-narrow { display: none; }
+      @media (max-width: 899px) {
+        .hero__art .is-wide { display: none; }
+        .hero__art .is-narrow { display: block; }
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .hero__art .code-field { animation: ncg-codeshimmer 7s ease-in-out infinite alternate; }
+        @keyframes ncg-codeshimmer { from { opacity: 0.82; } to { opacity: 1; } }
+      }
+    </style>
+    <defs>
+      <linearGradient id="ccBody" x1="0.15" y1="0" x2="0.9" y2="1">
+        <stop offset="0" stop-color="#142B4A"/>
+        <stop offset="0.55" stop-color="#0B1428"/>
+        <stop offset="1" stop-color="#08101F"/>
+      </linearGradient>
+      <clipPath id="ccClip"><path d="M120 24 L198 58 V150 C198 210 160 250 120 274 C80 250 42 210 42 150 V58 Z"/></clipPath>
+      <filter id="ccBlur" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9"/></filter>
+      <filter id="ccBlur3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="4"/></filter>
+      <radialGradient id="ccBloom" cx="0.5" cy="0.5" r="0.5">
+        <stop offset="0" stop-color="#21D4FD" stop-opacity="0.32"/>
+        <stop offset="1" stop-color="#21D4FD" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+
+    <ellipse cx="120" cy="278" rx="78" ry="18" fill="url(#ccBloom)" filter="url(#ccBlur)"/>
+
+    <path d="M120 24 L198 58 V150 C198 210 160 250 120 274 C80 250 42 210 42 150 V58 Z" fill="url(#ccBody)"/>
+
+    <g class="code-field" clip-path="url(#ccClip)" fill="#21D4FD" text-anchor="middle"
+       font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace">
+      <g class="is-wide">
+        <text x="109.0" y="35.0" font-size="13" opacity="1.00">D</text>
+        <text x="124.0" y="35.0" font-size="13" opacity="1.00">A</text>
+        <text x="139.0" y="35.0" font-size="13" opacity="1.00">E</text>
+        <text x="64.0" y="50.0" font-size="13" opacity="1.00">0</text>
+        <text x="79.0" y="50.0" font-size="13" opacity="1.00">1</text>
+        <text x="94.0" y="50.0" font-size="13" opacity="0.80">1</text>
+        <text x="109.0" y="50.0" font-size="13" opacity="0.80">D</text>
+        <text x="124.0" y="50.0" font-size="13" opacity="0.58">0</text>
+        <text x="139.0" y="50.0" font-size="13" opacity="0.80">B</text>
+        <text x="154.0" y="50.0" font-size="13" opacity="0.80">0</text>
+        <text x="169.0" y="50.0" font-size="13" opacity="1.00">1</text>
+        <text x="49.0" y="65.0" font-size="13" opacity="1.00">E</text>
+        <text x="64.0" y="65.0" font-size="13" opacity="0.80">E</text>
+        <text x="79.0" y="65.0" font-size="13" opacity="0.58">1</text>
+        <text x="94.0" y="65.0" font-size="13" opacity="0.58">B</text>
+        <text x="109.0" y="65.0" font-size="13" opacity="0.36">1</text>
+        <text x="124.0" y="65.0" font-size="13" opacity="0.36">E</text>
+        <text x="139.0" y="65.0" font-size="13" opacity="0.58">0</text>
+        <text x="154.0" y="65.0" font-size="13" opacity="0.58">1</text>
+        <text x="169.0" y="65.0" font-size="13" opacity="0.80">B</text>
+        <text x="184.0" y="65.0" font-size="13" opacity="0.80">0</text>
+        <text x="49.0" y="80.0" font-size="13" opacity="1.00">E</text>
+        <text x="64.0" y="80.0" font-size="13" opacity="0.58">0</text>
+        <text x="79.0" y="80.0" font-size="13" opacity="0.36">B</text>
+        <text x="94.0" y="80.0" font-size="13" opacity="0.36">0</text>
+        <text x="109.0" y="80.0" font-size="13" opacity="0.36">A</text>
+        <text x="124.0" y="80.0" font-size="13" opacity="0.36">C</text>
+        <text x="139.0" y="80.0" font-size="13" opacity="0.36">E</text>
+        <text x="154.0" y="80.0" font-size="13" opacity="0.36">A</text>
+        <text x="169.0" y="80.0" font-size="13" opacity="0.58">1</text>
+        <text x="184.0" y="80.0" font-size="13" opacity="0.80">C</text>
+        <text x="49.0" y="95.0" font-size="13" opacity="1.00">A</text>
+        <text x="64.0" y="95.0" font-size="13" opacity="0.58">1</text>
+        <text x="79.0" y="95.0" font-size="13" opacity="0.36">B</text>
+        <text x="94.0" y="95.0" font-size="13" opacity="0.36">D</text>
+        <text x="109.0" y="95.0" font-size="13" opacity="0.36">1</text>
+        <text x="124.0" y="95.0" font-size="13" opacity="0.36">1</text>
+        <text x="139.0" y="95.0" font-size="13" opacity="0.36">0</text>
+        <text x="154.0" y="95.0" font-size="13" opacity="0.36">B</text>
+        <text x="169.0" y="95.0" font-size="13" opacity="0.58">F</text>
+        <text x="184.0" y="95.0" font-size="13" opacity="0.80">E</text>
+        <text x="49.0" y="110.0" font-size="13" opacity="1.00">D</text>
+        <text x="64.0" y="110.0" font-size="13" opacity="0.58">F</text>
+        <text x="79.0" y="110.0" font-size="13" opacity="0.36">F</text>
+        <text x="94.0" y="110.0" font-size="13" opacity="0.36">D</text>
+        <text x="109.0" y="110.0" font-size="13" opacity="0.36">C</text>
+        <text x="124.0" y="110.0" font-size="13" opacity="0.36">B</text>
+        <text x="139.0" y="110.0" font-size="13" opacity="0.36">A</text>
+        <text x="154.0" y="110.0" font-size="13" opacity="0.36">B</text>
+        <text x="169.0" y="110.0" font-size="13" opacity="0.58">1</text>
+        <text x="184.0" y="110.0" font-size="13" opacity="0.80">C</text>
+        <text x="49.0" y="125.0" font-size="13" opacity="1.00">F</text>
+        <text x="64.0" y="125.0" font-size="13" opacity="0.58">D</text>
+        <text x="79.0" y="125.0" font-size="13" opacity="0.36">F</text>
+        <text x="94.0" y="125.0" font-size="13" opacity="0.36">C</text>
+        <text x="109.0" y="125.0" font-size="13" opacity="0.36">1</text>
+        <text x="124.0" y="125.0" font-size="13" opacity="0.36">1</text>
+        <text x="139.0" y="125.0" font-size="13" opacity="0.36">E</text>
+        <text x="154.0" y="125.0" font-size="13" opacity="0.36">A</text>
+        <text x="169.0" y="125.0" font-size="13" opacity="0.58">D</text>
+        <text x="184.0" y="125.0" font-size="13" opacity="0.80">A</text>
+        <text x="49.0" y="140.0" font-size="13" opacity="1.00">F</text>
+        <text x="64.0" y="140.0" font-size="13" opacity="0.58">E</text>
+        <text x="79.0" y="140.0" font-size="13" opacity="0.36">0</text>
+        <text x="94.0" y="140.0" font-size="13" opacity="0.36">1</text>
+        <text x="109.0" y="140.0" font-size="13" opacity="0.36">D</text>
+        <text x="124.0" y="140.0" font-size="13" opacity="0.36">D</text>
+        <text x="139.0" y="140.0" font-size="13" opacity="0.36">D</text>
+        <text x="154.0" y="140.0" font-size="13" opacity="0.36">F</text>
+        <text x="169.0" y="140.0" font-size="13" opacity="0.58">F</text>
+        <text x="184.0" y="140.0" font-size="13" opacity="0.80">1</text>
+        <text x="49.0" y="155.0" font-size="13" opacity="1.00">1</text>
+        <text x="64.0" y="155.0" font-size="13" opacity="0.58">C</text>
+        <text x="79.0" y="155.0" font-size="13" opacity="0.36">F</text>
+        <text x="94.0" y="155.0" font-size="13" opacity="0.36">1</text>
+        <text x="109.0" y="155.0" font-size="13" opacity="0.36">0</text>
+        <text x="124.0" y="155.0" font-size="13" opacity="0.36">C</text>
+        <text x="139.0" y="155.0" font-size="13" opacity="0.36">F</text>
+        <text x="154.0" y="155.0" font-size="13" opacity="0.36">C</text>
+        <text x="169.0" y="155.0" font-size="13" opacity="0.58">E</text>
+        <text x="184.0" y="155.0" font-size="13" opacity="0.80">D</text>
+        <text x="49.0" y="170.0" font-size="13" opacity="1.00">0</text>
+        <text x="64.0" y="170.0" font-size="13" opacity="0.58">F</text>
+        <text x="79.0" y="170.0" font-size="13" opacity="0.36">D</text>
+        <text x="94.0" y="170.0" font-size="13" opacity="0.36">A</text>
+        <text x="109.0" y="170.0" font-size="13" opacity="0.36">1</text>
+        <text x="124.0" y="170.0" font-size="13" opacity="0.36">F</text>
+        <text x="139.0" y="170.0" font-size="13" opacity="0.36">0</text>
+        <text x="154.0" y="170.0" font-size="13" opacity="0.36">B</text>
+        <text x="169.0" y="170.0" font-size="13" opacity="0.58">C</text>
+        <text x="184.0" y="170.0" font-size="13" opacity="0.80">A</text>
+        <text x="49.0" y="185.0" font-size="13" opacity="1.00">B</text>
+        <text x="64.0" y="185.0" font-size="13" opacity="0.80">E</text>
+        <text x="79.0" y="185.0" font-size="13" opacity="0.58">E</text>
+        <text x="94.0" y="185.0" font-size="13" opacity="0.36">F</text>
+        <text x="109.0" y="185.0" font-size="13" opacity="0.36">1</text>
+        <text x="124.0" y="185.0" font-size="13" opacity="0.36">A</text>
+        <text x="139.0" y="185.0" font-size="13" opacity="0.36">F</text>
+        <text x="154.0" y="185.0" font-size="13" opacity="0.36">E</text>
+        <text x="169.0" y="185.0" font-size="13" opacity="0.58">C</text>
+        <text x="184.0" y="185.0" font-size="13" opacity="1.00">A</text>
+        <text x="64.0" y="200.0" font-size="13" opacity="0.80">E</text>
+        <text x="79.0" y="200.0" font-size="13" opacity="0.58">C</text>
+        <text x="94.0" y="200.0" font-size="13" opacity="0.36">E</text>
+        <text x="109.0" y="200.0" font-size="13" opacity="0.36">D</text>
+        <text x="124.0" y="200.0" font-size="13" opacity="0.36">E</text>
+        <text x="139.0" y="200.0" font-size="13" opacity="0.36">B</text>
+        <text x="154.0" y="200.0" font-size="13" opacity="0.58">A</text>
+        <text x="169.0" y="200.0" font-size="13" opacity="0.80">1</text>
+        <text x="184.0" y="200.0" font-size="13" opacity="1.00">A</text>
+        <text x="64.0" y="215.0" font-size="13" opacity="1.00">A</text>
+        <text x="79.0" y="215.0" font-size="13" opacity="0.80">B</text>
+        <text x="94.0" y="215.0" font-size="13" opacity="0.58">B</text>
+        <text x="109.0" y="215.0" font-size="13" opacity="0.36">0</text>
+        <text x="124.0" y="215.0" font-size="13" opacity="0.36">F</text>
+        <text x="139.0" y="215.0" font-size="13" opacity="0.36">A</text>
+        <text x="154.0" y="215.0" font-size="13" opacity="0.58">C</text>
+        <text x="169.0" y="215.0" font-size="13" opacity="0.80">C</text>
+        <text x="79.0" y="230.0" font-size="13" opacity="1.00">0</text>
+        <text x="94.0" y="230.0" font-size="13" opacity="0.80">A</text>
+        <text x="109.0" y="230.0" font-size="13" opacity="0.58">E</text>
+        <text x="124.0" y="230.0" font-size="13" opacity="0.36">D</text>
+        <text x="139.0" y="230.0" font-size="13" opacity="0.58">D</text>
+        <text x="154.0" y="230.0" font-size="13" opacity="0.80">A</text>
+        <text x="169.0" y="230.0" font-size="13" opacity="1.00">0</text>
+        <text x="94.0" y="245.0" font-size="13" opacity="1.00">F</text>
+        <text x="109.0" y="245.0" font-size="13" opacity="0.80">E</text>
+        <text x="124.0" y="245.0" font-size="13" opacity="0.58">E</text>
+        <text x="139.0" y="245.0" font-size="13" opacity="0.80">E</text>
+        <text x="154.0" y="245.0" font-size="13" opacity="1.00">E</text>
+        <text x="109.0" y="260.0" font-size="13" opacity="1.00">1</text>
+        <text x="124.0" y="260.0" font-size="13" opacity="0.80">F</text>
+        <text x="139.0" y="260.0" font-size="13" opacity="1.00">E</text>
+      </g>
+      <g class="is-narrow">
+        <text x="86.0" y="46.0" font-size="24" opacity="1.00">D</text>
+        <text x="112.0" y="46.0" font-size="24" opacity="0.80">A</text>
+        <text x="138.0" y="46.0" font-size="24" opacity="0.80">E</text>
+        <text x="164.0" y="46.0" font-size="24" opacity="1.00">0</text>
+        <text x="60.0" y="72.0" font-size="24" opacity="0.80">1</text>
+        <text x="86.0" y="72.0" font-size="24" opacity="0.58">1</text>
+        <text x="112.0" y="72.0" font-size="24" opacity="0.36">D</text>
+        <text x="138.0" y="72.0" font-size="24" opacity="0.36">0</text>
+        <text x="164.0" y="72.0" font-size="24" opacity="0.58">B</text>
+        <text x="190.0" y="72.0" font-size="24" opacity="1.00">0</text>
+        <text x="60.0" y="98.0" font-size="24" opacity="0.80">1</text>
+        <text x="86.0" y="98.0" font-size="24" opacity="0.36">E</text>
+        <text x="112.0" y="98.0" font-size="24" opacity="0.36">E</text>
+        <text x="138.0" y="98.0" font-size="24" opacity="0.36">1</text>
+        <text x="164.0" y="98.0" font-size="24" opacity="0.36">B</text>
+        <text x="190.0" y="98.0" font-size="24" opacity="1.00">1</text>
+        <text x="60.0" y="124.0" font-size="24" opacity="0.80">E</text>
+        <text x="86.0" y="124.0" font-size="24" opacity="0.36">0</text>
+        <text x="112.0" y="124.0" font-size="24" opacity="0.36">1</text>
+        <text x="138.0" y="124.0" font-size="24" opacity="0.36">B</text>
+        <text x="164.0" y="124.0" font-size="24" opacity="0.36">0</text>
+        <text x="190.0" y="124.0" font-size="24" opacity="1.00">E</text>
+        <text x="60.0" y="150.0" font-size="24" opacity="0.80">0</text>
+        <text x="86.0" y="150.0" font-size="24" opacity="0.36">B</text>
+        <text x="112.0" y="150.0" font-size="24" opacity="0.36">0</text>
+        <text x="138.0" y="150.0" font-size="24" opacity="0.36">A</text>
+        <text x="164.0" y="150.0" font-size="24" opacity="0.36">C</text>
+        <text x="190.0" y="150.0" font-size="24" opacity="1.00">E</text>
+        <text x="60.0" y="176.0" font-size="24" opacity="0.80">A</text>
+        <text x="86.0" y="176.0" font-size="24" opacity="0.36">1</text>
+        <text x="112.0" y="176.0" font-size="24" opacity="0.36">C</text>
+        <text x="138.0" y="176.0" font-size="24" opacity="0.36">A</text>
+        <text x="164.0" y="176.0" font-size="24" opacity="0.58">1</text>
+        <text x="190.0" y="176.0" font-size="24" opacity="1.00">B</text>
+        <text x="60.0" y="202.0" font-size="24" opacity="1.00">D</text>
+        <text x="86.0" y="202.0" font-size="24" opacity="0.58">1</text>
+        <text x="112.0" y="202.0" font-size="24" opacity="0.36">1</text>
+        <text x="138.0" y="202.0" font-size="24" opacity="0.36">0</text>
+        <text x="164.0" y="202.0" font-size="24" opacity="0.58">B</text>
+        <text x="86.0" y="228.0" font-size="24" opacity="0.80">F</text>
+        <text x="112.0" y="228.0" font-size="24" opacity="0.36">E</text>
+        <text x="138.0" y="228.0" font-size="24" opacity="0.58">D</text>
+        <text x="164.0" y="228.0" font-size="24" opacity="1.00">F</text>
+        <text x="112.0" y="254.0" font-size="24" opacity="0.80">F</text>
+        <text x="138.0" y="254.0" font-size="24" opacity="1.00">D</text>
+      </g>
+    </g>
+
+    <g stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M88 148 l24 26 44 -52" stroke="#EAF1FB" stroke-width="22" opacity="0.3" filter="url(#ccBlur3)"/>
+      <path d="M88 148 l24 26 44 -52" stroke="#EAF1FB" stroke-width="13"/>
+      <path d="M88 148 l24 26 44 -52" stroke="#FFFFFF" stroke-width="4" opacity="0.45"/>
+    </g>
+
+    <g fill="none" stroke-linejoin="round">
+      <path d="M120 24 L198 58 V150 C198 210 160 250 120 274 C80 250 42 210 42 150 V58 Z" stroke="#21D4FD" stroke-width="6" opacity="0.4" filter="url(#ccBlur3)"/>
+      <path d="M120 24 L198 58 V150 C198 210 160 250 120 274 C80 250 42 210 42 150 V58 Z" stroke="#21D4FD" stroke-width="2.2" opacity="0.95"/>
+    </g>
+  </svg>
+  <!-- HERO-ART-END -->
+    </div>
     <h1><span class="hi">अपनी <span class="grad">डिजिटल</span> दुनिया सुरक्षित रखें।</span><span class="en">Secure Your <span class="grad">Digital</span> World.</span></h1>
     <p class="hero__tagline"><span class="hi">क्लिक करने से पहले सोचें। सतर्क रहें। सुरक्षित रहें।</span><span class="en">Think Before You Click. Stay Alert. Stay Protected.</span></p>
     <p class="hero__lead">

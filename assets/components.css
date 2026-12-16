@@ -981,3 +981,52 @@ html:not(.js-ui) .train__signs, html:not(.js-ui) .train__foot { display: none; }
 .ncg-top:hover { border-color: var(--ncg-accent); }
 .ncg-top svg { width: 20px; height: 20px; }
 @media (min-width: 900px) { .ncg-top { right: 20px; bottom: 90px; } }
+
+/* ---------- Hero shield artwork ----------
+   Decorative vector, absolutely placed so it never adds height to the first
+   screen: on a 390px viewport the hero measures exactly what it measured
+   before. The flat shield stays the widget avatar and the favicon, where a
+   bevel this fine would turn to mush at 38px. */
+.hero__inner { position: relative; z-index: 1; }
+/* The eyebrow and the artwork share the top row without touching: the shield
+   takes the corner, the pill is held to the width that is left of it and set a
+   notch smaller on phones so it still fits on one line with its whole text and
+   its full rounded shape. Nothing is layered over anything. */
+.hero__top { display: contents; }
+@media (max-width: 899px) {
+  .hero .eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    max-width: calc(100% - 100px);
+    white-space: nowrap;
+  }
+}
+/* Below 380px the same line needs a notch less to stay whole on one line
+   rather than being clipped. */
+@media (max-width: 379px) {
+  .hero .eyebrow { font-size: 11px; letter-spacing: 0.02em; }
+}
+/* On the smallest phones the whole label is kept and allowed a second line
+   rather than being clipped. */
+@media (max-width: 339px) {
+  .hero .eyebrow { white-space: normal; }
+}
+.hero__art {
+  position: absolute;
+  z-index: 0;
+  top: clamp(-1.5rem, -1vw, 0.25rem);
+  right: clamp(-1rem, 0.5vw, 1.5rem);
+  width: clamp(180px, 19vw, 288px);
+  height: auto;
+  pointer-events: none;
+}
+@media (max-width: 899px) {
+  .hero__art { width: 84px; top: 2px; right: 8px; opacity: 0.95; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero__art { animation: ncg-float 7s ease-in-out infinite alternate; }
+  @keyframes ncg-float {
+    from { transform: translateY(0); }
+    to   { transform: translateY(-10px); }
+  }
+}
