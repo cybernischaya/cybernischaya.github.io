@@ -411,9 +411,9 @@ def if_scammed():
          "Avoid \"we will recover your money\" agents",
          "Most callers claiming to be cyber cell, a lawyer or a recovery agent are a second scam. Verify through the police station or 1930 before paying anyone."),
         ("अपना हक़ जानें (RBI के नियम)",
-         "बैंक की ज़िम्मेदारी तय नियमों पर चलती है: 3 कार्य दिवस के अंदर शिकायत पर आपकी ज़िम्मेदारी शून्य, 4 से 7 दिन में सीमित, और 7 दिन के बाद बैंक की अपनी नीति। पूरा ब्यौरा होम पेज पर है।",
+         "कौन सा नियम लागू है यह लेन-देन की तारीख़ तय करती है। 31 दिसंबर 2026 तक के लेन-देन पर 2017 का सर्कुलर: 3 कार्य दिवस में बताने पर ज़िम्मेदारी शून्य, 4 से 7 दिन में सीमित, 7 दिन के बाद बैंक की नीति। 1 जनवरी 2027 से: 5 कैलेंडर दिन में बताने पर ज़िम्मेदारी शून्य, और लापरवाही की हालत में छोटे नुकसान पर मुआवज़ा भी। पूरा ब्यौरा होम पेज पर है।",
          "Know your rights (RBI rules)",
-         "Bank liability follows fixed rules: report within 3 working days and your liability is zero, within 4 to 7 days it is capped, and after 7 days the bank's own policy applies. The full detail is on the home page."),
+         "Which rule applies depends on the date of the transaction. Up to 31 December 2026 the 2017 circular applies: report within 3 working days for zero liability, 4 to 7 days for a cap, and after 7 days the bank's policy. From 1 January 2027: zero liability if you report within 5 calendar days, plus compensation for a small loss even where you were negligent. The full detail is on the home page."),
     ]
     for hi_t, hi_p, en_t, en_p in steps:
         body.append('          <li><h3><span class="hi">%s</span><span class="en">%s</span></h3><p><span class="hi">%s</span><span class="en">%s</span></p></li>'
