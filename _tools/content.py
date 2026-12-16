@@ -1115,6 +1115,8 @@ OG_CARDS = {
                                   "Fake tracking links and 'parcel held' calls", "shopping-delivery.jpg"),
     "/scams/remote-access/": ("SCAM EXPLAINED", "Remote access / screen sharing",
                               "Screen sharing hands your bank to a stranger", "remote-access.jpg"),
+    "/scams/": ("SCAMS", "Twelve scams, explained",
+                "How each one works, and the route to report it", "scams.jpg"),
     "/if-scammed/": ("WHAT TO DO", "Scammed? Do this, in this order",
                      "Six steps, starting with the 1930 call", "if-scammed.jpg"),
     "/help/": ("OFFICIAL HELP", "Official help: numbers and portals",
