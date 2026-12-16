@@ -150,10 +150,13 @@
 .hero {
   position: relative;
   overflow: hidden;
+  /* Soft radial glow behind the hero, over the themed ground. No hardcoded
+     light panel: the headline has to sit on the surface the palette defines,
+     or white-on-white happens the moment the theme changes. */
   background:
-    radial-gradient(1000px 420px at 12% -12%, rgba(33, 212, 253, 0.18), transparent 70%),
-    radial-gradient(760px 360px at 96% 0%, rgba(22, 139, 255, 0.16), transparent 70%),
-    linear-gradient(180deg, #FFFFFF 0%, var(--ncg-mist-50) 100%);
+    radial-gradient(900px 420px at 15% -10%, rgba(0, 200, 255, 0.20), transparent 70%),
+    radial-gradient(700px 340px at 92% 0%, rgba(22, 139, 255, 0.18), transparent 70%),
+    var(--ncg-bg);
   border-bottom: 1px solid var(--ncg-border);
 }
 .hero__inner { padding-block: clamp(2rem, 6vw, 4rem); }
@@ -170,7 +173,7 @@
   color: var(--ncg-accent-ink);
   margin: 0 0 var(--ncg-space-4);
 }
-.hero__lead { font-size: var(--ncg-fs-500); color: var(--ncg-ink-700); max-width: 54ch; }
+.hero__lead { font-size: var(--ncg-fs-500); color: var(--ncg-text-muted); max-width: 54ch; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: var(--ncg-space-3); margin-block: var(--ncg-space-5) var(--ncg-space-4); }
 .hero__more {
   display: inline-flex;
@@ -847,3 +850,7 @@ html:not(.js-ui) .train__signs, html:not(.js-ui) .train__foot { display: none; }
 .ncg-ui .brand__name { color: var(--ncg-text); }
 .ncg-ui .ncg-btn--danger { background: var(--ncg-danger-600); color: #2C1216; border-color: var(--ncg-danger-600); }
 .ncg-ui .ncg-btn--danger:hover { background: #FFB7AE; color: #2C1216; }
+
+/* header brand + the urgent 1930 button: themed colours that beat the link defaults */
+.ncg-ui .site-header .brand, .ncg-ui .site-header .brand__name, .ncg-ui .site-header .brand__text { color: var(--ncg-text) !important; }
+.ncg-ui .ncg-btn--urgent, .ncg-ui .ncg-btn--danger { background: var(--ncg-danger-600) !important; color: #2C1216 !important; border-color: var(--ncg-danger-600) !important; }
