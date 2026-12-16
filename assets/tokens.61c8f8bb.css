@@ -1,0 +1,415 @@
+/* ==========================================================================
+   NCG design tokens  ·  Milestone 1 (Phase 1 of the brief)
+   Nischaya Cyber Guardians — "Think Before You Click. Stay Safe Online."
+   Not referenced by any page yet, so this file changes nothing on the site.
+   Single source of truth: later milestones import these variables only.
+   ========================================================================== */
+
+:root {
+  /* --- Brand primitives (from the brief) ---------------------------------- */
+  --ncg-navy-900: #0B1428;   /* deep navy   */
+  --ncg-navy-800: #142B4A;   /* secondary navy */
+  --ncg-blue-600: #168BFF;   /* brand blue  */
+  --ncg-blue-700: #0B62C4;   /* darker blue, white text reaches 4.5:1 */
+  --ncg-blue-100: #DCEBFF;
+  --ncg-cyan-400: #21D4FD;   /* accent cyan */
+  --ncg-cyan-600: #0E8FA8;   /* cyan that carries dark text on white */
+  --ncg-mist-50:  #F5F8FF;   /* light background */
+  --ncg-white:    #FFFFFF;
+
+  /* --- Neutrals for text, borders, surfaces ------------------------------ */
+  --ncg-ink-900: #0B1428;    /* body text, 15.6:1 on mist */
+  --ncg-ink-700: #2A3A55;
+  --ncg-ink-600: #44546F;    /* secondary text, 7.4:1 on mist */
+  --ncg-ink-500: #5C6B85;    /* meta text, 5.6:1 on mist */
+  --ncg-line-200: #D6E0F0;
+  --ncg-line-300: #BAC8DE;
+
+  /* --- Semantic status (never colour alone: always pair with icon + words) */
+  --ncg-danger-600: #B3261E;   /* 6.0:1 with white */
+  --ncg-danger-50:  #FDECEA;
+  --ncg-warn-600:   #8A5A00;
+  --ncg-warn-50:    #FFF4DB;
+  --ncg-ok-600:     #146C43;
+  --ncg-ok-50:      #E7F6EE;
+
+  /* --- Semantic roles ---------------------------------------------------- */
+  /* Theme switch. Dark navy is the default (owner's decision, 16 Dec 2026);
+     the light palette lives in the [data-theme="light"] block at the end of
+     this file, so restoring it is one attribute on <html>. */
+  --ncg-surface-strong: var(--ncg-navy-900);
+  --ncg-bg:            var(--ncg-mist-50);
+  --ncg-bg-raised:     var(--ncg-white);
+  --ncg-bg-sunken:     #EAF0FB;
+  --ncg-bg-inverse:    var(--ncg-navy-900);
+  --ncg-text:          var(--ncg-ink-900);
+  --ncg-text-muted:    var(--ncg-ink-600);
+  --ncg-text-meta:     var(--ncg-ink-500);
+  --ncg-text-on-dark:  #EAF1FB;
+  --ncg-text-on-dark-muted: #A9BDD8;
+  --ncg-border:        var(--ncg-line-200);
+  --ncg-border-strong: var(--ncg-line-300);
+  --ncg-link:          #0B5AAE;   /* 6.4:1 on mist */
+  --ncg-link-hover:    #08406F;
+  --ncg-accent:        var(--ncg-cyan-600);
+
+  /* Accent for small text: the decorative accent is 4.87:1 on white but
+     4.19:1 on the sunken section background, so small uppercase labels use
+     this darker teal, which is 6.6:1 on white and 5.97:1 on sunken. */
+  --ncg-accent-ink: #0B6E80;
+  /* --- Type ------------------------------------------------------------- */
+  /* System stack first for speed; Devanagari fallbacks follow. No web font
+     request, so no layout shift and no third-party font dependency.        */
+  --ncg-font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans",
+    "Noto Sans Devanagari", "Nirmala UI", Arial, sans-serif;
+  --ncg-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --ncg-fs-100: 0.8125rem;  /* 13px  meta, captions            */
+  --ncg-fs-200: 0.9375rem;  /* 15px  small print               */
+  --ncg-fs-300: 1rem;       /* 16px  body minimum on mobile    */
+  --ncg-fs-400: 1.0625rem;  /* 17px  body                      */
+  --ncg-fs-500: 1.1875rem;  /* 19px  lead                      */
+  --ncg-fs-600: clamp(1.25rem, 1.05rem + 0.9vw, 1.5rem);      /* h3  */
+  --ncg-fs-700: clamp(1.5rem, 1.2rem + 1.4vw, 1.9375rem);     /* h2  */
+  --ncg-fs-800: clamp(1.75rem, 1.3rem + 2.2vw, 2.5rem);       /* h1  */
+  --ncg-fs-900: clamp(2rem, 1.35rem + 3.2vw, 3.25rem);        /* hero */
+
+  --ncg-lh-tight: 1.2;
+  --ncg-lh-snug:  1.35;
+  --ncg-lh-body:  1.65;     /* generous, helps Devanagari matras */
+  --ncg-ls-tight: -0.01em;
+
+  --ncg-fw-regular: 400;
+  --ncg-fw-medium:  500;
+  --ncg-fw-bold:    700;
+
+  /* --- Spacing (4px base) ----------------------------------------------- */
+  --ncg-space-1: 0.25rem;   /*  4px */
+  --ncg-space-2: 0.5rem;    /*  8px */
+  --ncg-space-3: 0.75rem;   /* 12px */
+  --ncg-space-4: 1rem;      /* 16px */
+  --ncg-space-5: 1.5rem;    /* 24px */
+  --ncg-space-6: 2rem;      /* 32px */
+  --ncg-space-7: 3rem;      /* 48px */
+  --ncg-space-8: 4rem;      /* 64px */
+  --ncg-space-9: 6rem;      /* 96px */
+
+  /* --- Layout ------------------------------------------------------------ */
+  --ncg-container: 68rem;   /* 1088px readable measure */
+  --ncg-container-narrow: 44rem;
+  --ncg-gutter: clamp(1rem, 4vw, 2rem);
+  --ncg-tap: 2.75rem;       /* 44px minimum touch target */
+
+  /* --- Radius ------------------------------------------------------------ */
+  --ncg-radius-xs: 4px;
+  --ncg-radius-sm: 8px;
+  --ncg-radius-md: 12px;
+  --ncg-radius-lg: 18px;
+  --ncg-radius-pill: 999px;
+
+  /* --- Elevation --------------------------------------------------------- */
+  --ncg-shadow-xs: 0 1px 2px rgba(11, 20, 40, 0.06);
+  --ncg-shadow-sm: 0 1px 3px rgba(11, 20, 40, 0.08), 0 1px 2px rgba(11, 20, 40, 0.04);
+  --ncg-shadow-md: 0 4px 12px rgba(11, 20, 40, 0.08), 0 2px 4px rgba(11, 20, 40, 0.04);
+  --ncg-shadow-lg: 0 12px 32px rgba(11, 20, 40, 0.12), 0 4px 8px rgba(11, 20, 40, 0.05);
+  --ncg-shadow-focus: 0 0 0 3px rgba(22, 139, 255, 0.35);
+
+  /* --- Motion (subtle only, always switchable off) ----------------------- */
+  --ncg-dur-fast: 120ms;
+  --ncg-dur-base: 180ms;
+  --ncg-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  /* --- Layers ------------------------------------------------------------ */
+  --ncg-z-base: 0;
+  --ncg-z-sticky: 100;
+  --ncg-z-header: 200;
+  --ncg-z-menu: 300;
+  --ncg-z-modal: 400;
+  --ncg-z-helper: 500;   /* Parth sits above page chrome */
+}
+
+/* ==========================================================================
+   Element defaults — opt-in via .ncg-ui so nothing changes until a page asks
+   ========================================================================== */
+.ncg-ui {
+  background: var(--ncg-bg);
+  color: var(--ncg-text);
+  font-family: var(--ncg-font-sans);
+  font-size: var(--ncg-fs-400);
+  line-height: var(--ncg-lh-body);
+  -webkit-text-size-adjust: 100%;
+}
+
+.ncg-ui :where(h1, h2, h3, h4) {
+  color: var(--ncg-text);
+  line-height: var(--ncg-lh-snug);
+  letter-spacing: var(--ncg-ls-tight);
+  margin-block: 0 var(--ncg-space-3);
+  text-wrap: balance;
+}
+.ncg-ui h1 { font-size: var(--ncg-fs-800); line-height: var(--ncg-lh-tight); }
+.ncg-ui h2 { font-size: var(--ncg-fs-700); }
+.ncg-ui h3 { font-size: var(--ncg-fs-600); }
+.ncg-ui p  { margin-block: 0 var(--ncg-space-4); max-width: 68ch; }
+.ncg-ui a:not(.ncg-btn) { color: var(--ncg-link); text-underline-offset: 0.18em; }
+.ncg-ui a:not(.ncg-btn):hover { color: var(--ncg-link-hover); }
+
+/* --- Focus: one visible, high-contrast ring everywhere ------------------- */
+.ncg-ui :where(a, button, input, textarea, select, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--ncg-accent);
+  outline-offset: 2px;
+  border-radius: var(--ncg-radius-xs);
+}
+/* Keyboard users on dark surfaces need the light ring instead */
+.ncg-ui .ncg-on-dark :where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline-color: var(--ncg-cyan-400);
+}
+
+/* --- Skip link ---------------------------------------------------------- */
+.ncg-skip {
+  position: absolute;
+  left: var(--ncg-space-2);
+  top: -100px;
+  z-index: var(--ncg-z-modal);
+  background: var(--ncg-bg-raised);
+  color: var(--ncg-link);
+  padding: var(--ncg-space-2) var(--ncg-space-4);
+  border-radius: var(--ncg-radius-sm);
+  box-shadow: var(--ncg-shadow-md);
+  transition: top var(--ncg-dur-fast) var(--ncg-ease);
+}
+.ncg-skip:focus { top: var(--ncg-space-2); }
+
+/* --- Buttons ------------------------------------------------------------ */
+.ncg-btn {
+  --_bg: var(--ncg-blue-700);
+  --_fg: var(--ncg-white);
+  --_bd: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ncg-space-2);
+  min-height: var(--ncg-tap);
+  padding: var(--ncg-space-3) var(--ncg-space-5);
+  font: inherit;
+  font-weight: var(--ncg-fw-bold);
+  font-size: var(--ncg-fs-400);
+  line-height: 1.25;
+  text-align: center;
+  text-decoration: none;
+  color: var(--_fg);
+  background: var(--_bg);
+  border: 1px solid var(--_bd);
+  border-radius: var(--ncg-radius-md);
+  cursor: pointer;
+  transition: background var(--ncg-dur-fast) var(--ncg-ease),
+              box-shadow var(--ncg-dur-fast) var(--ncg-ease);
+}
+.ncg-btn:hover { --_bg: #0A55AB; color: var(--_fg); text-decoration: none; }
+/* Buttons keep their own label colour even inside a link-styled context */
+.ncg-ui .ncg-btn { color: var(--_fg); }
+.ncg-btn:active { transform: translateY(1px); }
+
+.ncg-btn--secondary {
+  --_bg: var(--ncg-white);
+  --_fg: var(--ncg-navy-800);
+  --_bd: var(--ncg-border-strong);
+  box-shadow: var(--ncg-shadow-xs);
+}
+.ncg-btn--secondary:hover { --_bg: var(--ncg-bg-sunken); }
+
+.ncg-btn--ghost {
+  --_bg: transparent;
+  --_fg: var(--ncg-link);
+  --_bd: transparent;
+  padding-inline: var(--ncg-space-3);
+}
+.ncg-btn--ghost:hover { --_bg: var(--ncg-blue-100); }
+
+.ncg-btn--danger {
+  --_bg: var(--ncg-danger-600);
+  --_fg: var(--ncg-white);
+}
+.ncg-btn--danger:hover { --_bg: #8F1D17; }
+
+/* The 1930 call button: the single loudest element on any page */
+.ncg-btn--urgent {
+  --_bg: var(--ncg-danger-600);
+  --_fg: var(--ncg-white);
+  font-size: var(--ncg-fs-500);
+  min-height: 3.25rem;
+  padding-inline: var(--ncg-space-6);
+  box-shadow: var(--ncg-shadow-md);
+}
+.ncg-btn--urgent:hover { --_bg: #8F1D17; }
+
+.ncg-btn[disabled], .ncg-btn[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* --- Cards -------------------------------------------------------------- */
+.ncg-card {
+  background: var(--ncg-bg-raised);
+  border: 1px solid var(--ncg-border);
+  border-radius: var(--ncg-radius-lg);
+  padding: var(--ncg-space-5);
+  box-shadow: var(--ncg-shadow-sm);
+}
+.ncg-card > :last-child { margin-bottom: 0; }
+.ncg-card__eyebrow {
+  font-family: var(--ncg-font-mono);
+  font-size: var(--ncg-fs-100);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ncg-accent);
+  margin: 0 0 var(--ncg-space-2);
+}
+
+/* --- Callouts: colour is never the only signal -------------------------- */
+.ncg-note {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--ncg-space-3);
+  padding: var(--ncg-space-4);
+  border-radius: var(--ncg-radius-md);
+  border: 1px solid var(--ncg-border);
+  background: var(--ncg-bg-raised);
+  border-left: 4px solid var(--ncg-blue-600);
+}
+.ncg-note__icon { font-size: 1.25rem; line-height: 1.4; }
+.ncg-note--danger { background: var(--ncg-danger-50); border-left-color: var(--ncg-danger-600); }
+.ncg-note--warn   { background: var(--ncg-warn-50);   border-left-color: var(--ncg-warn-600); }
+.ncg-note--ok     { background: var(--ncg-ok-50);     border-left-color: var(--ncg-ok-600); }
+
+/* --- Forms -------------------------------------------------------------- */
+.ncg-field { display: grid; gap: var(--ncg-space-2); margin-block-end: var(--ncg-space-4); }
+.ncg-label { font-weight: var(--ncg-fw-bold); font-size: var(--ncg-fs-200); }
+.ncg-input {
+  min-height: var(--ncg-tap);
+  padding: var(--ncg-space-3) var(--ncg-space-4);
+  font: inherit;
+  font-size: var(--ncg-fs-300);   /* 16px stops iOS zoom-on-focus */
+  color: var(--ncg-text);
+  background: var(--ncg-bg-raised);
+  border: 1px solid var(--ncg-border-strong);
+  border-radius: var(--ncg-radius-sm);
+  width: 100%;
+}
+.ncg-input:focus-visible { outline: 3px solid var(--ncg-accent); outline-offset: 1px; }
+.ncg-hint { font-size: var(--ncg-fs-200); color: var(--ncg-text-muted); }
+.ncg-error { font-size: var(--ncg-fs-200); color: var(--ncg-danger-600); font-weight: var(--ncg-fw-medium); }
+
+/* --- Dark surfaces (header, footer, Parth panel) ------------------------ */
+.ncg-on-dark {
+  background: var(--ncg-bg-inverse);
+  color: var(--ncg-text-on-dark);
+}
+.ncg-on-dark :where(h1, h2, h3, h4) { color: var(--ncg-white); }
+.ncg-on-dark a:not(.ncg-btn) { color: #9CD2FF; }
+.ncg-on-dark a:not(.ncg-btn):hover { color: var(--ncg-white); }
+
+/* --- Utility ------------------------------------------------------------ */
+.ncg-container { width: 100%; max-width: var(--ncg-container); margin-inline: auto; padding-inline: var(--ncg-gutter); }
+.ncg-visually-hidden {
+  position: absolute !important; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
+
+/* --- Reduced motion: honour the OS setting, always ---------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .ncg-ui *, .ncg-ui *::before, .ncg-ui *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* --- Forced colours (Windows high contrast) ---------------------------- */
+@media (forced-colors: active) {
+  .ncg-btn, .ncg-card, .ncg-note, .ncg-input { border: 1px solid CanvasText; }
+  .ncg-ui :where(a, button):focus-visible { outline: 3px solid Highlight; }
+}
+
+/* ==========================================================================
+   Dark theme (default). Every role below is semantic: components read these,
+   never a brand primitive, so the palette changes in one place.
+   Targets: body text >= 4.5:1 on --ncg-bg and on --ncg-bg-raised, large text
+   >= 3:1, borders >= 3:1 against their surface.
+   ========================================================================== */
+:root {
+  --ncg-mist-50: #050B16;
+  --ncg-ink-900: #EAF5FF;
+  --ncg-ink-700: #D6E4F2;
+  --ncg-ink-600: #AFC2D6;
+  --ncg-ink-500: #9BB1C8;
+  --ncg-bg: #050B16;
+  --ncg-bg-raised: #0D1B30;
+  --ncg-bg-sunken: #081426;
+  --ncg-bg-inverse: #0D1B30;
+  --ncg-surface-strong: #16294A;
+
+  --ncg-text: #EAF5FF;
+  --ncg-text-muted: #AFC2D6;
+  --ncg-text-meta: #9BB1C8;
+  --ncg-text-on-dark: #EAF5FF;
+  --ncg-text-on-dark-muted: #AFC2D6;
+
+  --ncg-border: rgba(0, 200, 255, 0.28);
+  --ncg-border-strong: rgba(0, 200, 255, 0.55);
+  --ncg-line-200: rgba(0, 200, 255, 0.28);
+  --ncg-line-300: rgba(0, 200, 255, 0.55);
+
+  --ncg-link: #7DE9FF;
+  --ncg-link-hover: #B4F4FF;
+  /* the older per-control focus rules use the blue primitive; in dark it must be
+     the accent, or a ring on a card drops under 3:1 */
+  --ncg-blue-700: #0A63C9;   /* primary fill; white text is 5.7:1 on it */
+  --ncg-accent: #35E5FF;
+  --ncg-accent-ink: #35E5FF;
+
+  --ncg-danger-600: #FF9A90;
+  --ncg-danger-50: #2C1216;
+  --ncg-warn-600: #FFD27A;
+  --ncg-warn-50: #2B2008;
+  --ncg-ok-600: #8CE8B4;
+  --ncg-ok-50: #0C2418;
+  --ncg-blue-100: #16294A;
+}
+
+/* Light theme, kept recoverable: add data-theme="light" to <html>. */
+:root[data-theme="light"] {
+  --ncg-mist-50: #F5F8FF;
+  --ncg-ink-900: #0B1428;
+  --ncg-ink-700: #2A3A55;
+  --ncg-ink-600: #44546F;
+  --ncg-ink-500: #5C6B85;
+  --ncg-bg: #F5F8FF;
+  --ncg-bg-raised: #FFFFFF;
+  --ncg-bg-sunken: #EAF0FB;
+  --ncg-bg-inverse: #0B1428;
+  --ncg-surface-strong: #0B1428;
+  --ncg-text: #0B1428;
+  --ncg-text-muted: #44546F;
+  --ncg-text-meta: #5C6B85;
+  --ncg-text-on-dark: #EAF1FB;
+  --ncg-text-on-dark-muted: #A9BDD8;
+  --ncg-border: #D6E0F0;
+  --ncg-border-strong: #BAC8DE;
+  --ncg-line-200: #D6E0F0;
+  --ncg-line-300: #BAC8DE;
+  --ncg-link: #0B5AAE;
+  --ncg-link-hover: #08406F;
+  --ncg-accent: #0E8FA8;
+  --ncg-accent-ink: #0B6E80;
+  --ncg-danger-600: #B3261E;
+  --ncg-danger-50: #FDECEA;
+  --ncg-warn-600: #8A5A00;
+  --ncg-warn-50: #FFF4DB;
+  --ncg-ok-600: #146C43;
+  --ncg-ok-50: #E7F6EE;
+  --ncg-blue-100: #DCEBFF;
+}

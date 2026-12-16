@@ -1,0 +1,131 @@
+/* NCG base layer: reset, page frame, section rhythm, tables, lists.
+   Depends on tokens.css. Nothing here is page-specific. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  /* Sticky footer: the page is a column at least one viewport tall, main takes
+     the slack, and the footer is always the last thing in the document. Without
+     this a short page (profile, checklist) ends above the fold and the space
+     under the navy footer shows as a white band. 100vh, not 100svh: vh is the
+     large viewport, so the document never becomes shorter than the visible area
+     when a phone's URL bar hides, and nothing shifts as the bar moves. */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background: var(--ncg-bg);
+  color: var(--ncg-text);
+  font-family: var(--ncg-font-sans);
+  font-size: var(--ncg-fs-400);
+  line-height: var(--ncg-lh-body);
+}
+
+main { flex: 1 0 auto; }
+
+/* Language switch: the page ships both languages, one is hidden. */
+body .en { display: none; }
+body.en .hi { display: none; }
+body.en .en { display: inline; }
+body.en .en.block { display: block; }
+body .en.block { display: none; }
+
+img, svg, video { max-width: 100%; height: auto; }
+
+ul, ol { padding-inline-start: 1.15rem; }
+li { margin-block-end: var(--ncg-space-2); }
+
+h1, h2, h3, h4 { margin: 0 0 var(--ncg-space-3); }
+h2 { font-size: var(--ncg-fs-700); }
+h3 { font-size: var(--ncg-fs-600); }
+
+p { margin: 0 0 var(--ncg-space-4); }
+
+strong { font-weight: var(--ncg-fw-bold); }
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--ncg-border);
+  margin-block: var(--ncg-space-6);
+}
+
+/* Section rhythm */
+.section { padding-block: clamp(2rem, 5vw, 3.5rem); }
+.section--tight { padding-block: clamp(1.5rem, 3.5vw, 2.25rem); }
+.section--sunken { background: var(--ncg-bg-sunken); }
+.section__head { max-width: 62ch; margin-block-end: var(--ncg-space-5); }
+.section__head p:last-child { margin-bottom: 0; }
+.eyebrow {
+  font-family: var(--ncg-font-mono);
+  font-size: var(--ncg-fs-100);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--ncg-accent-ink);
+  margin: 0 0 var(--ncg-space-2);
+}
+
+/* Tables: the helpline list must stay readable on a phone */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--ncg-fs-200);
+  background: var(--ncg-bg-raised);
+  border: 1px solid var(--ncg-border);
+  border-radius: var(--ncg-radius-md);
+  overflow: hidden;
+}
+caption { text-align: left; font-weight: var(--ncg-fw-bold); padding-bottom: var(--ncg-space-2); }
+th, td { padding: var(--ncg-space-3) var(--ncg-space-4); text-align: left; vertical-align: top; border-bottom: 1px solid var(--ncg-border); }
+th { background: var(--ncg-bg-sunken); color: var(--ncg-ink-700); font-size: var(--ncg-fs-100); text-transform: uppercase; letter-spacing: 0.05em; }
+tr:last-child td { border-bottom: 0; }
+td a { font-weight: var(--ncg-fw-medium); }
+
+/* ---------- Phones: the helpline table becomes stacked rows ----------
+   A three-column table cannot stay readable at 320px, so each row turns
+   into a small card with the column name above its value. The header row
+   is hidden visually but kept for screen readers. */
+@media (max-width: 620px) {
+  .table-wrap { overflow: visible; }
+  .table-wrap table { display: block; border: 0; background: transparent; }
+  .table-wrap thead {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+  }
+  .table-wrap tbody { display: block; }
+  .table-wrap tr {
+    display: block;
+    background: var(--ncg-bg-raised);
+    border: 1px solid var(--ncg-border);
+    border-radius: var(--ncg-radius-md);
+    box-shadow: var(--ncg-shadow-xs);
+    padding: var(--ncg-space-2) 0;
+    margin-block-end: var(--ncg-space-3);
+  }
+  .table-wrap td {
+    display: block;
+    border: 0;
+    padding: var(--ncg-space-1) var(--ncg-space-4);
+    font-size: var(--ncg-fs-300);
+    overflow-wrap: anywhere;
+  }
+  .table-wrap td::before {
+    content: attr(data-label-hi);
+    display: block;
+    font-size: var(--ncg-fs-100);
+    font-weight: var(--ncg-fw-bold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ncg-text-meta);
+    margin-block-end: 1px;
+  }
+  body.en .table-wrap td::before { content: attr(data-label-en); }
+  /* the section heading already names the table, so the caption is
+     redundant on a phone: keep it for screen readers only */
+  .table-wrap caption {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+  }
+}

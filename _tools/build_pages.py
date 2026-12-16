@@ -33,8 +33,57 @@ def _asset_v(rel):
         return hashlib.sha1(fh.read()).hexdigest()[:8]
 
 
+_HASHED = set()
+
+
+def _hashed_rel(rel):
+    """assets/components.css -> assets/components.<sha1[:8]>.css"""
+    d, name = os.path.split(rel)
+    stem, ext = os.path.splitext(name)
+    return ((d + "/") if d else "") + "%s.%s%s" % (stem, _asset_v(rel), ext)
+
+
 def asset_url(rel):
-    return "/%s?v=%s" % (rel, _asset_v(rel))
+    """URL of a content-hashed copy of one asset, and write that copy.
+
+    A query string is not enough: GitHub Pages' edge cache answers a
+    never-requested ?v=... with x-cache: HIT, so it keys on the path alone.
+    Renaming the file changes the path, so the CDN has no old object to serve.
+    """
+    out_rel = _hashed_rel(rel)
+    src = os.path.join(ROOT, rel)
+    dst = os.path.join(ROOT, out_rel)
+    with open(src, "rb") as fh:
+        data = fh.read()
+    if not os.path.exists(dst) or open(dst, "rb").read() != data:
+        with open(dst, "wb") as fh:
+            fh.write(data)
+    _HASHED.add(out_rel)
+    return "/" + out_rel
+
+
+def prune_assets():
+    """Drop hashed copies this build no longer points at, keeping one older set.
+
+    A visitor whose HTML is up to ten minutes old (max-age=600) can still ask
+    for the previous name, so the previous generation stays.
+    """
+    pat = re.compile(r"^(.+)\.([0-9a-f]{8})\.(css|js)$")
+    groups = {}
+    for d in ("assets", "."):
+        full = os.path.join(ROOT, d)
+        for name in os.listdir(full):
+            m = pat.match(name)
+            if not m:
+                continue
+            rel = (d + "/" if d != "." else "") + name
+            if rel in _HASHED:
+                continue
+            groups.setdefault((d, m.group(1), m.group(3)), []).append(rel)
+    for key, rels in groups.items():
+        rels.sort(key=lambda r: os.path.getmtime(os.path.join(ROOT, r)), reverse=True)
+        for rel in rels[1:]:
+            os.remove(os.path.join(ROOT, rel))
 
 
 
@@ -182,10 +231,15 @@ YEAR = datetime.date.today().year
 def footer(extra_scripts=""):
     # The copyright year is generated at build time, not typed in, so a rebuild
     # in a later year never leaves a stale year in the footer.
+    # The two script tags are filled in here, not by %-formatting: _FOOTER is a
+    # plain string, so a %(name)s placeholder in it would ship literally.
     html = _FOOTER.replace("© 2026", "© %d" % YEAR)
+    site = '<script src="%s" defer></script>' % asset_url("assets/site.js")
     if extra_scripts:
-        html = html.replace('<script src="/assets/site.js" defer></script>',
-                            extra_scripts + '\n<script src="/assets/site.js" defer></script>')
+        site = extra_scripts + "\n" + site
+    html = html.replace('<script src="%(js_site)s" defer></script>', site)
+    html = html.replace('<script src="%(js_parth)s" defer></script>',
+                        '<script src="%s" defer></script>' % asset_url("parth.js"))
     return html
 
 
@@ -1008,7 +1062,11 @@ def stamp_index():
         html = fh.read()
     for rel in ("assets/tokens.css", "assets/base.css", "assets/components.css",
                 "assets/site.js", "assets/interactive.js", "parth.js"):
-        html = re.sub(re.escape("/" + rel) + r"(\?v=[0-9a-f]+)?", asset_url(rel), html)
+        d, name = os.path.split(rel)
+        stem, ext = os.path.splitext(name)
+        pattern = ((re.escape("/" + d + "/") if d else "/") + re.escape(stem)
+                   + r"(?:\.[0-9a-f]{8})?" + re.escape(ext) + r"(?:\?v=[0-9a-f]+)?")
+        html = re.sub(pattern, asset_url(rel), html)
     with open(path, "w", encoding="utf-8") as fh:
         fh.write(html)
 
@@ -1027,6 +1085,7 @@ def main():
     write("profile/index.html", profile_page())
     write("sitemap.xml", sitemap())
     stamp_index()
+    prune_assets()
 
 
 if __name__ == "__main__":
