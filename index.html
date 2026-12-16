@@ -5,557 +5,516 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Nischaya Cyber Guardians | साइबर ठगी से बचाव / Stay Safe Online</title>
 <meta name="description" content="निश्चय साइबर गार्जियन्स (NCG): साइबर ठगी से कैसे बचें, ठगी हो जाए तो क्या करें। हेल्पलाइन 1930, cybercrime.gov.in। हिंदी और English।">
-<meta name="theme-color" content="#0b1f3a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230b1f3a'/%3E%3Cpath d='M32 12l14 6v12c0 10-6 17-14 22-8-5-14-12-14-22V18z' fill='none' stroke='%23f5a524' stroke-width='4'/%3E%3C/svg%3E">
-<style>
-*,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{margin:0;background:#070c15;color:#e6edf7;line-height:1.65;font-size:17px;
-  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",Arial,sans-serif}
-img,svg{max-width:100%}
-a{color:#6ee7ff;text-decoration:none}
-a:hover{text-decoration:underline}
-.wrap{max-width:1000px;margin:0 auto;padding:0 18px}
-body.en .hi{display:none!important}
-body:not(.en) .en{display:none!important}
-.top{background:rgba(7,12,21,.92);border-bottom:1px solid #16263c;position:sticky;top:0;z-index:30}
-.top .wrap{display:flex;align-items:center;gap:12px;padding:12px 18px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:.2px;line-height:1.15;font-size:16px}
-.brand .mark{width:32px;height:32px;flex:0 0 32px}
-.brand small{display:block;font-weight:500;font-size:11px;color:#5f7fa6;letter-spacing:1.4px;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;text-transform:uppercase}
-.lang{margin-left:auto;display:flex;border:1px solid #24405f;border-radius:999px;overflow:hidden;background:#0b1626}
-.lang button{font:inherit;font-size:14px;font-weight:600;padding:7px 13px;border:0;background:transparent;color:#8fa9c9;cursor:pointer}
-.lang button[aria-pressed="true"]{background:#22d3ee;color:#04121b}
-.hero{position:relative;overflow:hidden;border-bottom:1px solid #16263c;
-  background:
-    radial-gradient(900px 380px at 15% -10%,rgba(34,211,238,.16),transparent 70%),
-    radial-gradient(700px 320px at 90% 0%,rgba(245,165,36,.10),transparent 70%),
-    linear-gradient(180deg,#0a1524 0%,#070c15 100%)}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
-  background-image:linear-gradient(rgba(120,180,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(120,180,255,.06) 1px,transparent 1px);
-  background-size:44px 44px}
-.hero .wrap{position:relative;z-index:1;padding:42px 18px 46px}
-.kicker{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;letter-spacing:2px;
-  color:#22d3ee;text-transform:uppercase;margin:0 0 12px}
-.hero h1{font-size:clamp(25px,5.6vw,40px);line-height:1.22;margin:0 0 14px;letter-spacing:-.2px}
-.hero p{color:#a9bdd8;font-size:clamp(15px,4vw,18px);max-width:52ch;margin:0 0 22px}
-.cta{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;gap:8px;font-weight:700;padding:14px 18px;border-radius:10px;font-size:17px}
-.btn-call{background:#ff3b30;color:#fff;box-shadow:0 8px 22px rgba(255,59,48,.28)}
-.btn-call:hover{text-decoration:none;background:#ff5147}
-.btn-alt{background:rgba(34,211,238,.10);color:#bdf3ff;border:1px solid #1f6b7d}
-.btn-alt:hover{text-decoration:none;background:rgba(34,211,238,.18)}
-section{padding:38px 0 8px}
-h2{font-size:clamp(20px,4.6vw,27px);margin:0 0 8px;line-height:1.3;color:#fff;letter-spacing:-.2px}
-h2::before{content:"// ";color:#22d3ee;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-weight:600}
-.lead{color:#9db2cd;margin:0 0 20px;max-width:62ch}
-.cards{counter-reset:c;display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:14px}
-.card{counter-increment:c;background:#0c1523;border:1px solid #1a2b42;border-left:3px solid #1f6b7d;border-radius:10px;padding:16px}
-.card:hover{border-left-color:#22d3ee}
-.card h3::before{content:"0" counter(c);font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:12px;font-weight:700;color:#22d3ee;border:1px solid #1f6b7d;border-radius:4px;padding:1px 5px;flex:0 0 auto;margin-top:2px}
-.card h3{margin:0 0 8px;font-size:17px;color:#fff;display:flex;gap:9px;align-items:flex-start;line-height:1.35}
-.card .ic{flex:0 0 auto;font-size:18px;line-height:1.3}
-.card p{margin:0 0 10px;font-size:15.5px;color:#b3c5dc}
-.card .do{font-size:15px;color:#a7f3d0;background:rgba(16,185,129,.10);border-left:2px solid #10b981;
-  padding:9px 11px;border-radius:0 6px 6px 0;margin:0}
-.card .do b{color:#6ee7b7}
-ol.steps{counter-reset:s;list-style:none;padding:0;margin:0;display:grid;gap:12px}
-ol.steps li{counter-increment:s;position:relative;background:#0c1523;border:1px solid #1a2b42;
-  border-radius:10px;padding:15px 16px 15px 62px}
-ol.steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:14px;top:15px;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13px;font-weight:700;
-  color:#22d3ee;border:1px solid #1f6b7d;border-radius:6px;padding:3px 6px;background:#08121e}
-ol.steps h3{margin:0 0 5px;font-size:17px;color:#fff}
-ol.steps p{margin:0;font-size:15.5px;color:#b3c5dc}
-ol.steps .urgent{border-color:#5b2020;background:#160e12}
-ol.steps .urgent::before{color:#ff7a70;border-color:#5b2020}
-ul.rules{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:10px}
-ul.rules li{background:#0c1523;border:1px solid #1a2b42;border-radius:10px;padding:12px 14px 12px 42px;
-  position:relative;font-size:15.5px;color:#c2d2e6}
-ul.rules li::before{content:"✓";position:absolute;left:14px;top:11px;color:#22d3ee;font-weight:800}
-table{width:100%;border-collapse:collapse;background:#0c1523;border:1px solid #1a2b42;border-radius:10px;
-  overflow:hidden;font-size:15.5px}
-th,td{text-align:left;padding:12px;border-bottom:1px solid #16263c;vertical-align:top}
-th{background:#0a1220;color:#8fa9c9;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-tr:last-child td{border-bottom:0}
-td{color:#c2d2e6}
-td a{font-weight:700;font-size:16px;word-break:break-word}
-.contact{background:linear-gradient(150deg,#0d1b2e,#0a1a24);border:1px solid #1a2b42;border-radius:14px;padding:24px 20px}
-.contact p{color:#a9bdd8;margin:0 0 16px;max-width:60ch}
-.ph{display:inline-flex;text-decoration:none;align-items:center;gap:8px;background:#08121e;border:1px dashed #2b4a6b;
-  border-radius:10px;padding:12px 16px;color:#f5a524;font-weight:700;font-size:17px}
-.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
-.socials a{color:#8fa9c9;border:1px dashed #24405f;border-radius:999px;padding:8px 14px;font-size:14.5px}
-.note{font-size:13.5px;color:#6f89a8;margin-top:14px}
-footer{padding:30px 0 96px;color:#7e93ad;font-size:14px;border-top:1px solid #16263c;margin-top:34px}
-footer h4{margin:0 0 10px;color:#c2d2e6;font-size:12px;letter-spacing:1.2px;text-transform:uppercase;
-  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-footer ul{margin:0;padding-left:18px}
-footer li{margin-bottom:7px;word-break:break-word}
-.callbar{position:fixed;left:0;right:0;bottom:0;z-index:40;display:none;gap:10px;padding:10px 12px;
-  background:rgba(7,12,21,.97);border-top:1px solid #16263c}
-.callbar a{flex:1;text-align:center;font-weight:700;font-size:16px;padding:13px 8px;border-radius:10px}
-.callbar a:hover{text-decoration:none}
-.callbar .c1{background:#ff3b30;color:#fff}
-.callbar .c2{background:#22d3ee;color:#04121b}
-@media(max-width:640px){.callbar{display:flex}body{font-size:16.5px}}
-@media(max-width:430px){
-  .top .wrap{gap:8px;padding:10px 12px}
-  .brand{font-size:14px;gap:8px}
-  .brand .mark{width:28px;height:28px;flex:0 0 28px}
-  .brand small{font-size:9px;letter-spacing:.8px}
-  .lang button{padding:6px 10px;font-size:13px}
-  .hero .wrap{padding:32px 14px 36px}
-  .wrap{padding:0 14px}
-}
-
-
-/* instagram contact button */
-.insta{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,#833ab4,#e1306c,#fcb045);
-  color:#fff;font-weight:800;font-size:16.5px;padding:14px 18px;border-radius:12px;margin:6px 0 0;
-  box-shadow:0 8px 22px rgba(225,48,108,.25)}
-.insta:hover{text-decoration:none;filter:brightness(1.08)}
-.insta svg{flex:0 0 auto}
-.insta small{display:block;font-weight:600;font-size:12.5px;opacity:.9;letter-spacing:.3px}
-
-
-/* contact form */
-.contact form{display:grid;gap:12px;margin:4px 0 0;max-width:560px}
-.field{display:grid;gap:6px}
-.field label{font-size:14px;color:#9db2cd;font-weight:600}
-.field input,.field textarea{font:inherit;font-size:16px;color:#e6edf7;background:#08121e;
-  border:1px solid #24405f;border-radius:10px;padding:12px 14px;width:100%;max-width:100%}
-.field input:focus,.field textarea:focus{outline:2px solid #22d3ee;outline-offset:1px;border-color:#22d3ee}
-.field textarea{min-height:118px;resize:vertical}
-.btn-send{background:#22d3ee;color:#04121b;border:0;font-weight:800;font-size:16.5px;
-  padding:14px 18px;border-radius:10px;cursor:pointer;justify-self:start}
-.btn-send:disabled{opacity:.6;cursor:progress}
-.formmsg{display:none;font-size:15px;margin:0;padding:12px 14px;border-radius:10px}
-.formmsg.ok{background:rgba(16,185,129,.12);border:1px solid #10704f;color:#a7f3d0}
-.formmsg.err{background:rgba(255,59,48,.12);border:1px solid #5b2020;color:#ffb4ad}
-
-
-.hint{font-size:13.5px;color:#8fa9c9;margin:0}
-
-.warn{font-size:14px;line-height:1.5;color:#f3d9a4;background:rgba(245,165,36,.10);
-  border-left:3px solid #f5a524;border-radius:0 8px 8px 0;padding:10px 12px;margin:2px 0 0}
-.warn b{color:#ffd08a}
-.firstline{font-size:14.5px;line-height:1.5;color:#ffb4ad;background:rgba(255,59,48,.10);
-  border-left:3px solid #ff3b30;border-radius:0 8px 8px 0;padding:10px 12px;margin:0 0 16px}
-.note a{color:#8fa9c9;text-decoration:underline}
-
-/* ================= motion layer (v4: reel-style hero) ================= */
-.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;
-  text-align:center;overflow:hidden;background:#020617;will-change:transform,opacity}
-.hero .wrap{position:relative;z-index:2;padding:100px 18px 92px;width:100%}
-.hero-glow{position:absolute;inset:-18%;z-index:0;pointer-events:none;overflow:hidden}
-.hero-glow i{position:absolute;display:block;border-radius:50%;
-  background:radial-gradient(circle closest-side,rgba(34,211,238,.34),rgba(34,211,238,0) 100%)}
-.hero-glow i:nth-child(1){width:96%;height:78%;left:2%;bottom:-26%;animation:glowA 18s ease-in-out infinite alternate}
-.hero-glow i:nth-child(2){width:70%;height:64%;right:-16%;bottom:-14%;background:radial-gradient(circle closest-side,rgba(59,130,246,.30),rgba(59,130,246,0) 100%);animation:glowB 23s ease-in-out infinite alternate}
-.hero-glow i:nth-child(3){width:64%;height:58%;left:-14%;top:-6%;background:radial-gradient(circle closest-side,rgba(34,211,238,.16),rgba(34,211,238,0) 100%);animation:glowC 27s ease-in-out infinite alternate}
-@keyframes glowA{from{transform:translateY(0) scale(1)}to{transform:translateY(-4vh) scale(1.12)}}
-@keyframes glowB{from{transform:translateY(0) scale(1)}to{transform:translateY(-6vh) scale(1.16)}}
-@keyframes glowC{from{transform:translateY(0) scale(1)}to{transform:translateY(4vh) scale(1.1)}}
-
-.hero h1 .w{display:inline-block;white-space:nowrap}
-.hero h1.en{max-width:24ch}
-@media(min-width:900px){.hero h1.en{font-size:clamp(30px,2.85vw,40px);max-width:min(94vw,1010px)}}
-@media(max-height:720px){
-  .hero{min-height:auto}
-  .hero .wrap{padding-top:80px;padding-bottom:88px}
-  .hero h1{font-size:clamp(23px,6.2vw,34px);margin-bottom:12px}
-  .hero .lead-hero{font-size:14px;margin-bottom:16px}
-  .hero .btn{padding:11px 15px;font-size:15px}
-}
-.hero h1{font-size:clamp(30px,6.4vw,62px);font-weight:800;letter-spacing:-.5px;line-height:1.1;
-  margin:0 auto 18px;max-width:19ch}
-.hero h1 .line2{color:#2ab0f5}
-.hero .lead-hero{font-size:clamp(15px,2vw,18px);color:#a9bdd8;max-width:550px;margin:0 auto 26px}
-.hero .cta{justify-content:center}
-.hero .btn-call{box-shadow:0 0 25px rgba(255,59,48,.45),0 0 80px rgba(255,59,48,.18)}
-.hero .btn-alt{box-shadow:0 0 25px rgba(34,211,238,.18)}
-@media(min-width:720px){.hero h1.en{text-transform:uppercase}}
-
-.progress{position:fixed;left:0;top:0;height:2px;width:0;z-index:60;opacity:0;
-  background:linear-gradient(90deg,#22d3ee,#f5a524);transition:width .12s linear}
-html.anim .progress{opacity:1}
-
-html.anim .reveal{opacity:0;transform:translateY(22px);
-  transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
-html.anim .reveal.in{opacity:1;transform:none}
-html.anim .contact.reveal{transform:translateY(26px) scale(.985)}
-html.anim .contact.reveal.in{transform:none}
-
-html.anim .hero h1 .c{display:inline-block;opacity:0;filter:blur(6px);
-  transform:perspective(800px) translateY(22px) rotateX(-38deg);
-  transition:opacity .6s ease,filter .6s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-html.anim .hero h1 .c.lit{opacity:1;filter:blur(0);transform:none}
-
-.spot{position:fixed;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity .4s ease;
-  background:radial-gradient(420px 420px at var(--sx,50%) var(--sy,0%),rgba(34,211,238,.10),transparent 70%)}
-html.anim .spot{opacity:1}
-
-html.anim .card{position:relative;overflow:hidden}
-html.anim .card::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:0;
-  background:radial-gradient(240px 240px at var(--mx,50%) var(--my,50%),rgba(34,211,238,.16),transparent 72%);
-  transition:opacity .25s ease}
-html.anim .card:hover::after{opacity:1}
-
-html.anim #after h2,html.anim #rules h2{position:sticky;top:62px;z-index:5;padding:6px 0 10px;
-  background:linear-gradient(#070c15 78%,rgba(7,12,21,0))}
-
-.trail{position:fixed;left:0;top:0;width:7px;height:7px;border-radius:50%;background:#22d3ee;
-  pointer-events:none;z-index:70;opacity:0;will-change:transform}
-
-@media(prefers-reduced-motion:reduce){
-  html.anim .reveal{opacity:1!important;transform:none!important;transition:none!important}
-  html.anim .hero h1 .c{opacity:1!important;filter:none!important;transform:none!important;transition:none!important}
-  html.anim .card::after,.spot,.trail{display:none!important}
-  html.anim #after h2,html.anim #rules h2{position:static;background:none}
-  .hero{transform:none!important;opacity:1!important}
-  .hero-glow i{animation-duration:34s}
-}
-
-</style>
+<meta name="theme-color" content="#0B1428">
+<meta name="color-scheme" content="light">
+<link rel="canonical" href="https://cybernischaya.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nischaya Cyber Guardians">
+<meta property="og:title" content="Nischaya Cyber Guardians — साइबर ठगी से बचाव">
+<meta property="og:description" content="साइबर ठगी पहचानें, बचें, और ठगी हो जाए तो सही कदम उठाएँ। हिंदी और English में मुफ़्त जानकारी।">
+<meta property="og:url" content="https://cybernischaya.github.io/">
+<meta property="og:locale" content="hi_IN">
+<meta property="og:locale:alternate" content="en_IN">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Nischaya Cyber Guardians — साइबर ठगी से बचाव">
+<meta name="twitter:description" content="साइबर ठगी पहचानें, बचें, और ठगी हो जाए तो सही कदम उठाएँ।">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%230B1428'/%3E%3Cpath d='M32 12l14 6v12c0 10-6 17-14 22-8-5-14-12-14-22V18z' fill='none' stroke='%2321D4FD' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/tokens.css">
+<link rel="stylesheet" href="assets/base.css">
+<link rel="stylesheet" href="assets/components.css">
 </head>
-<body>
-<header class="top">
-  <div class="wrap">
-    <div class="brand">
-      <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l20 8v17c0 14-8.5 24-20 29C20.5 55 12 45 12 31V14z" fill="none" stroke="#f5a524" stroke-width="4"/><path d="M24 32l6 6 11-12" fill="none" stroke="#f5a524" stroke-width="4" stroke-linecap="round"/></svg>
-      <span>Nischaya Cyber Guardians<small>NCG · Cyber Safety</small></span>
-    </div>
-    <div class="lang" role="group" aria-label="Language / भाषा">
-      <button type="button" id="btn-hi" aria-pressed="true">हिंदी</button>
-      <button type="button" id="btn-en" aria-pressed="false">English</button>
-    </div>
+<body class="ncg-ui" id="top">
+
+<a class="ncg-skip" href="#main">मुख्य सामग्री पर जाएँ / Skip to content</a>
+
+<header class="site-header">
+  <div class="ncg-container site-header__inner">
+    <a class="brand" href="#top">
+      <svg class="brand__mark" viewBox="0 0 64 64" fill="none" aria-hidden="true">
+        <rect width="64" height="64" rx="14" fill="#0B1428"/>
+        <path d="M32 12l14 6v12c0 10-6 17-14 22-8-5-14-12-14-22V18z" stroke="#21D4FD" stroke-width="3.5" stroke-linejoin="round"/>
+        <path d="M24.5 31.5l5.2 5.2 9.8-10.4" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span class="brand__text">
+        <span class="brand__name">Nischaya Cyber Guardians</span>
+        <span class="brand__sub">NCG · Cyber Safety</span>
+      </span>
+    </a>
+
+    <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      <svg class="nav-toggle__open" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      <svg class="nav-toggle__close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <span><span class="hi">मेन्यू</span><span class="en">Menu</span></span>
+    </button>
+
+    <nav class="site-nav" id="site-nav" aria-label="Main">
+      <ul class="site-nav__list">
+        <li><a class="site-nav__link" href="#top" aria-current="page"><span class="hi">होम</span><span class="en">Home</span></a></li>
+        <li><a class="site-nav__link" href="#scams"><span class="hi">ठगियाँ</span><span class="en">Scam types</span></a></li>
+        <li><a class="site-nav__link" href="#if-scammed"><span class="hi">ठगी हो गई</span><span class="en">If scammed</span></a></li>
+        <li><a class="site-nav__link" href="#rights"><span class="hi">आपके हक़</span><span class="en">Your rights</span></a></li>
+        <li><a class="site-nav__link" href="#help"><span class="hi">आधिकारिक मदद</span><span class="en">Official help</span></a></li>
+        <li><a class="site-nav__link" href="#contact"><span class="hi">संपर्क</span><span class="en">Contact</span></a></li>
+      </ul>
+      <div class="lang" role="group" aria-label="Language / भाषा">
+        <button class="lang__btn" type="button" data-lang="hi" aria-pressed="true" lang="hi">हिंदी</button>
+        <button class="lang__btn" type="button" data-lang="en" aria-pressed="false" lang="en">English</button>
+      </div>
+    </nav>
   </div>
 </header>
 
-<div class="hero" id="hero">
-  <div class="hero-glow" aria-hidden="true"><i></i><i></i><i></i></div>
-  <div class="wrap">
-    <p class="kicker">NCG-01 · CYBER SAFETY · INDIA</p>
-    <h1 class="hi">साइबर ठगी से कैसे बचें, <br><span class="line2">और ठगी हो जाए तो क्या करें</span></h1>
-    <h1 class="en">How to stay safe from cyber fraud, <br><span class="line2">and what to do if you are cheated</span></h1>
-    <p class="hi">निश्चय साइबर गार्जियन्स (NCG) एक साइबर सुरक्षा जागरूकता अभियान है। यहाँ सब कुछ आसान भाषा में है, कोई मुश्किल शब्द नहीं, कोई लंबी बात नहीं।</p>
-    <p class="en">Nischaya Cyber Guardians (NCG) is a cyber safety awareness initiative. Everything here is in plain language, no jargon, no long theory.</p>
-    <div class="cta">
-      <a class="btn btn-call" href="tel:1930"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg> <span class="hi">1930 पर कॉल करें</span><span class="en">Call 1930 now</span></a>
-      <a class="btn btn-alt" href="https://cybercrime.gov.in" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg> <span class="hi">ऑनलाइन शिकायत</span><span class="en">File a complaint</span></a>
+<main id="main">
+
+<section class="hero">
+  <div class="ncg-container hero__inner">
+    <p class="eyebrow">NCG-01 · Cyber safety · India</p>
+    <h1><span class="hi">सुरक्षित रहें। जागरूक बनें।</span><span class="en">Stay Safe in the Digital World.</span></h1>
+    <p class="hero__tagline">Think Before You Click. Stay Safe Online.</p>
+    <p class="hero__lead">
+      <span class="hi">निश्चय साइबर गार्जियन्स (NCG) एक मुफ़्त जागरूकता अभियान है। यहाँ आसान भाषा में बताया गया है कि ठगी कैसे पहचानें, क्या कभी न करें, और पैसा कट जाए तो सही क्रम में क्या करें।</span>
+      <span class="en">Nischaya Cyber Guardians (NCG) is a free awareness initiative. In plain language: how to spot a scam, what never to do, and the right order of steps if money is taken.</span>
+    </p>
+    <div class="hero__actions">
+      <a class="ncg-btn ncg-btn--urgent" href="tel:1930">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        <span class="hi">1930 पर कॉल करें</span><span class="en">Call 1930 now</span>
+      </a>
+      <a class="ncg-btn ncg-btn--secondary" href="#scams"><span class="hi">साइबर सुरक्षा सीखें</span><span class="en">Learn cyber safety</span></a>
+    </div>
+    <a class="hero__more" href="#if-scammed"><span class="hi">ठगी हो गई है? ज़रूरी कदम देखें →</span><span class="en">Already scammed? See the steps →</span></a>
+  </div>
+</section>
+
+<section class="section section--tight">
+  <div class="ncg-container">
+    <div class="urgent">
+      <h2><span class="hi">पैसा कट गया है? यह पहले पढ़ें</span><span class="en">Money already gone? Read this first</span></h2>
+      <p>
+        <span class="hi">तुरंत 1930 पर कॉल करें और अपने बैंक या पेमेंट ऐप को बताएँ। जितनी जल्दी शिकायत होगी, उतना ज़्यादा मौका है कि पैसा रुक जाए।</span>
+        <span class="en">Call 1930 right away and tell your bank or payment app. The sooner it is reported, the better the chance the money is stopped.</span>
+      </p>
+      <div class="urgent__actions">
+        <a class="ncg-btn ncg-btn--danger" href="tel:1930"><span class="hi">1930 पर कॉल करें</span><span class="en">Call 1930</span></a>
+        <a class="ncg-btn ncg-btn--secondary" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer"><span class="hi">cybercrime.gov.in पर शिकायत</span><span class="en">Complaint on cybercrime.gov.in</span></a>
+      </div>
+      <ul class="urgent__list">
+        <li><span class="hi">1930 पर कॉल करने के बाद SMS में आया स्वीकृति नंबर सँभाल कर रखें। उसी नंबर से <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a> पर शिकायत पूरी करें।</span><span class="en">After the 1930 call you get an acknowledgement number by SMS. Keep it, and use it to complete the complaint on <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a>.</span></li>
+        <li><span class="hi">शिकायत करने से पैसा वापस मिलने की गारंटी नहीं होती। यह जाँच पर निर्भर करता है।</span><span class="en">Reporting does not guarantee that the money comes back. That depends on the investigation.</span></li>
+        <li><span class="hi">"पैसा वापस दिलवा देंगे" कहने वाले किसी भी व्यक्ति को पैसा न दें।</span><span class="en">Never pay anyone who says they will recover your money for you.</span></li>
+      </ul>
     </div>
   </div>
-</div>
+</section>
 
-<section id="about">
-  <div class="wrap">
-    <h2 class="hi">NCG क्या है?</h2>
-    <h2 class="en">What is NCG?</h2>
-    <p class="lead hi">निश्चय साइबर गार्जियन्स (NCG) जुलाई 2024 में शुरू हुआ एक साइबर सुरक्षा जागरूकता अभियान है। इसका काम सीधा है: आम लोगों को ऑनलाइन ठगी पहचानना और उससे बचना सिखाना, और अगर किसी के साथ ठगी हो जाए तो उसकी मदद करना।</p>
-    <p class="lead en">Nischaya Cyber Guardians (NCG) is a cyber safety awareness initiative started in July 2024. Its aim is simple: help ordinary people spot online fraud before it hits them, and know exactly what to do if it does.</p>
-    <div class="cards">
-      <div class="card">
-        <h3><span class="hi">पहचान</span><span class="en">Spot the scam</span></h3>
-        <p class="hi">कौन सा मैसेज, कॉल या ऐप ठगी है, यह पहचान लेना ही आधी सुरक्षा है।</p>
-        <p class="en">Knowing which message, call or app is a scam is half the protection.</p>
-      </div>
-      <div class="card">
+<section class="section" id="about">
+  <div class="ncg-container">
+    <div class="section__head">
+      <h2><span class="hi">NCG क्या है?</span><span class="en">What is NCG?</span></h2>
+      <p>
+        <span class="hi">निश्चय साइबर गार्जियन्स जुलाई 2024 में शुरू हुआ एक साइबर सुरक्षा जागरूकता अभियान है। इसका काम सीधा है: आम लोगों को ऑनलाइन ठगी पहचानना और उससे बचना सिखाना, और अगर किसी के साथ ठगी हो जाए तो सही सरकारी रास्ता दिखाना।</span>
+        <span class="en">Nischaya Cyber Guardians is a cyber safety awareness initiative started in July 2024. Its aim is simple: help ordinary people spot online fraud before it hits them, and point them to the right official route if it does.</span>
+      </p>
+      <p>
+        <span class="hi"><strong>NCG सरकारी विभाग, पुलिस, बैंक या नियामक नहीं है।</strong> यह कोई शिकायत दर्ज नहीं करता और पैसा वापस नहीं दिलाता। शिकायत सिर्फ़ आधिकारिक चैनल पर होती है।</span>
+        <span class="en"><strong>NCG is not a government department, police unit, bank or regulator.</strong> It does not file complaints and cannot recover money. Complaints are filed only through the official channels.</span>
+      </p>
+    </div>
+    <div class="card-grid">
+      <article class="ncg-card">
+        <h3><span class="hi">पहचानें</span><span class="en">Spot the scam</span></h3>
+        <p><span class="hi">कौन सा मैसेज, कॉल या ऐप ठगी है, यह पहचान लेना ही आधी सुरक्षा है।</span><span class="en">Knowing which message, call or app is a scam is half the protection.</span></p>
+      </article>
+      <article class="ncg-card">
         <h3><span class="hi">सही कदम</span><span class="en">The right steps</span></h3>
-        <p class="hi">ठगी हो जाए तो पहले किसको, कितनी देर में, और क्या बताना है, एक-एक कदम।</p>
-        <p class="en">If money is gone: who to call, how fast, and what to say, step by step.</p>
-      </div>
-      <div class="card">
+        <p><span class="hi">ठगी हो जाए तो पहले किसको, कितनी देर में, और क्या बताना है, एक-एक कदम।</span><span class="en">If money is gone: who to call, how fast, and what to say, step by step.</span></p>
+      </article>
+      <article class="ncg-card">
         <h3><span class="hi">सबके लिए</span><span class="en">For everyone</span></h3>
-        <p class="hi">बुज़ुर्ग, विद्यार्थी, दुकानदार, घर पर रहने वाले, सबके लिए आसान जानकारी।</p>
-        <p class="en">Plain-language information for elders, students, shopkeepers and families.</p>
-      </div>
+        <p><span class="hi">बुज़ुर्ग, विद्यार्थी, दुकानदार और परिवार, सबके लिए आसान भाषा में जानकारी।</span><span class="en">Plain-language information for elders, students, shopkeepers and families.</span></p>
+      </article>
     </div>
   </div>
 </section>
-<section id="frauds">
-  <div class="wrap">
-    <h2 class="hi">आम ठगियाँ, और उनसे बचने का तरीका</h2>
-    <h2 class="en">Common scams, and how to stay out of them</h2>
-    <p class="lead hi">हर ठगी एक ही चीज़ माँगती है: OTP, PIN, पैसे भेजना, या फ़ोन में रिमोट एक्सेस। जहाँ यह माँगा जाए, वहीं रुक जाएँ।</p>
-    <p class="lead en">Almost every scam wants one of four things: an OTP, a PIN, money sent to someone, or remote access to your phone. Stop the moment you are asked.</p>
 
-    <div class="cards">
-      <div class="card">
+<section class="section section--sunken" id="help-now">
+  <div class="ncg-container">
+    <div class="section__head">
+      <h2><span class="hi">आपके साथ क्या हुआ? सीधा जवाब लें</span><span class="en">What happened to you? Get the direct answer</span></h2>
+      <p><span class="hi">नीचे अपनी स्थिति चुनें। हर जवाब में छोटे, साफ़ कदम हैं।</span><span class="en">Pick your situation below. Each answer is a short, clear list of steps.</span></p>
+    </div>
+    <div class="quick">
+      <details>
+        <summary><span class="hi">मैंने पैसे भेज दिए / पैसा कट गया</span><span class="en">I paid or transferred money</span></summary>
+        <div class="quick__body">
+          <ol>
+            <li><span class="hi">तुरंत <a href="tel:1930">1930</a> पर कॉल करें। मोबाइल नंबर, बैंक/वॉलेट, जिस खाते या UPI से पैसा गया, ट्रांजैक्शन ID और तारीख साथ रखें।</span><span class="en">Call <a href="tel:1930">1930</a> immediately. Keep ready: your mobile number, the bank or wallet, the account or UPI the money left from, the transaction ID and the date.</span></li>
+            <li><span class="hi">बैंक के आधिकारिक नंबर पर कॉल करके कार्ड, UPI और नेट बैंकिंग तुरंत बंद करवाएँ। नंबर बैंक की वेबसाइट, पासबुक या ऐप से लें।</span><span class="en">Call your bank's official number and get the card, UPI and net banking blocked at once. Take the number from the bank's site, passbook or app.</span></li>
+            <li><span class="hi">SMS वाले स्वीकृति नंबर से cybercrime.gov.in पर शिकायत पूरी करें और नंबर सँभाल कर रखें।</span><span class="en">Complete the complaint on cybercrime.gov.in with the SMS acknowledgement number, and keep that number safe.</span></li>
+            <li><span class="hi">ट्रांजैक्शन SMS, स्क्रीनशॉट और ठगी वाला नंबर, कुछ भी डिलीट न करें।</span><span class="en">Do not delete anything: transaction SMS, screenshots, the fraudster's number.</span></li>
+          </ol>
+        </div>
+      </details>
+      <details>
+        <summary><span class="hi">मैंने OTP या पासवर्ड किसी को बता दिया</span><span class="en">I shared an OTP or password</span></summary>
+        <div class="quick__body">
+          <ol>
+            <li><span class="hi">तुरंत बैंक को बताएँ और कार्ड, UPI, नेट बैंकिंग बंद करवाएँ।</span><span class="en">Tell your bank at once and get the card, UPI and net banking blocked.</span></li>
+            <li><span class="hi">भरोसेमंद डिवाइस से पासवर्ड बदलें और जहाँ-जहाँ वही पासवर्ड था, वहाँ भी बदलें।</span><span class="en">Change the password from a trusted device, and change it anywhere else you reused it.</span></li>
+            <li><span class="hi">दो-चरणीय सुरक्षा (2FA) चालू करें।</span><span class="en">Turn on two-factor authentication.</span></li>
+            <li><span class="hi">अगले कुछ दिन खाते और SMS ध्यान से देखें। कुछ भी गड़बड़ दिखे तो 1930 पर शिकायत करें।</span><span class="en">Watch the account and your SMS for the next few days. Report on 1930 if anything looks wrong.</span></li>
+          </ol>
+        </div>
+      </details>
+      <details>
+        <summary><span class="hi">मेरा सोशल मीडिया अकाउंट किसी और के हाथ में है</span><span class="en">My social media account was taken over</span></summary>
+        <div class="quick__body">
+          <ol>
+            <li><span class="hi">उसी प्लेटफ़ॉर्म के आधिकारिक account recovery से अकाउंट वापस लें।</span><span class="en">Use that platform's own official account recovery to get back in.</span></li>
+            <li><span class="hi">पासवर्ड बदलें, 2FA चालू करें, और जाने-अनजाने सेशन साइन आउट करें।</span><span class="en">Change the password, turn on 2FA, and sign out of sessions you do not recognise.</span></li>
+            <li><span class="hi">रिकवरी ईमेल और फ़ोन जाँच लें कि वे अभी भी आपके हैं।</span><span class="en">Check that the recovery email and phone on the account are still yours.</span></li>
+            <li><span class="hi">अपने संपर्कों को बता दें कि आपके नाम से पैसे या OTP की माँग हो सकती है।</span><span class="en">Tell your contacts that someone may ask them for money or OTPs in your name.</span></li>
+          </ol>
+        </div>
+      </details>
+      <details>
+        <summary><span class="hi">मैंने कोई अनजान ऐप इंस्टॉल कर दिया</span><span class="en">I installed an unknown app</span></summary>
+        <div class="quick__body">
+          <ol>
+            <li><span class="hi">ऐप तुरंत हटा दें, और उसकी दी हुई परमिशन (SMS, contacts, accessibility, screen access) बंद करें।</span><span class="en">Uninstall it now, and revoke the permissions it was given (SMS, contacts, accessibility, screen access).</span></li>
+            <li><span class="hi">बैंक और UPI ऐप में पिछले कुछ दिनों की एंट्री जाँचें।</span><span class="en">Check the last few days of entries in your bank and UPI app.</span></li>
+            <li><span class="hi">भरोसेमंद डिवाइस से पासवर्ड बदलें और 2FA चालू करें।</span><span class="en">Change your passwords from a trusted device and turn on 2FA.</span></li>
+            <li><span class="hi">कुछ गड़बड़ मिले तो बैंक को बताएँ और 1930 पर शिकायत करें।</span><span class="en">If anything looks wrong, tell your bank and report on 1930.</span></li>
+          </ol>
+        </div>
+      </details>
+      <details>
+        <summary><span class="hi">कोई धमका रहा है या खुद को अधिकारी बता रहा है</span><span class="en">Someone is threatening me or posing as an official</span></summary>
+        <div class="quick__body">
+          <ol>
+            <li><span class="hi">पैसा न दें और कोई नई फ़ोटो या वीडियो न भेजें। माँग बढ़ती जाती है।</span><span class="en">Do not pay and do not send more photos or video. The demands only grow.</span></li>
+            <li><span class="hi">कॉल, चैट और स्क्रीनशॉट सुरक्षित रखें।</span><span class="en">Save the calls, chats and screenshots.</span></li>
+            <li><span class="hi">पुलिस कभी वीडियो कॉल पर पूछताछ या पैसा नहीं माँगती। ऐसी कॉल काट दें और <a href="tel:1930">1930</a> पर शिकायत करें।</span><span class="en">Police never question you or demand money over a video call. Hang up and report on <a href="tel:1930">1930</a>.</span></li>
+            <li><span class="hi">घर के किसी भरोसेमंद सदस्य को बताएँ, अकेले फ़ैसला न लें। महिलाएँ <a href="tel:181">181</a> पर भी कॉल कर सकती हैं।</span><span class="en">Tell a trusted family member and do not decide alone. Women can also call <a href="tel:181">181</a>.</span></li>
+          </ol>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="scams">
+  <div class="ncg-container">
+    <div class="section__head">
+      <h2><span class="hi">आम ठगियाँ, और उनसे बचने का तरीका</span><span class="en">Common scams, and how to stay out of them</span></h2>
+      <p><span class="hi">हर ठगी एक ही चीज़ माँगती है: OTP, PIN, पैसे भेजना, या फ़ोन में रिमोट एक्सेस। जहाँ यह माँगा जाए, वहीं रुक जाएँ।</span><span class="en">Almost every scam wants one of four things: an OTP, a PIN, money sent to someone, or remote access to your phone. Stop the moment you are asked.</span></p>
+    </div>
+    <div class="card-grid">
+      <article class="ncg-card scam-card">
         <h3><span class="hi">UPI / OTP ठगी</span><span class="en">UPI / OTP fraud</span></h3>
-        <p class="hi">कोई "पैसे भेजने" के लिए QR स्कैन करने या OTP बताने को कहता है। पैसा आने के लिए कभी OTP या PIN नहीं लगता, OTP सिर्फ़ पैसा <b>कटने</b> पर आता है।</p>
-        <p class="en">Someone asks you to scan a QR code or share an OTP "to receive money". You never need an OTP or PIN to receive money, an OTP means money is being <b>taken</b>.</p>
-        <p class="do hi"><b>बचें:</b> OTP, UPI PIN, CVV किसी को न बताएँ। स्क्रीन शेयर करने वाले ऐप (AnyDesk, TeamViewer) न डालें।</p>
-        <p class="do en"><b>Stay safe:</b> Never share an OTP, UPI PIN or CVV. Never install screen-sharing apps (AnyDesk, TeamViewer) for a caller.</p>
-      </div>
-
-      <div class="card">
+        <p class="scam-card__what"><span class="hi">कोई "पैसे भेजने" के लिए QR स्कैन करने या OTP बताने को कहता है। पैसा आने के लिए कभी OTP या PIN नहीं लगता; OTP सिर्फ़ पैसा कटने पर आता है।</span><span class="en">Someone asks you to scan a QR code or share an OTP "to receive money". You never need an OTP or PIN to receive money; an OTP means money is being taken.</span></p>
+        <p class="scam-card__safe"><span class="tick" aria-hidden="true">✓</span> <span class="hi">OTP, UPI PIN या CVV किसी को न बताएँ। कॉलर के कहने पर स्क्रीन शेयर करने वाला ऐप न डालें।</span><span class="en">Never share an OTP, UPI PIN or CVV. Never install a screen-sharing app for a caller.</span></p>
+      </article>
+      <article class="ncg-card scam-card">
+        <h3><span class="hi">नकली लिंक / फ़िशिंग</span><span class="en">Fake links / phishing</span></h3>
+        <p class="scam-card__what"><span class="hi">बैंक, डिलीवरी कंपनी या सरकारी दफ़्तर जैसा दिखने वाला लिंक, जो लॉगिन या छोटा-सा शुल्क माँगता है। पता (address) देखे बिना कुछ न लिखें।</span><span class="en">A link that looks like your bank, a delivery company or a government office, asking you to log in or pay a small fee. Never type anything before checking the address.</span></p>
+        <p class="scam-card__safe"><span class="tick" aria-hidden="true">✓</span> <span class="hi">लिंक पर क्लिक न करें। बैंक या कंपनी की साइट अपने बुकमार्क या ऐप से खोलें।</span><span class="en">Do not click the link. Open the bank or company site from your own bookmark or app.</span></p>
+      </article>
+      <article class="ncg-card scam-card">
         <h3><span class="hi">नकली नौकरी / पार्ट-टाइम ऑफ़र</span><span class="en">Fake job / part-time offer</span></h3>
-        <p class="hi">WhatsApp या Telegram पर "घर से काम, रोज़ ₹2,000" जैसा ऑफ़र। पहले थोड़ा पैसा देते हैं, फिर बड़ी रकम वाले "टास्क" में फँसा देते हैं।</p>
-        <p class="en">"Work from home, ₹2,000 a day" offers on WhatsApp or Telegram. They pay a small amount first, then trap you in a bigger "task" that needs your money.</p>
-        <p class="do hi"><b>बचें:</b> काम के लिए पहले पैसा माँगने वाला ऑफ़र हमेशा ठगी है। बिना इंटरव्यू, बिना ऑफ़र लेटर, नौकरी नहीं मिलती।</p>
-        <p class="do en"><b>Stay safe:</b> Any job that asks you to pay first is a scam. A real job comes with an interview and an offer letter.</p>
-      </div>
-
-      <div class="card">
+        <p class="scam-card__what"><span class="hi">WhatsApp या Telegram पर "घर से काम, रोज़ ₹2,000" जैसा ऑफ़र। पहले थोड़ा पैसा देते हैं, फिर बड़ी रकम वाले "टास्क" में फँसा देते हैं।</span><span class="en">"Work from home, ₹2,000 a day" offers on WhatsApp or Telegram. They pay a small amount first, then trap you in a bigger "task" that needs your money.</span></p>
+        <p class="scam-card__safe"><span class="tick" aria-hidden="true">✓</span> <span class="hi">काम के लिए पहले पैसा माँगने वाला ऑफ़र ठगी है। सच्ची नौकरी में इंटरव्यू और ऑफ़र लेटर होता है।</span><span class="en">Any job that asks you to pay first is a scam. A real job comes with an interview and an offer letter.</span></p>
+      </article>
+      <article class="ncg-card scam-card">
         <h3><span class="hi">लोन ऐप का जाल</span><span class="en">Loan app trap</span></h3>
-        <p class="hi">इंस्टेंट लोन ऐप तुरंत पैसा देता है, फिर संपर्क और फ़ोटो चुराकर ब्लैकमेल करता है और बहुत ज़्यादा वसूली करता है।</p>
-        <p class="en">An instant loan app gives money fast, then steals your contacts and photos to blackmail you and demands far more than you borrowed.</p>
-        <p class="do hi"><b>बचें:</b> सिर्फ़ बैंक या RBI में रजिस्टर्ड NBFC से लोन लें। जो ऐप संपर्क या फ़ोटो माँगे, उसे तुरंत हटा दें।</p>
-        <p class="do en"><b>Stay safe:</b> Borrow only from a bank or an RBI-registered NBFC. If an app demands contacts or photos, uninstall it.</p>
-      </div>
-
-      <div class="card">
+        <p class="scam-card__what"><span class="hi">इंस्टेंट लोन ऐप तुरंत पैसा देता है, फिर संपर्क और फ़ोटो चुराकर ब्लैकमेल करता है और बहुत ज़्यादा वसूली करता है।</span><span class="en">An instant loan app gives money fast, then steals your contacts and photos to blackmail you and demands far more than you borrowed.</span></p>
+        <p class="scam-card__safe"><span class="tick" aria-hidden="true">✓</span> <span class="hi">सिर्फ़ बैंक या RBI में रजिस्टर्ड NBFC से लोन लें। जो ऐप संपर्क या फ़ोटो माँगे, उसे तुरंत हटा दें।</span><span class="en">Borrow only from a bank or an RBI-registered NBFC. If an app demands contacts or photos, uninstall it.</span></p>
+      </article>
+      <article class="ncg-card scam-card">
         <h3><span class="hi">लॉटरी / इनाम / KYC</span><span class="en">Lottery / prize / KYC</span></h3>
-        <p class="hi">"आपने ₹25 लाख जीते हैं", "बिजली बिल भर दो वरना रात में काट देंगे", "KYC अपडेट करो", ये सब डराने और लालच देने वाले मैसेज होते हैं।</p>
-        <p class="en">"You have won ₹25 lakh", "pay your electricity bill tonight or we will cut it", "update your KYC", all of these use fear or greed.</p>
-        <p class="do hi"><b>बचें:</b> जो लॉटरी आपने खेली ही नहीं, वह जीत नहीं सकते। लिंक पर क्लिक न करें; ऐप से या शाखा में जाकर जाँच करें।</p>
-        <p class="do en"><b>Stay safe:</b> You cannot win a lottery you never entered. Do not click the link; check through the official app or your branch.</p>
-      </div>
-
-      <div class="card">
+        <p class="scam-card__what"><span class="hi">"आपने ₹25 लाख जीते हैं", "बिजली बिल भर दो वरना रात में काट देंगे", "KYC अपडेट करो" जैसे मैसेज डराने और लालच देने के लिए होते हैं।</span><span class="en">"You have won ₹25 lakh", "pay your electricity bill tonight or we will cut it", "update your KYC": all of these use fear or greed.</span></p>
+        <p class="scam-card__safe"><span class="tick" aria-hidden="true">✓</span> <span class="hi">जो लॉटरी आपने खेली ही नहीं, वह जीत नहीं सकते। लिंक पर क्लिक न करें; ऐप या शाखा में जाकर जाँचें।</span><span class="en">You cannot win a lottery you never entered. Do not click the link; check through the official app or your branch.</span></p>
+      </article>
+      <article class="ncg-card scam-card">
         <h3><span class="hi">सेक्सटॉर्शन / नकली फ़ोटो</span><span class="en">Sextortion / morphed photo</span></h3>
-        <p class="hi">वीडियो कॉल रिकॉर्ड करके, या नकली फ़ोटो दिखाकर पैसे माँगना। डराने के लिए कहते हैं "सबको भेज देंगे"।</p>
-        <p class="en">Recording a video call, or showing a fake/morphed photo, then demanding money and threatening to send it to everyone.</p>
-        <p class="do hi"><b>बचें:</b> पैसा बिल्कुल न दें, देने से माँग बढ़ती है। सब कुछ सहेज कर रखें और 1930 / cybercrime.gov.in पर शिकायत करें। महिलाओं के लिए 181 भी है।</p>
-        <p class="do en"><b>Stay safe:</b> Do not pay, paying increases the demands. Save everything and report on 1930 / cybercrime.gov.in. Women can also call 181.</p>
-      </div>
-
-      <div class="card">
+        <p class="scam-card__what"><span class="hi">वीडियो कॉल रिकॉर्ड करके, या नकली फ़ोटो दिखाकर पैसे माँगना। डराने के लिए कहते हैं "सबको भेज देंगे"।</span><span class="en">Recording a video call, or showing a fake or morphed photo, then demanding money and threatening to send it to everyone.</span></p>
+        <p class="scam-card__safe"><span class="tick" aria-hidden="true">✓</span> <span class="hi">पैसा बिल्कुल न दें, देने से माँग बढ़ती है। सब कुछ सहेज कर रखें और 1930 पर शिकायत करें। महिलाएँ 181 पर भी कॉल कर सकती हैं।</span><span class="en">Do not pay; paying increases the demands. Save everything and report on 1930. Women can also call 181.</span></p>
+      </article>
+      <article class="ncg-card scam-card">
         <h3><span class="hi">नकली कस्टमर केयर</span><span class="en">Fake customer care</span></h3>
-        <p class="hi">Google पर "कस्टमर केयर नंबर" ढूँढने पर ठगी का नंबर मिल जाता है। वे रिमोट एक्सेस ऐप डलवाकर खाता खाली कर देते हैं।</p>
-        <p class="en">Searching for a "customer care number" online often lands on a scam number. They ask you to install a remote-access app and empty your account.</p>
-        <p class="do hi"><b>बचें:</b> नंबर सिर्फ़ कंपनी की आधिकारिक वेबसाइट या ऐप से लें। कॉल पर कभी भी स्क्रीन शेयर या OTP न दें।</p>
-        <p class="do en"><b>Stay safe:</b> Take the number only from the company's official website or app. Never share your screen or an OTP on a call.</p>
-      </div>
-
-      <div class="card">
-        <h3><span class="hi">निवेश / Telegram टास्क ठगी</span><span class="en">Investment / Telegram task scam</span></h3>
-        <p class="hi">"ट्रेडिंग ग्रुप", "पैसा दोगुना", "लाइक करो पैसे कमाओ", पहले थोड़ा मुनाफ़ा दिखाते हैं, फिर बड़ी रकम डालने पर निकालने नहीं देते।</p>
-        <p class="en">"Trading groups", "double your money", "get paid to like videos", they show a small profit first, then block withdrawals once you invest big.</p>
-        <p class="do hi"><b>बचें:</b> पक्का मुनाफ़े का वादा झूठ होता है। SEBI में रजिस्टर्ड ब्रोकर के बिना निवेश न करें; अनजान ऐप में पैसा न डालें।</p>
-        <p class="do en"><b>Stay safe:</b> A guaranteed return is a lie. Invest only through a SEBI-registered broker; do not put money into an unknown app.</p>
-      </div>
-
-      <div class="card">
+        <p class="scam-card__what"><span class="hi">Google पर "कस्टमर केयर नंबर" ढूँढने पर ठगी का नंबर मिल जाता है। वे रिमोट एक्सेस ऐप डलवाकर खाता खाली कर देते हैं।</span><span class="en">Searching online for a "customer care number" often lands on a scam number. They ask you to install a remote-access app and empty your account.</span></p>
+        <p class="scam-card__safe"><span class="tick" aria-hidden="true">✓</span> <span class="hi">नंबर सिर्फ़ कंपनी की आधिकारिक वेबसाइट या ऐप से लें। कॉल पर कभी स्क्रीन शेयर या OTP न दें।</span><span class="en">Take the number only from the company's official website or app. Never share your screen or an OTP on a call.</span></p>
+      </article>
+      <article class="ncg-card scam-card">
+        <h3><span class="hi">निवेश / ट्रेडिंग ठगी</span><span class="en">Investment / trading scam</span></h3>
+        <p class="scam-card__what"><span class="hi">"ट्रेडिंग ग्रुप", "पैसा दोगुना", "लाइक करो पैसे कमाओ": पहले थोड़ा मुनाफ़ा दिखाते हैं, फिर बड़ी रकम डालने पर निकालने नहीं देते।</span><span class="en">"Trading groups", "double your money", "get paid to like videos": they show a small profit first, then block withdrawals once you invest big.</span></p>
+        <p class="scam-card__safe"><span class="tick" aria-hidden="true">✓</span> <span class="hi">पक्का मुनाफ़े का वादा झूठ होता है। SEBI में रजिस्टर्ड ब्रोकर के बिना निवेश न करें।</span><span class="en">A guaranteed return is a lie. Invest only through a SEBI-registered broker.</span></p>
+      </article>
+      <article class="ncg-card scam-card">
+        <h3><span class="hi">सोशल मीडिया अकाउंट हैक</span><span class="en">Social media account takeover</span></h3>
+        <p class="scam-card__what"><span class="hi">कोई आपके इंस्टाग्राम या फ़ेसबुक में घुसकर आपके दोस्तों से पैसे या OTP माँगता है।</span><span class="en">Someone gets into your Instagram or Facebook and asks your friends for money or OTPs.</span></p>
+        <p class="scam-card__safe"><span class="tick" aria-hidden="true">✓</span> <span class="hi">प्लेटफ़ॉर्म के अपने recovery से अकाउंट वापस लें, भरोसेमंद डिवाइस से पासवर्ड बदलें, 2FA चालू करें और संपर्कों को बता दें।</span><span class="en">Recover the account through the platform's own process, change the password from a trusted device, turn on 2FA and warn your contacts.</span></p>
+      </article>
+      <article class="ncg-card scam-card">
         <h3><span class="hi">डिजिटल अरेस्ट / नकली पुलिस</span><span class="en">Digital arrest / fake police</span></h3>
-        <p class="hi">वीडियो कॉल पर पुलिस या CBI अफ़सर बनकर कहते हैं "आपके नाम पर पार्सल मिला है, गिरफ़्तार हो जाएँगे", डराते हैं और पैसे माँगते हैं।</p>
-        <p class="en">A caller poses as police or CBI on video, claims a parcel or case in your name, threatens arrest and demands money.</p>
-        <p class="do hi"><b>बचें:</b> पुलिस कभी वीडियो कॉल पर पूछताछ या पैसा नहीं माँगती। कॉल काट दें, 1930 पर शिकायत करें, घर वालों को बताएँ।</p>
-        <p class="do en"><b>Stay safe:</b> Police never question you or demand money over a video call. Hang up, report on 1930, and tell your family.</p>
-      </div>
+        <p class="scam-card__what"><span class="hi">वीडियो कॉल पर पुलिस या CBI अफ़सर बनकर कहते हैं "आपके नाम पर पार्सल मिला है, गिरफ़्तार हो जाएँगे", डराते हैं और पैसे माँगते हैं।</span><span class="en">A caller poses as police or CBI on video, claims a parcel or case in your name, threatens arrest and demands money.</span></p>
+        <p class="scam-card__safe"><span class="tick" aria-hidden="true">✓</span> <span class="hi">पुलिस कभी वीडियो कॉल पर पूछताछ या पैसा नहीं माँगती। कॉल काट दें, 1930 पर शिकायत करें, घर वालों को बताएँ।</span><span class="en">Police never question you or demand money over a video call. Hang up, report on 1930, and tell your family.</span></p>
+      </article>
+      <article class="ncg-card scam-card">
+        <h3><span class="hi">ऑनलाइन शॉपिंग / डिलीवरी</span><span class="en">Online shopping / delivery</span></h3>
+        <p class="scam-card__what"><span class="hi">"कस्टम शुल्क भरो", "डिलीवरी फेल हो गई" जैसे मैसेज, या ऐसा दुकानदार जो पैसा लेकर सामान नहीं भेजता।</span><span class="en">"Pay the customs fee", "your delivery failed": or a seller who takes the money and never ships.</span></p>
+        <p class="scam-card__safe"><span class="tick" aria-hidden="true">✓</span> <span class="hi">भुगतान भरोसेमंद ऐप या वेबसाइट से करें, किसी के भेजे लिंक से नहीं। अनजान दुकानदार का पता और समीक्षा पहले देखें।</span><span class="en">Pay through a trusted app or website, never through a link someone sent. Check an unfamiliar seller's address and reviews first.</span></p>
+      </article>
+      <article class="ncg-card scam-card">
+        <h3><span class="hi">रिमोट एक्सेस / स्क्रीन शेयर</span><span class="en">Remote access / screen sharing</span></h3>
+        <p class="scam-card__what"><span class="hi">कॉलर AnyDesk, TeamViewer या कोई "सपोर्ट" ऐप डालने और स्क्रीन शेयर करने को कहता है। इससे आपका बैंकिंग ऐप उसके हाथ में चला जाता है।</span><span class="en">A caller asks you to install AnyDesk, TeamViewer or a "support" app and share your screen. That hands your banking app to them.</span></p>
+        <p class="scam-card__safe"><span class="tick" aria-hidden="true">✓</span> <span class="hi">किसी कॉलर के कहने पर स्क्रीन शेयर या रिमोट ऐप कभी न डालें। पहले से हो तो हटा दें।</span><span class="en">Never share your screen or install a remote app because a caller asks. If one is already installed, remove it.</span></p>
+      </article>
     </div>
   </div>
 </section>
-<section id="after">
-  <div class="wrap">
-    <h2 class="hi">पैसा कट गया? यह करें, इसी क्रम में</h2>
-    <h2 class="en">Money gone? Do this, in this order</h2>
-    <p class="lead hi">पहले कुछ घंटे सबसे ज़रूरी होते हैं ("गोल्डन आवर")। जितनी जल्दी शिकायत, उतना ज़्यादा मौका पैसा रुक जाए।</p>
-    <p class="lead en">The first few hours matter most (the "golden hour"). The earlier you report, the better the chance the money is stopped.</p>
 
+<section class="section section--sunken" id="if-scammed">
+  <div class="ncg-container">
+    <div class="section__head">
+      <h2><span class="hi">पैसा कट गया? यह करें, इसी क्रम में</span><span class="en">Money gone? Do this, in this order</span></h2>
+      <p><span class="hi">पहले कुछ घंटे सबसे ज़रूरी होते हैं ("गोल्डन आवर")। जितनी जल्दी शिकायत, उतना ज़्यादा मौका पैसा रुक जाए।</span><span class="en">The first few hours matter most (the "golden hour"). The earlier you report, the better the chance the money is stopped.</span></p>
+    </div>
     <ol class="steps">
-      <li class="urgent">
-        <h3 class="hi">1. तुरंत 1930 पर कॉल करें</h3>
-        <h3 class="en">1. Call 1930 right away</h3>
-        <p class="hi">यह साइबर ठगी के लिए सरकारी हेल्पलाइन है (पैसों की ठगी के लिए, 24x7)। साथ में रखें: आपका मोबाइल नंबर, बैंक/वॉलेट का नाम, जिस खाते/UPI से पैसा गया, ट्रांजैक्शन ID, तारीख, और स्क्रीनशॉट। कॉल के बाद SMS में एक स्वीकृति नंबर आएगा, उसे सँभाल कर रखें।</p>
-        <p class="en">This is the government helpline for cyber fraud (financial fraud, 24x7). Keep ready: your mobile number, the bank/wallet name, the account or UPI ID the money left from, the transaction ID, the date, and a screenshot. You will get an acknowledgement number by SMS, keep it.</p>
+      <li>
+        <h3><span class="hi">तुरंत 1930 पर कॉल करें</span><span class="en">Call 1930 right away</span></h3>
+        <p><span class="hi">यह पैसों की साइबर ठगी के लिए सरकारी हेल्पलाइन है। साथ में रखें: आपका मोबाइल नंबर, बैंक/वॉलेट का नाम, जिस खाते या UPI से पैसा गया, ट्रांजैक्शन ID, तारीख, और स्क्रीनशॉट। कॉल के बाद SMS में स्वीकृति नंबर आएगा, उसे सँभाल कर रखें।</span><span class="en">This is the government helpline for financial cyber fraud. Keep ready: your mobile number, the bank or wallet name, the account or UPI the money left from, the transaction ID, the date and a screenshot. You will get an acknowledgement number by SMS; keep it.</span></p>
       </li>
       <li>
-        <h3 class="hi">2. बैंक को भी बताएँ</h3>
-        <h3 class="en">2. Tell your bank as well</h3>
-        <p class="hi">बैंक के आधिकारिक नंबर पर कॉल करके कार्ड/UPI/नेट बैंकिंग तुरंत बंद करवाएँ। नंबर सिर्फ़ बैंक की वेबसाइट, पासबुक या ऐप से लें, Google से नहीं।</p>
-        <p class="en">Call your bank's official number and get the card, UPI or net banking blocked immediately. Take the number from the bank's website, passbook or app, not from a search result.</p>
+        <h3><span class="hi">बैंक को भी बताएँ</span><span class="en">Tell your bank as well</span></h3>
+        <p><span class="hi">बैंक के आधिकारिक नंबर पर कॉल करके कार्ड, UPI या नेट बैंकिंग तुरंत बंद करवाएँ। नंबर सिर्फ़ बैंक की वेबसाइट, पासबुक या ऐप से लें, सर्च रिज़ल्ट से नहीं।</span><span class="en">Call your bank's official number and get the card, UPI or net banking blocked immediately. Take the number from the bank's website, passbook or app, not from a search result.</span></p>
       </li>
       <li>
-        <h3 class="hi">3. 24 घंटे के अंदर ऑनलाइन शिकायत पूरी करें</h3>
-        <h3 class="en">3. Complete the online complaint within 24 hours</h3>
-        <p class="hi">cybercrime.gov.in पर जाकर SMS वाले स्वीकृति नंबर से शिकायत पूरी करें - स्वीकृति नंबर मिलने के 24 घंटे के अंदर। यह कदम ज़रूरी है। शिकायत अपने आप आपके थाने तक पहुँच जाती है; ज़रूरत पड़ने पर पुलिस आपसे संपर्क करती है, तो जाँच में पूरा सहयोग दें।</p>
-        <p class="en">Go to cybercrime.gov.in and complete the complaint with the acknowledgement number from the SMS, within 24 hours of getting it. This step is required. Your complaint reaches your police station on its own; if the police need anything they will contact you, so help with the enquiry.</p>
+        <h3><span class="hi">स्वीकृति नंबर से ऑनलाइन शिकायत पूरी करें</span><span class="en">Complete the online complaint with the acknowledgement number</span></h3>
+        <p><span class="hi">cybercrime.gov.in पर जाकर SMS वाले स्वीकृति नंबर से शिकायत पूरी करें। यह कदम ज़रूरी है। शिकायत अपने आप आपके थाने तक पहुँच जाती है; ज़रूरत पड़ने पर पुलिस आपसे संपर्क करती है, तो जाँच में पूरा सहयोग दें।</span><span class="en">Go to cybercrime.gov.in and complete the complaint with the acknowledgement number from the SMS. This step is required. The complaint reaches your police station on its own; if the police need anything they will contact you, so help with the enquiry.</span></p>
       </li>
       <li>
-        <h3 class="hi">4. सबूत सँभाल कर रखें</h3>
-        <h3 class="en">4. Save the evidence</h3>
-        <p class="hi">ट्रांजैक्शन SMS, बैंक स्टेटमेंट, चैट/स्क्रीनशॉट, ठगी वाला नंबर और UPI ID, कुछ भी डिलीट न करें। शिकायत में यही काम आता है।</p>
-        <p class="en">Transaction SMS, bank statement, chats and screenshots, the fraudster's number and UPI ID, keep all of it. It is what the complaint is built on.</p>
+        <h3><span class="hi">सबूत सँभाल कर रखें</span><span class="en">Save the evidence</span></h3>
+        <p><span class="hi">ट्रांजैक्शन SMS, बैंक स्टेटमेंट, चैट और स्क्रीनशॉट, ठगी वाला नंबर और UPI ID, कुछ भी डिलीट न करें। शिकायत में यही काम आता है।</span><span class="en">Transaction SMS, bank statement, chats and screenshots, the fraudster's number and UPI ID: keep all of it. It is what the complaint is built on.</span></p>
       </li>
       <li>
-        <h3 class="hi">5. "पैसा वापस दिलवा देंगे" वालों से बचें</h3>
-        <h3 class="en">5. Avoid "we will recover your money" agents</h3>
-        <p class="hi">साइबर सेल, वकील या "रिकवरी एजेंट" बनकर कॉल करने वाले ज़्यादातर दूसरे ठग होते हैं। पैसा देने से पहले थाने या 1930 से जाँच करें।</p>
-        <p class="en">Most callers claiming to be cyber cell, a lawyer or a "recovery agent" are a second scam. Verify through the police station or 1930 before paying anyone.</p>
+        <h3><span class="hi">"पैसा वापस दिलवा देंगे" वालों से बचें</span><span class="en">Avoid "we will recover your money" agents</span></h3>
+        <p><span class="hi">साइबर सेल, वकील या "रिकवरी एजेंट" बनकर कॉल करने वाले ज़्यादातर दूसरे ठग होते हैं। पैसा देने से पहले थाने या 1930 से जाँच करें।</span><span class="en">Most callers claiming to be cyber cell, a lawyer or a "recovery agent" are a second scam. Verify through the police station or 1930 before paying anyone.</span></p>
       </li>
       <li>
-        <h3 class="hi">6. अपना हक़ जानें (RBI के नियम)</h3>
-<h3 class="en">6. Know your rights (RBI rules)</h3>
-<p class="hi">पहले शिकायत, फिर बहस: बैंक को तुरंत बताएँ, 1930 पर कॉल करें, और स्वीकृति नंबर मिलने के 24 घंटे के अंदर cybercrime.gov.in पर शिकायत पूरी करें। RBI के नियम आसान भाषा में:</p>
-<p class="en">Report first, argue later: tell your bank immediately, call 1930, and finish the complaint on cybercrime.gov.in within 24 hours of getting the acknowledgement number. The RBI rules, in plain words:</p>
-<div class="pts hi" style="margin:10px 0 0;font-size:15.5px;color:#b3c5dc">
-<div style="display:flex;gap:8px;margin-bottom:7px"><span style="color:#22d3ee;flex:0 0 auto">&#8226;</span><span>ये नियम सिर्फ़ उस पैसे पर लागू होते हैं जो आपकी मंज़ूरी के बिना आपके खाते से निकाला गया हो।</span></div>
-<div style="display:flex;gap:8px;margin-bottom:7px"><span style="color:#22d3ee;flex:0 0 auto">&#8226;</span><span>अगर गलती बैंक की है, तो पूरा नुकसान बैंक का है - आपने शिकायत की या नहीं, इससे फ़र्क़ नहीं पड़ता।</span></div>
-<div style="display:flex;gap:8px;margin-bottom:7px"><span style="color:#22d3ee;flex:0 0 auto">&#8226;</span><span>अगर गलती न बैंक की है और न आपकी, किसी और वजह से पैसा गया है, और आप बैंक से सूचना (SMS) मिलने के 3 कार्य दिवस के अंदर शिकायत कर देते हैं, तो आपकी ज़िम्मेदारी शून्य है। 4 से 7 कार्य दिवस में शिकायत करने पर आपको ₹5,000, ₹10,000 या ₹25,000 तक का नुकसान उठाना पड़ सकता है (खाते के हिसाब से)। 7 कार्य दिवस के बाद बैंक की अपनी नीति लागू होती है।</span></div>
-<div style="display:flex;gap:8px;margin-bottom:7px"><span style="color:#22d3ee;flex:0 0 auto">&#8226;</span><span>अगर गलती आपकी है - जैसे आपने किसी को OTP, PIN या पासवर्ड बता दिया - तो शिकायत करने तक का पूरा नुकसान आपका, और शिकायत के बाद का नुकसान बैंक का।</span></div>
-<div style="display:flex;gap:8px;margin-bottom:7px"><span style="color:#22d3ee;flex:0 0 auto">&#8226;</span><span>शिकायत के बाद बैंक 10 कार्य दिवस के अंदर पैसा खाते में वापस डालता है ("शैडो रिवर्सल")। यह पक्का वादा नहीं है कि पैसा आपके पास ही रहेगा - जाँच के बाद अंतिम फ़ैसला होता है।</span></div>
-<div style="display:flex;gap:8px;margin-bottom:7px"><span style="color:#22d3ee;flex:0 0 auto">&#8226;</span><span>जो पैसा आपने खुद भेजा, या गलती से किसी और के खाते में चला गया, वह इन नियमों में अपने आप नहीं आता। ऐसी हालत में बैंक को तुरंत बताएँ और 1930 पर भी शिकायत करें।</span></div>
-</div>
-<div class="pts en" style="margin:10px 0 0;font-size:15.5px;color:#b3c5dc">
-<div style="display:flex;gap:8px;margin-bottom:7px"><span style="color:#22d3ee;flex:0 0 auto">&#8226;</span><span>These rules cover only money taken from your account without your permission.</span></div>
-<div style="display:flex;gap:8px;margin-bottom:7px"><span style="color:#22d3ee;flex:0 0 auto">&#8226;</span><span>If the fault is the bank's, the whole loss is the bank's - whether or not you reported it.</span></div>
-<div style="display:flex;gap:8px;margin-bottom:7px"><span style="color:#22d3ee;flex:0 0 auto">&#8226;</span><span>If the fault is neither the bank's nor yours, and you report within 3 working days of the bank's message (SMS) about the transaction, your liability is zero. Report in 4 to 7 working days and you may have to bear up to ₹5,000, ₹10,000 or ₹25,000 depending on the account. After 7 working days the bank's own policy applies.</span></div>
-<div style="display:flex;gap:8px;margin-bottom:7px"><span style="color:#22d3ee;flex:0 0 auto">&#8226;</span><span>If the fault is yours - you shared an OTP, PIN or password with someone, for example - you bear the whole loss up to the time you report, and the bank bears the loss after that.</span></div>
-<div style="display:flex;gap:8px;margin-bottom:7px"><span style="color:#22d3ee;flex:0 0 auto">&#8226;</span><span>After you report, the bank credits the money back to your account within 10 working days (a "shadow reversal"). This is not a promise that the money stays with you - the final decision comes after the bank's enquiry.</span></div>
-<div style="display:flex;gap:8px;margin-bottom:7px"><span style="color:#22d3ee;flex:0 0 auto">&#8226;</span><span>Money you sent yourself, or money that went to the wrong account by mistake, does not automatically come under these rules. In that case tell your bank at once and report on 1930 as well.</span></div>
-</div></li>
+        <h3><span class="hi">अपना हक़ जानें (RBI के नियम)</span><span class="en">Know your rights (RBI rules)</span></h3>
+        <p><span class="hi">पहले शिकायत, फिर बहस: बैंक को तुरंत बताएँ, 1930 पर कॉल करें, और स्वीकृति नंबर मिलने के बाद cybercrime.gov.in पर शिकायत पूरी करें। नियम नीचे आसान भाषा में दिए हैं।</span><span class="en">Report first, argue later: tell your bank immediately, call 1930, and finish the complaint on cybercrime.gov.in once you have the acknowledgement number. The rules are below in plain words.</span></p>
+      </li>
     </ol>
   </div>
 </section>
 
-<section id="rules">
-  <div class="wrap">
-    <h2 class="hi">6 छोटे नियम, याद रखने लायक</h2>
-    <h2 class="en">Six short rules worth remembering</h2>
+<section class="section" id="rights">
+  <div class="ncg-container">
+    <div class="section__head">
+      <h2><span class="hi">बैंक की ज़िम्मेदारी: RBI के नियम आसान भाषा में</span><span class="en">Bank liability: the RBI rules in plain words</span></h2>
+      <p><span class="hi">ये नियम RBI के "Limiting Liability of Customers in Unauthorised Electronic Banking Transactions" से लिए गए हैं। पूरा पाठ आधिकारिक साइट पर पढ़ें।</span><span class="en">These come from the RBI's "Limiting Liability of Customers in Unauthorised Electronic Banking Transactions". Read the full text on the official site.</span></p>
+    </div>
+    <div class="ncg-card">
+      <ul>
+        <li><span class="hi">ये नियम सिर्फ़ उस पैसे पर लागू होते हैं जो आपकी मंज़ूरी के बिना आपके खाते से निकाला गया हो।</span><span class="en">These rules cover only money taken from your account without your permission.</span></li>
+        <li><span class="hi">अगर गलती बैंक की है, तो पूरा नुकसान बैंक का है, आपने शिकायत की या नहीं, इससे फ़र्क़ नहीं पड़ता।</span><span class="en">If the fault is the bank's, the whole loss is the bank's, whether or not you reported it.</span></li>
+        <li><span class="hi">अगर गलती न बैंक की है और न आपकी, और आप बैंक के SMS मिलने के 3 कार्य दिवस के अंदर शिकायत कर देते हैं, तो आपकी ज़िम्मेदारी शून्य है। 4 से 7 कार्य दिवस में शिकायत करने पर ₹5,000, ₹10,000 या ₹25,000 तक का नुकसान उठाना पड़ सकता है (खाते के हिसाब से)। 7 कार्य दिवस के बाद बैंक की अपनी नीति लागू होती है।</span><span class="en">If the fault is neither the bank's nor yours, and you report within 3 working days of the bank's message about the transaction, your liability is zero. Report in 4 to 7 working days and you may have to bear up to ₹5,000, ₹10,000 or ₹25,000 depending on the account. After 7 working days the bank's own policy applies.</span></li>
+        <li><span class="hi">अगर गलती आपकी है, जैसे आपने किसी को OTP, PIN या पासवर्ड बता दिया, तो शिकायत करने तक का पूरा नुकसान आपका, और शिकायत के बाद का नुकसान बैंक का।</span><span class="en">If the fault is yours, for example you shared an OTP, PIN or password, you bear the whole loss up to the time you report, and the bank bears the loss after that.</span></li>
+        <li><span class="hi">शिकायत के बाद बैंक 10 कार्य दिवस के अंदर पैसा खाते में वापस डालता है ("शैडो रिवर्सल")। यह पक्का वादा नहीं है कि पैसा आपके पास ही रहेगा; जाँच के बाद अंतिम फ़ैसला होता है।</span><span class="en">After you report, the bank credits the money back within 10 working days (a "shadow reversal"). This is not a promise that the money stays with you; the final decision comes after the bank's enquiry.</span></li>
+        <li><span class="hi">जो पैसा आपने खुद भेजा, या गलती से किसी और के खाते में चला गया, वह इन नियमों में अपने आप नहीं आता। ऐसी हालत में बैंक को तुरंत बताएँ और 1930 पर भी शिकायत करें।</span><span class="en">Money you sent yourself, or money that went to the wrong account by mistake, does not automatically come under these rules. In that case tell your bank at once and report on 1930 as well.</span></li>
+      </ul>
+      <p class="form-note"><span class="hi">स्रोत: <a href="https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11040" target="_blank" rel="noopener noreferrer">RBI Master Directions</a>, 16 दिसंबर 2026 को जाँचा गया।</span><span class="en">Source: <a href="https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11040" target="_blank" rel="noopener noreferrer">RBI Master Directions</a>, checked 16 December 2026.</span></p>
+    </div>
+  </div>
+</section>
+
+<section class="section section--sunken" id="rules">
+  <div class="ncg-container">
+    <div class="section__head">
+      <h2><span class="hi">6 छोटे नियम, याद रखने लायक</span><span class="en">Six short rules worth remembering</span></h2>
+    </div>
     <ul class="rules">
-      <li><span class="hi">OTP, PIN, CVV, पासवर्ड, किसी को न बताएँ। बैंक कभी नहीं माँगता।</span><span class="en">Never share an OTP, PIN, CVV or password. No bank ever asks for one.</span></li>
-      <li><span class="hi">पैसा <b>लेने</b> के लिए कभी OTP या PIN नहीं लगता।</span><span class="en">You never need an OTP or PIN to <b>receive</b> money.</span></li>
-      <li><span class="hi">अनजान लिंक पर क्लिक न करें, अनजान ऐप न डालें।</span><span class="en">Do not click unknown links or install unknown apps.</span></li>
-      <li><span class="hi">स्क्रीन शेयर या रिमोट एक्सेस माँगने वाला हमेशा ठग होता है।</span><span class="en">Anyone asking you to share your screen or give remote access is a scam.</span></li>
-      <li><span class="hi">जल्दी करना, डराना, "आज ही", ये ठगी के तरीके हैं। रुक कर सोचें।</span><span class="en">Urgency, fear and "only today" are scam tools. Pause and check.</span></li>
-      <li><span class="hi">घर के किसी सदस्य को बताएँ, अकेले फ़ैसला न लें।</span><span class="en">Tell someone in the family. Do not decide alone.</span></li>
+      <li><span class="num" aria-hidden="true">01</span><span><span class="hi">OTP, PIN, CVV, पासवर्ड, किसी को न बताएँ। बैंक कभी नहीं माँगता।</span><span class="en">Never share an OTP, PIN, CVV or password. No bank ever asks for one.</span></span></li>
+      <li><span class="num" aria-hidden="true">02</span><span><span class="hi">पैसा <strong>लेने</strong> के लिए कभी OTP या PIN नहीं लगता।</span><span class="en">You never need an OTP or PIN to <strong>receive</strong> money.</span></span></li>
+      <li><span class="num" aria-hidden="true">03</span><span><span class="hi">अनजान लिंक पर क्लिक न करें, अनजान ऐप न डालें।</span><span class="en">Do not click unknown links or install unknown apps.</span></span></li>
+      <li><span class="num" aria-hidden="true">04</span><span><span class="hi">स्क्रीन शेयर या रिमोट एक्सेस माँगने वाला हमेशा ठग होता है।</span><span class="en">Anyone asking you to share your screen or give remote access is a scam.</span></span></li>
+      <li><span class="num" aria-hidden="true">05</span><span><span class="hi">जल्दी करना, डराना, "आज ही", ये ठगी के तरीके हैं। रुक कर सोचें।</span><span class="en">Urgency, fear and "only today" are scam tools. Pause and check.</span></span></li>
+      <li><span class="num" aria-hidden="true">06</span><span><span class="hi">घर के किसी सदस्य को बताएँ, अकेले फ़ैसला न लें।</span><span class="en">Tell someone in the family. Do not decide alone.</span></span></li>
     </ul>
   </div>
 </section>
-<section id="numbers">
-  <div class="wrap">
-    <h2 class="hi">सरकारी नंबर और लिंक (सिर्फ़ आधिकारिक)</h2>
-    <h2 class="en">Official numbers and links only</h2>
-    <p class="lead hi">ये सब सरकार के आधिकारिक स्रोत से लिए गए हैं। किसी भी "साइबर सेल" के निजी नंबर पर भरोसा न करें।</p>
-    <p class="lead en">Everything here is taken from official government sources. Do not trust a personal "cyber cell" number sent on WhatsApp.</p>
-    <table>
-      <thead>
-        <tr><th><span class="hi">काम</span><span class="en">What it is for</span></th><th><span class="hi">नंबर / लिंक</span><span class="en">Number / link</span></th></tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><span class="hi">पैसों की ठगी, तुरंत शिकायत</span><span class="en">Financial cyber fraud, report immediately</span></td>
-          <td><a href="tel:1930">1930</a><br><span class="hi">24x7, टोल-फ्री</span><span class="en">24x7, toll-free</span></td>
-        </tr>
-        <tr>
-          <td><span class="hi">ऑनलाइन शिकायत (सभी साइबर अपराध)</span><span class="en">Online complaint (all cyber crime)</span></td>
-          <td><a href="https://cybercrime.gov.in" rel="noopener">cybercrime.gov.in</a></td>
-        </tr>
-        <tr>
-          <td><span class="hi">पुलिस / आपातकाल</span><span class="en">Police / emergency</span></td>
-          <td><a href="tel:112">112</a></td>
-        </tr>
-        <tr>
-          <td><span class="hi">महिला हेल्पलाइन (सेक्सटॉर्शन, परेशानी)</span><span class="en">Women's helpline (sextortion, harassment)</span></td>
-          <td><a href="tel:181">181</a></td>
-        </tr>
-        <tr>
-          <td><span class="hi">ठगी वाली कॉल / SMS / WhatsApp की शिकायत</span><span class="en">Report a fraud call, SMS or WhatsApp message</span></td>
-          <td><a href="https://www.sancharsaathi.gov.in/sfc/" rel="noopener">sancharsaathi.gov.in/sfc</a><br><span class="hi">30 दिन के अंदर</span><span class="en">within 30 days</span></td>
-        </tr>
-      </tbody>
-    </table>
+
+<section class="section" id="help">
+  <div class="ncg-container">
+    <div class="section__head">
+      <h2><span class="hi">सरकारी नंबर और लिंक (सिर्फ़ आधिकारिक)</span><span class="en">Official numbers and links only</span></h2>
+      <p><span class="hi">ये सब सरकार के आधिकारिक स्रोत से लिए गए हैं। किसी भी "साइबर सेल" के निजी नंबर पर भरोसा न करें।</span><span class="en">Everything here comes from official government sources. Do not trust a personal "cyber cell" number sent on WhatsApp.</span></p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <caption><span class="hi">आधिकारिक हेल्पलाइन और पोर्टल</span><span class="en">Official helplines and portals</span></caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="hi">काम</span><span class="en">What it is for</span></th>
+            <th scope="col"><span class="hi">नंबर / लिंक</span><span class="en">Number / link</span></th>
+            <th scope="col"><span class="hi">समय</span><span class="en">Timing</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td data-label-hi="काम" data-label-en="What it is for"><span class="hi">पैसों की ठगी, तुरंत शिकायत</span><span class="en">Financial cyber fraud, report immediately</span></td>
+            <td data-label-hi="नंबर / लिंक" data-label-en="Number or link"><a href="tel:1930">1930</a></td>
+            <td data-label-hi="समय" data-label-en="Timing"><span class="hi">24x7, टोल-फ्री</span><span class="en">24x7, toll-free</span></td>
+            </tr>
+          <tr>
+            <td data-label-hi="काम" data-label-en="What it is for"><span class="hi">ऑनलाइन शिकायत (सभी साइबर अपराध)</span><span class="en">Online complaint (all cyber crime)</span></td>
+            <td data-label-hi="नंबर / लिंक" data-label-en="Number or link"><a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a></td>
+            <td data-label-hi="समय" data-label-en="Timing"><span class="hi">पोर्टल</span><span class="en">Portal</span></td>
+            </tr>
+          <tr>
+            <td data-label-hi="काम" data-label-en="What it is for"><span class="hi">पुलिस / आपातकाल</span><span class="en">Police / emergency</span></td>
+            <td data-label-hi="नंबर / लिंक" data-label-en="Number or link"><a href="tel:112">112</a></td>
+            <td data-label-hi="समय" data-label-en="Timing"><span class="hi">24x7</span><span class="en">24x7</span></td>
+            </tr>
+          <tr>
+            <td data-label-hi="काम" data-label-en="What it is for"><span class="hi">महिला हेल्पलाइन (सेक्सटॉर्शन, परेशानी)</span><span class="en">Women's helpline (sextortion, harassment)</span></td>
+            <td data-label-hi="नंबर / लिंक" data-label-en="Number or link"><a href="tel:181">181</a></td>
+            <td data-label-hi="समय" data-label-en="Timing"><span class="hi">24x7</span><span class="en">24x7</span></td>
+            </tr>
+          <tr>
+            <td data-label-hi="काम" data-label-en="What it is for"><span class="hi">ठगी वाली कॉल, SMS या WhatsApp की शिकायत</span><span class="en">Report a fraud call, SMS or WhatsApp message</span></td>
+            <td data-label-hi="नंबर / लिंक" data-label-en="Number or link"><a href="https://www.sancharsaathi.gov.in/sfc/" target="_blank" rel="noopener noreferrer">sancharsaathi.gov.in/sfc</a></td>
+            <td data-label-hi="समय" data-label-en="Timing"><span class="hi">30 दिन के अंदर</span><span class="en">Within 30 days</span></td>
+            </tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 </section>
 
-<section id="contact">
-  <div class="wrap">
-    <div class="contact">
-      <h2 class="hi">NCG से बात करें</h2>
-      <h2 class="en">Talk to NCG</h2>
-      <p class="hi">कोई मैसेज अजीब लगा, कोई ठगी हो गई, या मदद चाहिए? नीचे छोटा फ़ॉर्म भर दें, हम जवाब देंगे। यह सब मुफ़्त है, NCG किसी से पैसा नहीं लेता।</p>
-      <p class="en">Something looked odd, money is gone, or you need help? Fill the short form below and we will reply. This is free, NCG does not charge anyone.</p>
+<section class="section section--sunken" id="contact">
+  <div class="ncg-container">
+    <div class="section__head">
+      <h2><span class="hi">NCG से बात करें</span><span class="en">Talk to NCG</span></h2>
+      <p><span class="hi">कोई मैसेज अजीब लगा, कुछ पूछना है, या सुधार बताना है? नीचे छोटा फ़ॉर्म भर दें, हम जवाब देंगे। यह मुफ़्त है, NCG किसी से पैसा नहीं लेता।</span><span class="en">Something looked odd, you have a question, or you want to suggest a correction? Fill the short form below and we will reply. This is free; NCG does not charge anyone.</span></p>
+      <p class="ncg-note ncg-note--danger">
+        <span class="ncg-note__icon" aria-hidden="true">!</span>
+        <span><span class="hi"><strong>पैसा कट गया है?</strong> पहले अपने बैंक को बताएँ और <a href="tel:1930">1930</a> पर कॉल करें। यह फ़ॉर्म उसके बाद NCG तक पहुँचने के लिए है।</span><span class="en"><strong>Money already gone?</strong> Tell your bank and call <a href="tel:1930">1930</a> first. This form is only for reaching NCG afterwards.</span></span>
+      </p>
+    </div>
 
-      <p class="firstline hi">पैसा कट गया है? पहले अपने बैंक को बताएँ और 1930 पर कॉल करें। यह फ़ॉर्म उसके बाद NCG तक पहुँचने के लिए है।</p>
-      <p class="firstline en">Money already gone? Tell your bank and call 1930 first. Use this form only to reach NCG after that.</p>
-
+    <div class="ncg-card">
       <form id="ncg-form" action="https://api.web3forms.com/submit" method="POST">
         <input type="hidden" name="access_key" value="6cb97ab9-712b-46ad-b622-91a57ad12d48">
         <input type="hidden" name="subject" value="NCG website: new message">
         <input type="hidden" name="from_name" value="NCG website">
         <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
 
-        <div class="field">
-          <label for="f-name"><span class="hi">आपका नाम</span><span class="en">Your name</span></label>
-          <input id="f-name" name="name" type="text" required autocomplete="name" maxlength="80">
-        </div>
-        <div class="field">
-          <label for="f-email"><span class="hi">ईमेल (जवाब पाने के लिए, ज़रूरी नहीं)</span><span class="en">Email (for our reply, optional)</span></label>
-          <input id="f-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com">
-        </div>
-        <div class="field">
-          <label for="f-phone"><span class="hi">फ़ोन नंबर (जवाब पाने के लिए, ज़रूरी नहीं)</span><span class="en">Phone number (for our reply, optional)</span></label>
-          <input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="+91 ...">
-        </div>
-        <p class="hint hi">ईमेल या फ़ोन, कम से कम एक भर दें, ताकि हम जवाब दे सकें।</p>
-        <p class="hint en">Fill at least one of email or phone, so we can reply.</p>
-        <p class="warn hi"><b>ध्यान दें:</b> यहाँ सिर्फ़ छोटा-सा सारांश लिखें। OTP, PIN, पासवर्ड, कार्ड नंबर, खाता संख्या या कोई पहचान संख्या कभी न लिखें।</p>
-        <p class="warn en"><b>Please note:</b> write only a brief summary here. Never enter an OTP, PIN, password, card number, account number or any ID number.</p>
-        <div class="field">
-          <label for="f-msg"><span class="hi">क्या दिक्कत है? छोटे में लिखें</span><span class="en">What is the problem? A short description</span></label>
-          <textarea id="f-msg" name="message" required maxlength="3000"></textarea>
+        <div class="form-grid">
+          <div class="ncg-field">
+            <label class="ncg-label" for="f-name"><span class="hi">आपका नाम</span><span class="en">Your name</span></label>
+            <input class="ncg-input" id="f-name" name="name" type="text" required autocomplete="name" maxlength="80">
+          </div>
+          <div class="ncg-field">
+            <label class="ncg-label" for="f-email"><span class="hi">ईमेल (जवाब पाने के लिए, ज़रूरी नहीं)</span><span class="en">Email (for our reply, optional)</span></label>
+            <input class="ncg-input" id="f-email" name="email" type="email" autocomplete="email" maxlength="120" placeholder="you@example.com">
+          </div>
+          <div class="ncg-field">
+            <label class="ncg-label" for="f-phone"><span class="hi">फ़ोन नंबर (जवाब पाने के लिए, ज़रूरी नहीं)</span><span class="en">Phone number (for our reply, optional)</span></label>
+            <input class="ncg-input" id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" placeholder="+91 ...">
+          </div>
         </div>
 
-        <button class="btn-send" type="submit"><span class="hi">भेजें</span><span class="en">Send</span></button>
+        <p class="ncg-hint"><span class="hi">ईमेल या फ़ोन, कम से कम एक भर दें, ताकि हम जवाब दे सकें।</span><span class="en">Fill at least one of email or phone, so we can reply.</span></p>
+        <p class="ncg-error"><span class="hi"><strong>ध्यान दें:</strong> यहाँ सिर्फ़ छोटा-सा सारांश लिखें। OTP, PIN, पासवर्ड, कार्ड नंबर, खाता संख्या या कोई पहचान संख्या कभी न लिखें।</span><span class="en"><strong>Please note:</strong> write only a brief summary here. Never enter an OTP, PIN, password, card number, account number or any ID number.</span></p>
 
-        <p class="formmsg ok hi" role="status">धन्यवाद, आपका मैसेज पहुँच गया। हम जवाब देंगे।</p>
-        <p class="formmsg ok en" role="status">Thank you, your message has reached us. We will reply.</p>
-        <p class="formmsg err hi" role="alert">मैसेज नहीं गया। इंटरनेट जाँच कर फिर भेजें, या Instagram पर मैसेज करें।</p>
-        <p class="formmsg err en" role="alert">Could not send. Check your internet and try again, or message us on Instagram.</p>
+        <div class="ncg-field">
+          <label class="ncg-label" for="f-msg"><span class="hi">क्या दिक्कत है? छोटे में लिखें</span><span class="en">What is the problem? A short description</span></label>
+          <textarea class="ncg-input" id="f-msg" name="message" rows="5" required maxlength="3000"></textarea>
+        </div>
+
+        <button class="ncg-btn btn-send" type="submit"><span class="hi">भेजें</span><span class="en">Send</span></button>
+
+        <p class="formmsg ok hi" role="status"><span class="hi">धन्यवाद, आपका मैसेज पहुँच गया। हम जवाब देंगे।</span></p>
+        <p class="formmsg ok en" role="status"><span class="en">Thank you, your message has reached us. We will reply.</span></p>
+        <p class="formmsg err hi" role="alert"><span class="hi">मैसेज नहीं गया। इंटरनेट जाँच कर फिर भेजें, या Instagram पर मैसेज करें।</span></p>
+        <p class="formmsg err en" role="alert"><span class="en">Could not send. Check your internet and try again, or message us on Instagram.</span></p>
       </form>
 
-      <a class="insta" href="https://www.instagram.com/cybernischaya/" rel="noopener" target="_blank">
-        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></svg>
-        <span><span class="hi">Instagram पर मैसेज करें</span><span class="en">Message us on Instagram</span><small>@cybernischaya</small></span>
-      </a>
-
-      <p class="note hi">आपका मैसेज Web3Forms के ज़रिए भेजा जाता है, जो उसे प्रोसेस करके NCG के ईमेल पर पहुँचाता है (<a href="https://web3forms.com/privacy" rel="noopener" target="_blank">Web3Forms की privacy policy</a>)। यह पेज जानकारी के लिए है, कोई सरकारी वेबसाइट नहीं है और कानूनी सलाह नहीं देता।</p>
-      <p class="note en">Your message is delivered through Web3Forms, which processes it and passes it to NCG (<a href="https://web3forms.com/privacy" rel="noopener" target="_blank">Web3Forms privacy policy</a>). This page is for awareness. It is not a government website and does not give legal advice.</p>
+      <p class="form-note">
+        <span class="hi">आपका मैसेज Web3Forms के ज़रिए भेजा जाता है, जो उसे प्रोसेस करके NCG के ईमेल पर पहुँचाता है (<a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">Web3Forms की privacy policy</a>)।</span>
+        <span class="en">Your message is delivered through Web3Forms, which processes it and passes it to NCG's email (<a href="https://web3forms.com/privacy" target="_blank" rel="noopener noreferrer">Web3Forms privacy policy</a>).</span>
+      </p>
+      <p class="form-note">
+        <span class="hi">Instagram पर भी मैसेज कर सकते हैं: <a href="https://www.instagram.com/cybernischaya/" target="_blank" rel="noopener noreferrer">@cybernischaya</a></span>
+        <span class="en">You can also message us on Instagram: <a href="https://www.instagram.com/cybernischaya/" target="_blank" rel="noopener noreferrer">@cybernischaya</a></span>
+      </p>
     </div>
   </div>
 </section>
 
-<footer>
-  <div class="wrap">
-    <h4 class="hi">स्रोत (आधिकारिक), 13 दिसंबर 2026 को जाँचा गया</h4>
-    <h4 class="en">Sources (official), checked on 13 December 2026</h4>
-    <ul>
-      <li class="hi">1930 हेल्पलाइन और नागरिक शिकायत के कदम: <a href="https://cybercrime.gov.in/uploadmedia/instructions_citizenreportingcyberfrauds.pdf" rel="noopener">cybercrime.gov.in, Citizen Financial Cyber Frauds Reporting</a></li>
-      <li class="en">1930 helpline and citizen reporting steps: <a href="https://cybercrime.gov.in/uploadmedia/instructions_citizenreportingcyberfrauds.pdf" rel="noopener">cybercrime.gov.in, Citizen Financial Cyber Frauds Reporting</a></li>
-      <li class="hi">CFCFRMS FAQ (24 घंटे में पोर्टल पर शिकायत, 48 घंटे के अंदर रिपोर्ट, थाने को फ़ॉरवर्ड): <a href="https://cyberpolice.nic.in/Download/CFCFRMS_FAQ.pdf" rel="noopener">cyberpolice.nic.in, CFCFRMS FAQ</a></li>
-      <li class="en">CFCFRMS FAQ (complete the portal complaint within 24 hours, report within 48 hours, forwarding to police station): <a href="https://cyberpolice.nic.in/Download/CFCFRMS_FAQ.pdf" rel="noopener">cyberpolice.nic.in, CFCFRMS FAQ</a></li>
-      <li class="hi">112 / 181 / 1930 हेल्पलाइन नंबर: <a href="https://cybercrime.gov.in/Webform/Accept.aspx/FAQ.aspx" rel="noopener">cybercrime.gov.in FAQ</a></li>
-      <li class="en">112 / 181 / 1930 helpline numbers: <a href="https://cybercrime.gov.in/Webform/Accept.aspx/FAQ.aspx" rel="noopener">cybercrime.gov.in FAQ</a></li>
-      <li class="hi">बैंक की ज़िम्मेदारी और 3 / 7 कार्य दिवस के नियम: <a href="https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11040" rel="noopener">RBI, Limiting Liability of Customers in Unauthorised Electronic Banking Transactions (2017)</a></li>
-      <li class="en">Bank liability and the 3 / 7 working day rules: <a href="https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11040" rel="noopener">RBI, Limiting Liability of Customers in Unauthorised Electronic Banking Transactions (2017)</a></li>
-      <li class="hi">चक्षु पर संदिग्ध ठगी वाली कॉल/SMS की शिकायत: <a href="https://www.sancharsaathi.gov.in/sfc/" rel="noopener">sancharsaathi.gov.in/sfc</a></li>
-      <li class="en">Report suspected fraud calls/SMS on Chakshu: <a href="https://www.sancharsaathi.gov.in/sfc/" rel="noopener">sancharsaathi.gov.in/sfc</a></li>
-    </ul>
-    <p class="hi" style="margin-top:14px">© 2026 निश्चय साइबर गार्जियन्स. मुफ़्त जागरूकता सामग्री।</p>
-    <p class="en" style="margin-top:14px">© 2026 Nischaya Cyber Guardians. A free awareness resource.</p>
+<section class="section" id="sources">
+  <div class="ncg-container">
+    <div class="section__head">
+      <h2><span class="hi">स्रोत (आधिकारिक)</span><span class="en">Sources (official)</span></h2>
+      <p><span class="hi">इस पेज की जानकारी इन आधिकारिक स्रोतों से ली गई है। आख़िरी बार जाँचा गया: 16 दिसंबर 2026। नियम और नंबर बदल सकते हैं, इसलिए शिकायत से पहले आधिकारिक साइट पर मौजूदा जानकारी देख लें।</span><span class="en">The information on this page comes from these official sources. Last checked: 16 December 2026. Rules and numbers can change, so check the current instructions on the official site before you act.</span></p>
+    </div>
+    <div class="ncg-card">
+      <ul>
+        <li><span class="hi">1930 हेल्पलाइन और नागरिक शिकायत के कदम:</span><span class="en">1930 helpline and citizen reporting steps:</span> <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a>, <span class="hi">Citizen Financial Cyber Frauds Reporting</span><span class="en">Citizen Financial Cyber Frauds Reporting</span></li>
+        <li><span class="hi">स्वीकृति नंबर मिलने के बाद पोर्टल पर शिकायत पूरी करना ज़रूरी; 48 घंटे के अंदर शिकायत की सलाह:</span><span class="en">Completing the portal complaint after the acknowledgement number is mandatory; reporting within 48 hours is recommended:</span> <a href="https://cyberpolice.nic.in/Download/CFCFRMS_FAQ.pdf" target="_blank" rel="noopener noreferrer">cyberpolice.nic.in, CFCFRMS FAQ</a></li>
+        <li><span class="hi">112, 181 और 1930 हेल्पलाइन नंबर:</span><span class="en">112, 181 and 1930 helpline numbers:</span> <a href="https://cybercrime.gov.in/Webform/Accept.aspx/FAQ.aspx" target="_blank" rel="noopener noreferrer">cybercrime.gov.in FAQ</a></li>
+        <li><span class="hi">1930 का 24x7 चालू रहना:</span><span class="en">1930 running 24x7:</span> <a href="https://www.nal.res.in/en/cyber-jagrookta" target="_blank" rel="noopener noreferrer">CSIR-NAL, Cyber Jaagrookta (Govt. of India)</a></li>
+        <li><span class="hi">बैंक की ज़िम्मेदारी और 3 / 7 कार्य दिवस के नियम:</span><span class="en">Bank liability and the 3 / 7 working day rules:</span> <a href="https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11040" target="_blank" rel="noopener noreferrer">RBI, Limiting Liability of Customers in Unauthorised Electronic Banking Transactions</a></li>
+        <li><span class="hi">संदिग्ध ठगी वाली कॉल या SMS की शिकायत (चक्षु):</span><span class="en">Reporting a suspected fraud call or SMS (Chakshu):</span> <a href="https://www.sancharsaathi.gov.in/sfc/" target="_blank" rel="noopener noreferrer">sancharsaathi.gov.in/sfc</a></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="ncg-container">
+    <div class="footer-grid">
+      <div>
+        <h2>Nischaya Cyber Guardians</h2>
+        <p style="font-size:var(--ncg-fs-200);color:var(--ncg-text-on-dark-muted)">
+          <span class="hi">मुफ़्त साइबर सुरक्षा जागरूकता। हिंदी और English।</span>
+          <span class="en">Free cyber safety awareness. Hindi and English.</span>
+        </p>
+      </div>
+      <div>
+        <h2><span class="hi">पेज</span><span class="en">Pages</span></h2>
+        <ul class="footer-list">
+          <li><a href="#about"><span class="hi">NCG के बारे में</span><span class="en">About NCG</span></a></li>
+          <li><a href="#scams"><span class="hi">ठगियाँ</span><span class="en">Scam types</span></a></li>
+          <li><a href="#if-scammed"><span class="hi">ठगी हो गई तो</span><span class="en">If you are scammed</span></a></li>
+          <li><a href="#contact"><span class="hi">संपर्क</span><span class="en">Contact</span></a></li>
+        </ul>
+      </div>
+      <div>
+        <h2><span class="hi">आधिकारिक लिंक</span><span class="en">Official links</span></h2>
+        <ul class="footer-list">
+          <li><a href="tel:1930">1930 <span class="hi">हेल्पलाइन</span><span class="en">helpline</span></a></li>
+          <li><a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a></li>
+          <li><a href="https://www.sancharsaathi.gov.in/sfc/" target="_blank" rel="noopener noreferrer">sancharsaathi.gov.in</a></li>
+          <li><a href="#sources"><span class="hi">स्रोत</span><span class="en">Sources</span></a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-note">
+      <p><span class="hi"><strong>NCG एक स्वतंत्र जागरूकता पहल है।</strong> यह सरकारी विभाग, पुलिस, बैंक, नियामक या आधिकारिक शिकायत पोर्टल नहीं है। यहाँ दी गई जानकारी सिर्फ़ जागरूकता के लिए है, कानूनी या पेशेवर सलाह नहीं। बाहरी लिंक दूसरी वेबसाइटों पर ले जाते हैं, उनका पता (domain) खुद जाँचें।</span><span class="en"><strong>NCG is an independent awareness initiative.</strong> It is not a government department, police unit, bank, regulator or official complaint portal. The information here is for awareness only and is not legal or professional advice. External links lead to other websites; check the domain yourself.</span></p>
+      <p><span class="hi">© 2026 निश्चय साइबर गार्जियन्स।</span><span class="en">© 2026 Nischaya Cyber Guardians.</span></p>
+    </div>
   </div>
 </footer>
 
-<div class="callbar">
-  <a class="c1" href="tel:1930">1930</a>
-  <a class="c2" href="https://cybercrime.gov.in" rel="noopener"><span class="hi">शिकायत</span><span class="en">Complaint</span></a>
+<div class="callbar" aria-label="Quick help">
+  <a class="ncg-btn ncg-btn--danger" href="tel:1930"><span class="hi">1930</span><span class="en">1930</span></a>
+  <a class="ncg-btn ncg-btn--secondary" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer"><span class="hi">शिकायत</span><span class="en">Complaint</span></a>
 </div>
-
-<script>
-(function(){
-  var b=document.body,hi=document.getElementById('btn-hi'),en=document.getElementById('btn-en');
-  function set(l,store){var e=l==='en';b.classList.toggle('en',e);hi.setAttribute('aria-pressed',String(!e));en.setAttribute('aria-pressed',String(e));
-    document.documentElement.lang=e?'en':'hi';if(store){try{localStorage.setItem('ncg-lang',l)}catch(x){}}}
-  var saved='hi';try{saved=localStorage.getItem('ncg-lang')||'hi'}catch(x){}
-  set(saved,false);
-  hi.addEventListener('click',function(){set('hi',true)});
-  en.addEventListener('click',function(){set('en',true)});
-})();
-</script>
 
 <script>
 (function(){
@@ -573,129 +532,18 @@ html.anim #after h2,html.anim #rules h2{position:sticky;top:62px;z-index:5;paddi
     var msg=f.querySelector('[name=message]').value.trim();
     if(!name||!msg||(!email&&!phone)){show(errs,true);return;}
     var fd=new FormData(f);
-    // drop empty optional fields so Web3Forms does not validate a blank email
     if(!email){fd.delete('email');}
     if(!phone){fd.delete('phone');}
     btn.disabled=true;
     fetch('https://api.web3forms.com/submit',{method:'POST',body:fd,headers:{'Accept':'application/json'}})
       .then(function(r){return r.json();})
-      .then(function(j){
-        if(j&&j.success){f.reset();show(oks,true);}else{show(errs,true);}
-      })
+      .then(function(j){ if(j&&j.success){f.reset();show(oks,true);}else{show(errs,true);} })
       .catch(function(){show(errs,true);})
       .then(function(){btn.disabled=false;});
   });
 })();
 </script>
-
-<script>
-(function(){
-  var root=document.documentElement;
-  var reduce=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  if(reduce){return;}
-
-  root.classList.add('anim');
-  var bar=document.createElement('div'); bar.className='progress'; document.body.appendChild(bar);
-  var spot=document.createElement('div'); spot.className='spot'; document.body.appendChild(spot);
-
-  function splitChars(el){
-    var seg=null;
-    try{ if(window.Intl&&Intl.Segmenter){seg=new Intl.Segmenter(undefined,{granularity:'grapheme'});} }catch(e){}
-    function chars(text){
-      var frag=document.createDocumentFragment();
-      var parts=(seg?Array.from(seg.segment(text)).map(function(x){return x.segment;}):text.split(''));
-      var word=document.createElement('span'); word.className='w';
-      parts.forEach(function(ch){
-        if(/\s/.test(ch)){
-          if(word.childNodes.length){frag.appendChild(word);word=document.createElement('span');word.className='w';}
-          frag.appendChild(document.createTextNode(' '));
-          return;
-        }
-        var sp=document.createElement('span'); sp.className='c'; sp.textContent=ch; word.appendChild(sp);
-      });
-      if(word.childNodes.length){frag.appendChild(word);}
-      return frag;
-    }
-    function walk(node){
-      var out=document.createDocumentFragment();
-      Array.prototype.slice.call(node.childNodes).forEach(function(n){
-        if(n.nodeType===3){ out.appendChild(chars(n.textContent)); }
-        else if(n.nodeType===1){
-          var clone=n.cloneNode(false);
-          clone.appendChild(walk(n));
-          out.appendChild(clone);
-        } else { out.appendChild(n.cloneNode(true)); }
-      });
-      return out;
-    }
-    var built=walk(el);
-    el.innerHTML=''; el.appendChild(built);
-  }
-  var heads=[].slice.call(document.querySelectorAll('.hero h1'));
-  heads.forEach(splitChars);
-  heads.forEach(function(h){
-    Array.prototype.forEach.call(h.querySelectorAll('.c'),function(ch,k){
-      setTimeout(function(){ch.classList.add('lit');},120+k*18);
-    });
-  });
-
-  var targets=[];
-  Array.prototype.forEach.call(document.querySelectorAll('section > .wrap > *'),function(el){targets.push(el);});
-  Array.prototype.forEach.call(document.querySelectorAll('.card, ol.steps > li, ul.rules > li'),function(el){targets.push(el);});
-  targets.forEach(function(el){el.classList.add('reveal');});
-  if('IntersectionObserver' in window){
-    var io=new IntersectionObserver(function(es){
-      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
-    },{rootMargin:'0px 0px -8% 0px',threshold:0.06});
-    targets.forEach(function(el){io.observe(el);});
-  }else{targets.forEach(function(el){el.classList.add('in');});}
-
-  var fine=window.matchMedia&&window.matchMedia('(pointer:fine)').matches;
-  var dots=[],N=6;
-  if(fine){
-    for(var i=0;i<N;i++){
-      var d=document.createElement('div'); d.className='trail';
-      d.style.opacity=(0.26*(1-i/N)).toFixed(2); document.body.appendChild(d); dots.push({el:d,x:0,y:0});
-    }
-  }
-
-  var hero=document.getElementById('hero'), px=0, py=0, mx=0, my=0, active=false, lastMove=0;
-  function loop(){
-    var y=window.scrollY||window.pageYOffset||0;
-    var hh=hero?hero.offsetHeight:1;
-    var p=Math.min(1,Math.max(0,y/(hh*0.85)));
-    if(hero){
-      hero.style.transform='scale('+(1-0.10*p).toFixed(3)+')';
-      hero.style.opacity=String(Math.max(0.05,1-0.95*p).toFixed(3));
-    }
-    var doc=document.documentElement, max=doc.scrollHeight-doc.clientHeight;
-    bar.style.width=(max>0?(y/max)*100:0)+'%';
-    px+=(mx-px)*0.18; py+=(my-py)*0.18;
-    spot.style.setProperty('--sx',px.toFixed(0)+'px'); spot.style.setProperty('--sy',py.toFixed(0)+'px');
-    var lx=mx, ly=my;
-    for(var i=0;i<dots.length;i++){
-      var d=dots[i]; d.x+=(lx-d.x)*0.32; d.y+=(ly-d.y)*0.32;
-      d.el.style.transform='translate('+(d.x-3.5).toFixed(1)+'px,'+(d.y-3.5).toFixed(1)+'px)';
-      lx=d.x; ly=d.y;
-    }
-    if(Date.now()-lastMove<450){requestAnimationFrame(loop);}else{active=false;}
-  }
-  function kick(){ lastMove=Date.now(); if(!active){active=true;requestAnimationFrame(loop);} }
-  window.addEventListener('pointermove',function(e){ mx=e.clientX; my=e.clientY; if(px===0&&py===0){px=mx;py=my;} kick(); },{passive:true});
-  window.addEventListener('scroll',kick,{passive:true});
-  window.addEventListener('resize',kick,{passive:true});
-  kick();
-
-  Array.prototype.forEach.call(document.querySelectorAll('.card'),function(card){
-    card.addEventListener('pointermove',function(e){
-      var r=card.getBoundingClientRect();
-      card.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');
-      card.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%');
-    },{passive:true});
-  });
-})();
-</script>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "68feb03530f74923aec0c97e09d2aa3e"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="assets/site.js" defer></script>
 <script src="/parth.js?v=1" defer></script>
 </body>
 </html>
