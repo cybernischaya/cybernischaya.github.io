@@ -927,3 +927,54 @@ html:not(.js-ui) .train__signs, html:not(.js-ui) .train__foot { display: none; }
    cyan is a highlight colour, not a fill for white text (that was 1.52:1). */
 .ncg-ui .ncg-btn:not([class*="--"]) { background: #0A63C9 !important; color: #FFFFFF !important; border-color: #0A63C9 !important; }
 .ncg-ui .ncg-btn:not([class*="--"]):hover { background: #08539F !important; }
+
+/* ---------- Restrained motion ----------
+   Off entirely when the OS asks for less motion. The JS that adds .reveal
+   only runs when that preference allows it, so a visitor with reduced motion
+   set, or with JS off, sees the whole page at once and nothing is ever left
+   hidden behind an animation that did not run. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { opacity: 0; transform: translateY(10px); }
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+    transition: opacity 420ms var(--ncg-ease), transform 420ms var(--ncg-ease);
+  }
+}
+
+/* Card glow on hover and on keyboard focus. A state change, not motion, so it
+   stays on when motion is reduced; only its transition is switched off there
+   by the reduced-motion block in tokens.css. */
+.ncg-card {
+  transition: border-color var(--ncg-dur-base) var(--ncg-ease),
+              box-shadow var(--ncg-dur-base) var(--ncg-ease);
+}
+.ncg-card:hover, .ncg-card:focus-within {
+  border-color: var(--ncg-accent);
+  box-shadow: 0 0 0 1px var(--ncg-accent), 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Back to top ----------
+   Added by site.js, so with JS off there is no button and nothing is lost:
+   the skip link is still the first thing on the page. */
+.ncg-top {
+  position: fixed;
+  left: 12px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 78px);
+  z-index: 55;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--ncg-border);
+  background: var(--ncg-surface-strong);
+  color: var(--ncg-text-on-dark);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+.ncg-top[hidden] { display: none; }
+.ncg-top:hover { border-color: var(--ncg-accent); }
+.ncg-top svg { width: 20px; height: 20px; }
+@media (min-width: 900px) { .ncg-top { left: 24px; bottom: 24px; } }

@@ -1,0 +1,983 @@
+/* NCG components: header, navigation, hero, urgent panel, cards,
+   quick guide, steps, footer, sticky call bar. Depends on tokens.css. */
+
+/* ---------- Skip link placement ---------- */
+.skip-host { position: relative; }
+
+/* ---------- Header ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: var(--ncg-z-header);
+  background: var(--ncg-bg-raised);
+  backdrop-filter: saturate(1.4) blur(8px);
+  border-bottom: 1px solid var(--ncg-border);
+}
+.site-header__inner {
+  display: flex;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: var(--ncg-space-3);
+  min-height: 4rem;
+  padding-block: var(--ncg-space-2);
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ncg-tap);
+  gap: var(--ncg-space-3);
+  text-decoration: none;
+  color: var(--ncg-text);
+  flex: 1 1 auto;
+  min-width: 0;
+}
+.brand__text { min-width: 0; }
+.brand:hover { text-decoration: none; }
+.brand__mark { width: 34px; height: 34px; flex: 0 0 34px; display: block; }
+.brand__name { display: block; font-weight: var(--ncg-fw-bold); font-size: 1rem; line-height: 1.15; letter-spacing: -0.01em; overflow-wrap: break-word; }
+.brand__sub { display: block; font-family: var(--ncg-font-mono); font-size: 0.6875rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ncg-text-meta); }
+
+/* ---------- Navigation ---------- */
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--ncg-space-3);
+  margin-inline-start: auto;
+  min-width: 0;
+}
+.site-nav__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ncg-space-1);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.site-nav__list li { margin: 0; }
+.site-nav__link {
+  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ncg-tap);
+  padding: var(--ncg-space-2) var(--ncg-space-3);
+  border-radius: var(--ncg-radius-sm);
+  font-size: var(--ncg-fs-200);
+  font-weight: var(--ncg-fw-medium);
+  color: var(--ncg-ink-700);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.site-nav__link:hover { background: var(--ncg-blue-100); color: var(--ncg-link-hover); text-decoration: none; }
+.site-nav__link[aria-current="page"] { color: var(--ncg-link); background: var(--ncg-blue-100); }
+
+.nav-toggle {
+  display: none;
+  align-items: center;
+  gap: var(--ncg-space-2);
+  margin-inline-start: auto;
+  min-height: var(--ncg-tap);
+  min-width: var(--ncg-tap);
+  padding: var(--ncg-space-2) var(--ncg-space-3);
+  font: inherit;
+  font-size: var(--ncg-fs-200);
+  font-weight: var(--ncg-fw-bold);
+  color: var(--ncg-navy-800);
+  background: var(--ncg-bg-raised);
+  border: 1px solid var(--ncg-border-strong);
+  border-radius: var(--ncg-radius-sm);
+  cursor: pointer;
+}
+.nav-toggle svg { width: 20px; height: 20px; }
+.nav-toggle__close { display: none; }
+.nav-toggle[aria-expanded="true"] .nav-toggle__open { display: none; }
+.nav-toggle[aria-expanded="true"] .nav-toggle__close { display: block; }
+
+/* Below 1024px: only when JS is on do we collapse the nav behind a button.
+   Seven items no longer fit beside the brand on a small laptop, so the
+   breakpoint sits at 1024px. Without JS the list stays visible and wraps, so
+   navigation still works. */
+@media (max-width: 1023px) {
+  .site-nav { flex-direction: column; align-items: stretch; gap: var(--ncg-space-3); }
+  .site-nav .lang { align-self: flex-start; }
+  html.js-nav .site-nav {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 100%;
+    background: var(--ncg-bg-raised);
+    border-bottom: 1px solid var(--ncg-border);
+    box-shadow: var(--ncg-shadow-lg);
+    padding: var(--ncg-space-3) var(--ncg-gutter) var(--ncg-space-4);
+  }
+  html.js-nav .site-nav[hidden] { display: none; }
+  html.js-nav .site-nav__list { flex-direction: column; align-items: stretch; gap: 0; }
+  html.js-nav .site-nav__link {
+    display: block;
+    padding: var(--ncg-space-3) var(--ncg-space-2);
+    font-size: var(--ncg-fs-400);
+    border-bottom: 1px solid var(--ncg-border);
+    border-radius: 0;
+  }
+  html.js-nav .site-nav__list li:last-child .site-nav__link { border-bottom: 0; }
+  html.js-nav .nav-toggle { display: inline-flex; }
+  html.js-nav .site-header__inner { position: relative; }
+}
+
+/* ---------- Language switch ---------- */
+.lang {
+  display: inline-flex;
+  flex: 0 0 auto;
+  border: 1px solid var(--ncg-border-strong);
+  border-radius: var(--ncg-radius-pill);
+  background: var(--ncg-bg-raised);
+  overflow: hidden;
+}
+.lang button {
+  font: inherit;
+  font-size: var(--ncg-fs-200);
+  font-weight: var(--ncg-fw-bold);
+  min-height: var(--ncg-tap);
+  padding: var(--ncg-space-1) var(--ncg-space-4);
+  border: 0;
+  background: transparent;
+  color: var(--ncg-ink-600);
+  cursor: pointer;
+}
+.lang button[aria-pressed="true"] { background: var(--ncg-surface-strong); color: var(--ncg-text-on-dark); }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  /* Soft radial glow behind the hero, over the themed ground. No hardcoded
+     light panel: the headline has to sit on the surface the palette defines,
+     or white-on-white happens the moment the theme changes. */
+  background:
+    radial-gradient(900px 420px at 15% -10%, rgba(0, 200, 255, 0.20), transparent 70%),
+    radial-gradient(700px 340px at 92% 0%, rgba(22, 139, 255, 0.18), transparent 70%),
+    var(--ncg-bg);
+  border-bottom: 1px solid var(--ncg-border);
+}
+.hero__inner { padding-block: clamp(2rem, 6vw, 4rem); }
+.hero h1 {
+  font-size: var(--ncg-fs-900);
+  line-height: var(--ncg-lh-tight);
+  margin: 0 0 var(--ncg-space-3);
+  color: var(--ncg-text);
+}
+.hero__tagline {
+  font-family: var(--ncg-font-mono);
+  font-size: var(--ncg-fs-200);
+  letter-spacing: 0.06em;
+  color: var(--ncg-accent-ink);
+  margin: 0 0 var(--ncg-space-4);
+}
+.hero__lead { font-size: var(--ncg-fs-500); color: var(--ncg-text-muted); max-width: 54ch; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: var(--ncg-space-3); margin-block: var(--ncg-space-5) var(--ncg-space-4); }
+.hero__more {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ncg-tap);
+  font-weight: var(--ncg-fw-bold);
+}
+
+/* ---------- Urgent help panel ---------- */
+.urgent {
+  background: var(--ncg-danger-50);
+  border: 1px solid #F3C9C4;
+  border-left: 5px solid var(--ncg-danger-600);
+  border-radius: var(--ncg-radius-lg);
+  padding: clamp(1.15rem, 3vw, 1.75rem);
+}
+.urgent h2 { color: var(--ncg-danger-600); }
+.urgent__actions { display: flex; flex-wrap: wrap; gap: var(--ncg-space-3); margin-block: var(--ncg-space-4); }
+.urgent__list { margin: 0; padding-inline-start: 1.15rem; }
+.urgent__list li { margin-block-end: var(--ncg-space-2); }
+
+/* ---------- Card grid ---------- */
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: var(--ncg-space-4);
+}
+.scam-card { display: flex; flex-direction: column; }
+.scam-card h3 { font-size: var(--ncg-fs-500); margin-bottom: var(--ncg-space-2); }
+.scam-card__what { color: var(--ncg-ink-700); font-size: var(--ncg-fs-200); }
+.scam-card__safe {
+  margin: auto 0 0;
+  padding: var(--ncg-space-3);
+  border-radius: var(--ncg-radius-sm);
+  background: var(--ncg-ok-50);
+  border-left: 3px solid var(--ncg-ok-600);
+  font-size: var(--ncg-fs-200);
+  color: var(--ncg-ok-600);
+}
+.scam-card__safe .tick { font-weight: var(--ncg-fw-bold); }
+
+/* ---------- Quick guide (details) ---------- */
+.quick { display: grid; gap: var(--ncg-space-3); }
+.quick details {
+  background: var(--ncg-bg-raised);
+  border: 1px solid var(--ncg-border);
+  border-radius: var(--ncg-radius-md);
+  box-shadow: var(--ncg-shadow-xs);
+}
+.quick details[open] { box-shadow: var(--ncg-shadow-sm); }
+.quick summary {
+  display: flex;
+  align-items: center;
+  gap: var(--ncg-space-3);
+  padding: var(--ncg-space-4);
+  font-weight: var(--ncg-fw-bold);
+  font-size: var(--ncg-fs-400);
+  cursor: pointer;
+  list-style: none;
+  min-height: var(--ncg-tap);
+}
+.quick summary::-webkit-details-marker { display: none; }
+.quick summary::after {
+  content: "+";
+  margin-inline-start: auto;
+  font-size: 1.35rem;
+  line-height: 1;
+  color: var(--ncg-link);
+  flex: 0 0 auto;
+}
+.quick details[open] summary::after { content: "\2212"; }
+.quick summary:focus-visible { outline: 3px solid var(--ncg-accent); outline-offset: 2px; border-radius: var(--ncg-radius-md); }
+.quick__body { padding: 0 var(--ncg-space-4) var(--ncg-space-4); }
+.quick__body ol { margin: 0; }
+.quick__body li { margin-block-end: var(--ncg-space-2); }
+
+/* ---------- Numbered steps ---------- */
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; display: grid; gap: var(--ncg-space-4); }
+.steps > li {
+  counter-increment: step;
+  position: relative;
+  padding-inline-start: 3rem;
+  margin: 0;
+}
+.steps > li::before {
+  content: counter(step);
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0;
+  width: 2.15rem;
+  height: 2.15rem;
+  display: grid;
+  place-items: center;
+  border-radius: var(--ncg-radius-pill);
+  background: var(--ncg-surface-strong);
+  color: var(--ncg-text-on-dark);
+  font-weight: var(--ncg-fw-bold);
+  font-size: var(--ncg-fs-200);
+}
+.steps h3 { font-size: var(--ncg-fs-400); margin-bottom: var(--ncg-space-1); }
+.steps p { margin-bottom: 0; color: var(--ncg-ink-700); font-size: var(--ncg-fs-200); }
+
+/* ---------- Rules list ---------- */
+.rules { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ncg-space-3); }
+.rules li {
+  display: grid;
+  grid-template-columns: 1.75rem 1fr;
+  gap: var(--ncg-space-3);
+  align-items: start;
+  margin: 0;
+  padding: var(--ncg-space-3) var(--ncg-space-4);
+  background: var(--ncg-bg-raised);
+  border: 1px solid var(--ncg-border);
+  border-radius: var(--ncg-radius-md);
+  font-size: var(--ncg-fs-200);
+}
+.rules .num {
+  font-family: var(--ncg-font-mono);
+  font-weight: var(--ncg-fw-bold);
+  color: var(--ncg-accent-ink);
+}
+
+/* ---------- Contact form ---------- */
+.form-grid { display: grid; gap: var(--ncg-space-4); grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
+.form-note { font-size: var(--ncg-fs-200); color: var(--ncg-text-muted); }
+.formmsg { display: none; margin-block-start: var(--ncg-space-4); padding: var(--ncg-space-3) var(--ncg-space-4); border-radius: var(--ncg-radius-sm); font-weight: var(--ncg-fw-medium); }
+.formmsg.ok { background: var(--ncg-ok-50); border-left: 4px solid var(--ncg-ok-600); color: var(--ncg-ok-600); }
+.formmsg.err { background: var(--ncg-danger-50); border-left: 4px solid var(--ncg-danger-600); color: var(--ncg-danger-600); }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--ncg-surface-strong); color: var(--ncg-text-on-dark); padding-block: var(--ncg-space-7) var(--ncg-space-5); }
+.site-footer a { color: #9CD2FF; }
+/* The link colour in tokens.css is a dark blue meant for light backgrounds;
+   on the navy footer it drops to 2.7:1, so the footer keeps its own colour. */
+.ncg-ui .site-footer a:not(.ncg-btn) { color: #9CD2FF; }
+.site-footer a:hover, .ncg-ui .site-footer a:not(.ncg-btn):hover { color: var(--ncg-text-on-dark); }
+.footer-grid { display: grid; gap: var(--ncg-space-6); grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.footer-grid h2 { color: var(--ncg-text-on-dark); font-size: var(--ncg-fs-400); margin-bottom: var(--ncg-space-3); }
+.footer-list { list-style: none; margin: 0; padding: 0; font-size: var(--ncg-fs-200); }
+.footer-list li { margin-block-end: 0; }
+.footer-list a {
+  /* block, not flex: flex would swallow the space between "1930" and its label */
+  display: block;
+  padding-block: var(--ncg-space-3);
+  min-height: var(--ncg-tap);
+}
+.footer-note {
+  margin-block-start: var(--ncg-space-6);
+  padding-block-start: var(--ncg-space-4);
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  font-size: var(--ncg-fs-200);
+  color: var(--ncg-text-on-dark-muted);
+}
+.footer-note p { margin-bottom: var(--ncg-space-2); }
+
+/* ---------- Sticky call bar (mobile only) ---------- */
+.callbar {
+  display: none;
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: var(--ncg-z-sticky);
+  gap: var(--ncg-space-2);
+  padding: var(--ncg-space-2) var(--ncg-space-3) calc(var(--ncg-space-2) + env(safe-area-inset-bottom, 0px));
+  background: var(--ncg-bg-raised);
+  border-top: 1px solid var(--ncg-border);
+  box-shadow: 0 -6px 20px rgba(11, 20, 40, 0.08);
+}
+.callbar .ncg-btn { flex: 1 1 0; min-width: 0; padding-inline: var(--ncg-space-3); }
+@media (max-width: 899px) {
+  .callbar { display: flex; }
+  /* The call bar is fixed over the bottom of the page. The room it needs is
+     taken inside the navy footer, not as body padding: body padding paints a
+     white strip under the footer at exactly the spot the bar covers. */
+  .site-footer { padding-block-end: calc(var(--ncg-space-5) + 5rem); }
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 400px) {
+  .brand__sub { display: none; }
+}
+
+@media (max-width: 560px) {
+  .brand__name { font-size: 0.9375rem; }
+  .hero__actions .ncg-btn { width: 100%; }
+  .site-header__inner { gap: var(--ncg-space-2); }
+}
+
+/* ---------- Parth helper: never sits on body text ----------
+   parth.js is untouched; everything here is a stylesheet override.
+   On phones the shield button is docked inside the fixed call bar, which
+   is already reserved space below the content, so it cannot cover a card
+   or a callout. The call bar reserves a slot on its right for it.
+   Between 900px and 1199px there is no call bar and the container fills
+   the viewport, so the container keeps a right lane free instead. */
+/* The label makes the button 152px wide, which only clears the text column
+   on very wide screens, so it appears from 1520px up. */
+@media (max-width: 1519px) {
+  body #prt-fab .lbl { display: none; }
+}
+
+@media (max-width: 899px) {
+  body #prt-root {
+    right: 14px;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 6px);
+    z-index: calc(var(--ncg-z-sticky) + 10);
+  }
+  body #prt-fab .dot {
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    box-shadow: 0 2px 10px rgba(11, 20, 40, 0.28), 0 0 0 4px rgba(33, 212, 253, 0.10);
+  }
+  body #prt-fab .dot svg { width: 26px; height: 26px; }
+  .callbar { padding-inline-end: 4.75rem; }
+}
+
+@media (min-width: 900px) and (max-width: 1199px) {
+  .ncg-container { padding-inline-end: calc(var(--ncg-gutter) + 4.5rem); }
+}
+
+/* ---------- Breadcrumb ---------- */
+.crumbs { background: var(--ncg-bg-sunken); border-bottom: 1px solid var(--ncg-border); }
+.crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ncg-space-1);
+  list-style: none;
+  margin: 0;
+  padding: var(--ncg-space-2) 0;
+  font-size: var(--ncg-fs-200);
+}
+.crumbs li { margin: 0; display: inline-flex; align-items: center; gap: var(--ncg-space-1); }
+.crumbs li + li::before { content: "/"; color: var(--ncg-text-meta); margin-inline-end: var(--ncg-space-1); }
+.crumbs li a { display: inline-flex; align-items: center; min-height: 2.75rem; }
+.crumbs li[aria-current] { color: var(--ncg-text-muted); }
+
+/* ---------- Page building blocks ---------- */
+.lead-lg { font-size: var(--ncg-fs-500); color: var(--ncg-ink-700); max-width: 66ch; }
+.stack { display: grid; gap: var(--ncg-space-4); }
+/* grid and flex items default to min-width:auto, which lets one long word
+   push the whole column wider than the viewport */
+.stack > *, .card-grid > *, .steps > li, .form-grid > * { min-width: 0; }
+.ncg-card { min-width: 0; overflow-wrap: break-word; }
+.stack-gap { margin-block-start: var(--ncg-space-6); }
+.ncg-card--plain { box-shadow: none; background: var(--ncg-bg-sunken); }
+.ncg-card h2 { font-size: var(--ncg-fs-600); margin-bottom: var(--ncg-space-3); }
+.ncg-card > ul, .ncg-card > ol { margin-block-end: 0; }
+.card-more { margin-block: var(--ncg-space-4) 0; }
+.card-more .ncg-btn { padding-inline: 0; }
+
+/* Marker lists: shape and colour both change, never colour alone */
+.ticklist, .neverlist, .signlist { list-style: none; padding-inline-start: 0; }
+.ticklist li, .neverlist li, .signlist li {
+  position: relative;
+  padding-inline-start: 1.9rem;
+  margin-block-end: var(--ncg-space-3);
+}
+.ticklist li::before, .neverlist li::before, .signlist li::before {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.15em;
+  width: 1.35rem;
+  height: 1.35rem;
+  display: grid;
+  place-items: center;
+  border-radius: var(--ncg-radius-pill);
+  font-size: 0.75rem;
+  font-weight: var(--ncg-fw-bold);
+  line-height: 1;
+}
+.ticklist li::before { content: "\2713"; background: var(--ncg-ok-50); color: var(--ncg-ok-600); border: 1px solid var(--ncg-ok-600); }
+.neverlist li::before { content: "\00D7"; background: var(--ncg-danger-50); color: var(--ncg-danger-600); border: 1px solid var(--ncg-danger-600); }
+.signlist li::before { content: "!"; background: var(--ncg-warn-50); color: var(--ncg-warn-600); border: 1px solid var(--ncg-warn-600); }
+
+/* Compact urgent strip used at the top of every scam page */
+.urgent--compact { padding: var(--ncg-space-3) var(--ncg-space-4); margin-block-end: var(--ncg-space-5); }
+.urgent--compact p { margin: 0; font-size: var(--ncg-fs-300); }
+.urgent--compact h2 { display: none; }
+
+/* Scam cards on the /scams/ hub carry their own h2 */
+.scam-card__title { font-size: var(--ncg-fs-500); margin-bottom: var(--ncg-space-2); }
+.scam-card__title a { text-decoration: none; color: var(--ncg-text); }
+.scam-card__title a:hover { color: var(--ncg-link-hover); text-decoration: underline; }
+
+/* ---------- Official help directory ---------- */
+.help-item h2 { font-size: var(--ncg-fs-500); }
+.help-item__actions { display: flex; flex-wrap: wrap; gap: var(--ncg-space-2); margin-block: var(--ncg-space-3) var(--ncg-space-2); }
+.help-item__actions .ncg-btn { min-width: 0; }
+
+/* [hidden] must win over the language rules, which are more specific than
+   the browser default. */
+[hidden] { display: none !important; }
+
+/* ---------- Search and filters on /scams/ ---------- */
+.filters {
+  display: grid;
+  gap: var(--ncg-space-4);
+  padding: var(--ncg-space-4);
+  margin-block-end: var(--ncg-space-5);
+  background: var(--ncg-bg-raised);
+  border: 1px solid var(--ncg-border);
+  border-radius: var(--ncg-radius-lg);
+  box-shadow: var(--ncg-shadow-xs);
+}
+html:not(.js-ui) .filters { display: none; }
+.filters__search { display: grid; gap: var(--ncg-space-2); min-width: 0; }
+.filters__label { font-weight: var(--ncg-fw-bold); font-size: var(--ncg-fs-200); color: var(--ncg-ink-700); }
+.filters__input {
+  font: inherit;
+  font-size: var(--ncg-fs-400);
+  width: 100%;
+  min-width: 0;
+  min-height: var(--ncg-tap);
+  padding: var(--ncg-space-2) var(--ncg-space-3);
+  color: var(--ncg-text);
+  background: var(--ncg-bg-raised);
+  border: 1px solid var(--ncg-border-strong);
+  border-radius: var(--ncg-radius-sm);
+}
+.filters__input:focus-visible { outline: 3px solid var(--ncg-accent); outline-offset: 2px; }
+.filters__group { border: 0; margin: 0; padding: 0; min-width: 0; }
+.filters__group legend {
+  padding: 0;
+  margin-block-end: var(--ncg-space-2);
+  font-weight: var(--ncg-fw-bold);
+  font-size: var(--ncg-fs-200);
+  color: var(--ncg-ink-700);
+}
+.chips { display: flex; flex-wrap: wrap; gap: var(--ncg-space-2); }
+.chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--ncg-tap);
+  padding: var(--ncg-space-2) var(--ncg-space-3);
+  font: inherit;
+  font-size: var(--ncg-fs-200);
+  font-weight: var(--ncg-fw-medium);
+  color: var(--ncg-ink-700);
+  background: var(--ncg-bg-raised);
+  border: 1px solid var(--ncg-border-strong);
+  border-radius: var(--ncg-radius-pill);
+  cursor: pointer;
+}
+.chip:hover { border-color: var(--ncg-blue-600); color: var(--ncg-link-hover); }
+.chip:focus-visible { outline: 3px solid var(--ncg-accent); outline-offset: 2px; }
+.chip[aria-pressed="true"] { background: var(--ncg-surface-strong); border-color: var(--ncg-text); color: var(--ncg-text-on-dark); }
+.chip[aria-pressed="true"]::before { content: "\2713"; margin-inline-end: var(--ncg-space-2); font-weight: var(--ncg-fw-bold); }
+.filters__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--ncg-space-3); }
+.filters__status { margin: 0; font-size: var(--ncg-fs-200); color: var(--ncg-text-muted); }
+
+.empty {
+  padding: var(--ncg-space-5);
+  text-align: center;
+  background: var(--ncg-bg-sunken);
+  border: 1px dashed var(--ncg-border-strong);
+  border-radius: var(--ncg-radius-lg);
+}
+.empty p:last-of-type { margin-block-end: var(--ncg-space-4); }
+
+/* ---------- Quiz ---------- */
+.quiz { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ncg-space-4); }
+.quiz__item {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  background: var(--ncg-bg-raised);
+  border: 1px solid var(--ncg-border);
+  border-radius: var(--ncg-radius-lg);
+  box-shadow: var(--ncg-shadow-xs);
+}
+.quiz__item > * { min-width: 0; }
+.quiz__count {
+  margin: 0 0 var(--ncg-space-2);
+  font-family: var(--ncg-font-mono);
+  font-size: var(--ncg-fs-100);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ncg-text-meta);
+}
+.quiz__q { font-size: var(--ncg-fs-500); line-height: var(--ncg-lh-snug); margin-bottom: var(--ncg-space-3); }
+.quiz__opts { display: grid; gap: var(--ncg-space-2); }
+html:not(.js-ui) .quiz__opts { display: none; }
+.quiz__opt {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ncg-space-3);
+  width: 100%;
+  min-height: var(--ncg-tap);
+  padding: var(--ncg-space-3);
+  font: inherit;
+  font-size: var(--ncg-fs-300);
+  text-align: start;
+  color: var(--ncg-text);
+  background: var(--ncg-bg-raised);
+  border: 1px solid var(--ncg-border-strong);
+  border-radius: var(--ncg-radius-md);
+  cursor: pointer;
+}
+.quiz__opt:hover { border-color: var(--ncg-blue-600); background: var(--ncg-blue-100); }
+.quiz__opt:focus-visible { outline: 3px solid var(--ncg-accent); outline-offset: 2px; }
+.quiz__letter {
+  flex: 0 0 1.6rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  display: grid;
+  place-items: center;
+  border-radius: var(--ncg-radius-pill);
+  background: var(--ncg-bg-sunken);
+  border: 1px solid var(--ncg-border);
+  font-size: var(--ncg-fs-100);
+  font-weight: var(--ncg-fw-bold);
+  color: var(--ncg-ink-700);
+}
+.quiz__opttext { min-width: 0; }
+.quiz__opt[aria-pressed="true"] { border-color: var(--ncg-text); box-shadow: inset 0 0 0 1px var(--ncg-surface-strong); }
+.quiz__opt.is-correct { background: var(--ncg-ok-50); border-color: var(--ncg-ok-600); }
+.quiz__opt.is-correct .quiz__letter { background: var(--ncg-ok-600); border-color: var(--ncg-ok-600); color: var(--ncg-text-on-dark); font-size: 0; }
+.quiz__opt.is-correct .quiz__letter::before { content: "\2713"; font-size: 0.9rem; }
+.quiz__opt.is-wrong { background: var(--ncg-danger-50); border-color: var(--ncg-danger-600); }
+.quiz__opt.is-wrong .quiz__letter { background: var(--ncg-danger-600); border-color: var(--ncg-danger-600); color: var(--ncg-text-on-dark); font-size: 0; }
+.quiz__opt.is-wrong .quiz__letter::before { content: "\00D7"; font-size: 1.1rem; }
+.quiz__item.is-answered .quiz__opt { cursor: default; }
+.quiz__item.is-answered .quiz__opt:hover { border-color: var(--ncg-border-strong); background: var(--ncg-bg-raised); }
+.quiz__item.is-answered .quiz__opt.is-correct:hover { border-color: var(--ncg-ok-600); background: var(--ncg-ok-50); }
+.quiz__item.is-answered .quiz__opt.is-wrong:hover { border-color: var(--ncg-danger-600); background: var(--ncg-danger-50); }
+.quiz__verdict { margin-block: var(--ncg-space-3) 0; font-weight: var(--ncg-fw-bold); }
+.quiz__verdict--ok { color: var(--ncg-ok-600); }
+.quiz__verdict--no { color: var(--ncg-danger-600); }
+
+.quiz__key { margin-block-start: var(--ncg-space-3); padding-block-start: var(--ncg-space-2); border-top: 1px solid var(--ncg-border); }
+.quiz__key summary {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ncg-space-2);
+  min-height: var(--ncg-tap);
+  font-size: var(--ncg-fs-200);
+  font-weight: var(--ncg-fw-bold);
+  color: var(--ncg-link);
+  cursor: pointer;
+  list-style: none;
+}
+.quiz__key summary::-webkit-details-marker { display: none; }
+.quiz__key summary::after { content: "+"; font-size: 1.15rem; line-height: 1; }
+.quiz__key[open] summary::after { content: "\2212"; }
+.quiz__key summary:focus-visible { outline: 3px solid var(--ncg-accent); outline-offset: 2px; border-radius: var(--ncg-radius-sm); }
+.quiz__why { margin-block: var(--ncg-space-2) 0; font-size: var(--ncg-fs-200); color: var(--ncg-ink-700); }
+
+.quiz__result {
+  margin-block-start: var(--ncg-space-6);
+  padding: clamp(1.15rem, 3vw, 1.75rem);
+  background: var(--ncg-ok-50);
+  border: 1px solid #B7E4C7;
+  border-left: 5px solid var(--ncg-ok-600);
+  border-radius: var(--ncg-radius-lg);
+}
+.quiz__result h2 { font-size: var(--ncg-fs-600); }
+.quiz__result:focus-visible { outline: 3px solid var(--ncg-accent); outline-offset: 3px; }
+.quiz__actions { display: flex; flex-wrap: wrap; gap: var(--ncg-space-3); }
+
+/* ---------- Practice messages ---------- */
+.train {
+  min-width: 0;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  background: var(--ncg-bg-raised);
+  border: 1px solid var(--ncg-border);
+  border-radius: var(--ncg-radius-lg);
+  box-shadow: var(--ncg-shadow-xs);
+}
+.train__badge {
+  display: inline-block;
+  margin: 0 0 var(--ncg-space-2);
+  padding: var(--ncg-space-1) var(--ncg-space-3);
+  font-family: var(--ncg-font-mono);
+  font-size: var(--ncg-fs-100);
+  font-weight: var(--ncg-fw-bold);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ncg-warn-600);
+  background: var(--ncg-warn-50);
+  border: 1px dashed var(--ncg-warn-600);
+  border-radius: var(--ncg-radius-pill);
+}
+.train__meta {
+  margin: 0 0 var(--ncg-space-2);
+  font-family: var(--ncg-font-mono);
+  font-size: var(--ncg-fs-100);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--ncg-text-meta);
+}
+.train__body {
+  margin: 0 0 var(--ncg-space-4);
+  padding: var(--ncg-space-4);
+  font-size: var(--ncg-fs-300);
+  background: var(--ncg-bg);
+  border: 1px solid var(--ncg-border);
+  border-radius: var(--ncg-radius-md);
+}
+.train__ask { margin-bottom: var(--ncg-space-2); font-size: var(--ncg-fs-300); font-weight: var(--ncg-fw-bold); }
+.train__signs { display: grid; gap: var(--ncg-space-2); }
+html:not(.js-ui) .train__signs, html:not(.js-ui) .train__foot { display: none; }
+.sign {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ncg-space-3);
+  width: 100%;
+  min-height: var(--ncg-tap);
+  padding: var(--ncg-space-3);
+  font: inherit;
+  font-size: var(--ncg-fs-300);
+  text-align: start;
+  color: var(--ncg-text);
+  background: var(--ncg-bg-raised);
+  border: 1px solid var(--ncg-border-strong);
+  border-radius: var(--ncg-radius-md);
+  cursor: pointer;
+}
+.sign:hover { border-color: var(--ncg-blue-600); }
+.sign:focus-visible { outline: 3px solid var(--ncg-accent); outline-offset: 2px; }
+.sign__box {
+  flex: 0 0 1.35rem;
+  width: 1.35rem;
+  height: 1.35rem;
+  display: grid;
+  place-items: center;
+  font-size: 0.8rem;
+  font-weight: var(--ncg-fw-bold);
+  color: var(--ncg-text-on-dark);
+  background: var(--ncg-bg-raised);
+  border: 2px solid var(--ncg-border-strong);
+  border-radius: var(--ncg-radius-xs);
+}
+.sign[aria-pressed="true"] { border-color: var(--ncg-text); background: var(--ncg-blue-100); }
+.sign[aria-pressed="true"] .sign__box { background: var(--ncg-surface-strong); border-color: var(--ncg-text); }
+.sign[aria-pressed="true"] .sign__box::before { content: "\2713"; }
+.is-checked .sign[data-ok="1"] { background: var(--ncg-ok-50); border-color: var(--ncg-ok-600); }
+.is-checked .sign.is-caught .sign__box { background: var(--ncg-ok-600); border-color: var(--ncg-ok-600); }
+.is-checked .sign.is-missed { border-style: dashed; border-color: var(--ncg-warn-600); background: var(--ncg-bg-raised); }
+.is-checked .sign.is-missed .sign__box { color: var(--ncg-warn-600); background: var(--ncg-warn-50); border-color: var(--ncg-warn-600); }
+.is-checked .sign.is-missed .sign__box::before { content: "!"; }
+.is-checked .sign.is-wrong { background: var(--ncg-danger-50); border-color: var(--ncg-danger-600); }
+.is-checked .sign.is-wrong .sign__box { background: var(--ncg-danger-600); border-color: var(--ncg-danger-600); }
+.is-checked .sign.is-wrong .sign__box::before { content: "\00D7"; font-size: 1rem; }
+.train__foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--ncg-space-3); margin-block: var(--ncg-space-4) 0; }
+.train__score { margin: 0; font-size: var(--ncg-fs-200); color: var(--ncg-ink-700); }
+.train__why { list-style: none; margin: 0 0 var(--ncg-space-3); padding: 0; display: grid; gap: var(--ncg-space-3); }
+.train__why li { position: relative; margin: 0; padding-inline-start: 1.9rem; font-size: var(--ncg-fs-200); color: var(--ncg-ink-700); }
+.train__why li::before {
+  position: absolute;
+  inset-inline-start: 0;
+  top: 0.1em;
+  width: 1.35rem;
+  height: 1.35rem;
+  display: grid;
+  place-items: center;
+  border-radius: var(--ncg-radius-pill);
+  font-size: 0.8rem;
+  font-weight: var(--ncg-fw-bold);
+}
+.train__why li[data-ok="1"]::before { content: "!"; color: var(--ncg-warn-600); background: var(--ncg-warn-50); border: 1px solid var(--ncg-warn-600); }
+.train__why li[data-ok="0"]::before { content: "\00D7"; color: var(--ncg-text-meta); background: var(--ncg-bg-sunken); border: 1px solid var(--ncg-border-strong); }
+
+/* ---------- Printable checklist ---------- */
+.checklist { display: grid; gap: var(--ncg-space-4); }
+.checklist__list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--ncg-space-1); }
+.checklist__list li { margin: 0; }
+.check {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--ncg-space-3);
+  min-height: var(--ncg-tap);
+  padding: var(--ncg-space-2) 0;
+  cursor: pointer;
+}
+.check input {
+  position: absolute;
+  inset-inline-start: 0;
+  top: calc(var(--ncg-space-2) + 0.05rem);
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.check__box {
+  flex: 0 0 1.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
+  display: grid;
+  place-items: center;
+  background: var(--ncg-bg-raised);
+  border: 2px solid var(--ncg-border-strong);
+  border-radius: var(--ncg-radius-xs);
+  color: var(--ncg-text-on-dark);
+  font-size: 0.9rem;
+  font-weight: var(--ncg-fw-bold);
+}
+.check input:checked + .check__box { background: var(--ncg-ok-600); border-color: var(--ncg-ok-600); }
+.check input:checked + .check__box::before { content: "\2713"; }
+.check input:focus-visible + .check__box { outline: 3px solid var(--ncg-accent); outline-offset: 2px; }
+.check__text { min-width: 0; }
+
+/* ---------- Print: the checklist on paper, without the site chrome ---------- */
+@media print {
+  .site-header, .site-footer, .callbar, .crumbs, #prt-root, .ncg-skip,
+  .quiz__actions, [data-print] { display: none !important; }
+  body { padding-bottom: 0; background: #fff; }
+  .section { padding-block: 0; }
+  .ncg-container { max-width: none; padding-inline: 0; }
+  .ncg-card, .checklist__sec {
+    box-shadow: none;
+    border: 1px solid #8A93A6;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .check__box { border-color: #333; }
+  .section__head .form-note { color: #333; }
+}
+
+/* ---------- Seven nav items need a little less air at desktop widths ---------- */
+@media (min-width: 900px) {
+  .site-nav { gap: var(--ncg-space-2); }
+  .site-nav__link { padding-inline: var(--ncg-space-2); }
+  .lang button { padding-inline: var(--ncg-space-3); }
+}
+@media (min-width: 900px) and (max-width: 1279px) {
+  .site-nav__link { padding-inline: 6px; font-size: 0.8125rem; }
+  .lang button { padding-inline: 8px; font-size: 0.75rem; }
+}
+
+/* ---------- Profile page ---------- */
+.profile {
+  display: grid;
+  gap: var(--ncg-space-5);
+  grid-template-columns: minmax(0, 17rem) minmax(0, 1fr);
+  align-items: start;
+}
+.profile > * { min-width: 0; }
+.profile__photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--ncg-radius-lg);
+  border: 1px solid var(--ncg-border);
+  box-shadow: var(--ncg-shadow-sm);
+}
+.profile__text h1 { font-size: var(--ncg-fs-800); line-height: var(--ncg-lh-tight); margin-bottom: var(--ncg-space-2); }
+.profile__role {
+  margin-block-end: var(--ncg-space-3);
+  font-size: var(--ncg-fs-400);
+  font-weight: var(--ncg-fw-bold);
+  color: var(--ncg-ink-700);
+}
+.profile__links {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--ncg-space-2);
+  margin: var(--ncg-space-4) 0 0;
+  padding: 0;
+}
+.profile__links li { margin: 0; }
+@media (max-width: 719px) {
+  .profile { grid-template-columns: 1fr; gap: var(--ncg-space-4); }
+  .profile__photo { max-width: 15rem; }
+}
+
+/* nav toggle label inherits the themed text colour */
+.ncg-ui .nav-toggle, .ncg-ui .nav-toggle span, .ncg-ui .nav-toggle svg { color: var(--ncg-text); }
+
+/* brand name and filled danger buttons take themed colours */
+.ncg-ui .brand__name { color: var(--ncg-text); }
+.ncg-ui .ncg-btn--danger { background: var(--ncg-danger-600); color: #2C1216; border-color: var(--ncg-danger-600); }
+.ncg-ui .ncg-btn--danger:hover { background: #FFB7AE; color: #2C1216; }
+
+/* header brand + the urgent 1930 button: themed colours that beat the link defaults */
+.ncg-ui .site-header .brand, .ncg-ui .site-header .brand__name, .ncg-ui .site-header .brand__text { color: var(--ncg-text) !important; }
+.ncg-ui .ncg-btn--urgent, .ncg-ui .ncg-btn--danger { background: var(--ncg-danger-600) !important; color: #2C1216 !important; border-color: var(--ncg-danger-600) !important; }
+
+/* Header chrome: brand lockup, nav links and menu button take the themed text
+   colour. These are the elements the audit's checker missed, because the sticky
+   header paints a translucent surface it could not resolve. */
+.ncg-ui .site-header,
+.ncg-ui .site-header .brand,
+.ncg-ui .site-header .brand__name,
+.ncg-ui .site-header .nav-toggle,
+.ncg-ui .site-header .nav-toggle span { color: var(--ncg-text) !important; }
+.ncg-ui .site-header .brand__sub,
+.ncg-ui .site-header .site-nav__link { color: var(--ncg-text-muted) !important; }
+.ncg-ui .site-header .site-nav__link:hover,
+.ncg-ui .site-header .site-nav__link[aria-current="page"] { color: var(--ncg-accent) !important; }
+.ncg-ui .site-header .lang__btn { color: var(--ncg-text) !important; border-color: var(--ncg-border-strong); }
+
+/* Buttons: one loud action, one ghost. The emergency call is the only filled
+   button on the first screen; the second action is an outline. */
+.ncg-ui .ncg-btn--urgent { background: #C62828 !important; color: #FFFFFF !important; border-color: #C62828 !important; }
+.ncg-ui .ncg-btn--urgent:hover { background: #A81F1F !important; }
+.ncg-ui .ncg-btn--secondary { background: transparent !important; color: var(--ncg-text) !important; border: 1px solid var(--ncg-border-strong) !important; }
+.ncg-ui .ncg-btn--secondary:hover { border-color: var(--ncg-accent) !important; color: var(--ncg-accent) !important; }
+
+/* ---------- Dark-theme finish: focus ring, glass cards, pill eyebrow ---------- */
+.ncg-ui :focus-visible { outline: 3px solid var(--ncg-accent); outline-offset: 2px; }
+
+/* Glass cards: themed surface, 1px luminous border, soft inner highlight, low
+   shadow. Opaque enough that body text always sits on a known colour. */
+.ncg-ui .ncg-card,
+.ncg-ui .quick,
+.ncg-ui .scam-card,
+.ncg-ui .help-item {
+  background: linear-gradient(180deg, rgba(16, 32, 56, 0.96), rgba(9, 22, 42, 0.96));
+  border: 1px solid var(--ncg-border);
+  box-shadow: inset 0 1px 0 rgba(160, 230, 255, 0.10), 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+/* Pill eyebrow with a dot, as in the reference headers. */
+.ncg-ui .eyebrow {
+  display: inline-flex; align-items: center; gap: 0.5rem;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--ncg-border); border-radius: 999px;
+  background: rgba(0, 200, 255, 0.08);
+  color: var(--ncg-accent);
+  font-size: var(--ncg-fs-100); letter-spacing: 0.08em; text-transform: uppercase;
+}
+.ncg-ui .eyebrow::before {
+  content: ""; width: 6px; height: 6px; border-radius: 50%;
+  background: var(--ncg-accent); box-shadow: 0 0 8px var(--ncg-accent); flex: 0 0 6px;
+}
+
+/* One word of the headline carries the blue-to-cyan gradient. Both stops are
+   light enough on the navy ground to clear the text floor on their own. */
+.ncg-ui .grad {
+  background: linear-gradient(90deg, #7DE9FF 0%, #3FA9FF 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+
+/* the filled emergency button needs a ring that reads against its own red */
+.ncg-ui .ncg-btn--urgent:focus-visible { outline-color: #FFFFFF; }
+
+/* focus rings: explicit colours for the two cases a token could not reach */
+.ncg-ui .ncg-btn--danger:focus-visible, .ncg-ui .ncg-btn--urgent:focus-visible, .ncg-ui .callbar .ncg-btn:focus-visible { outline-color: #FFFFFF !important; }
+.ncg-ui summary:focus-visible, .ncg-ui .quick summary:focus-visible { outline-color: var(--ncg-accent) !important; }
+
+/* the in-card danger button is the same deliberate red as the hero call button,
+   not a pastel: white text and a white focus ring both clear the floor on it */
+.ncg-ui .ncg-btn--danger { background: #C62828 !important; color: #FFFFFF !important; border-color: #C62828 !important; }
+.ncg-ui .ncg-btn--danger:hover { background: #A81F1F !important; }
+
+/* Default (primary) button: a solid blue with white text, 5.7:1. The accent
+   cyan is a highlight colour, not a fill for white text (that was 1.52:1). */
+.ncg-ui .ncg-btn:not([class*="--"]) { background: #0A63C9 !important; color: #FFFFFF !important; border-color: #0A63C9 !important; }
+.ncg-ui .ncg-btn:not([class*="--"]):hover { background: #08539F !important; }
+
+/* ---------- Restrained motion ----------
+   Off entirely when the OS asks for less motion. The JS that adds .reveal
+   only runs when that preference allows it, so a visitor with reduced motion
+   set, or with JS off, sees the whole page at once and nothing is ever left
+   hidden behind an animation that did not run. */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal { opacity: 0; transform: translateY(10px); }
+  .reveal.is-in {
+    opacity: 1;
+    transform: none;
+    transition: opacity 420ms var(--ncg-ease), transform 420ms var(--ncg-ease);
+  }
+}
+
+/* Card glow on hover and on keyboard focus. A state change, not motion, so it
+   stays on when motion is reduced; only its transition is switched off there
+   by the reduced-motion block in tokens.css. */
+.ncg-card {
+  transition: border-color var(--ncg-dur-base) var(--ncg-ease),
+              box-shadow var(--ncg-dur-base) var(--ncg-ease);
+}
+.ncg-card:hover, .ncg-card:focus-within {
+  border-color: var(--ncg-accent);
+  box-shadow: 0 0 0 1px var(--ncg-accent), 0 10px 26px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Back to top ----------
+   Added by site.js, so with JS off there is no button and nothing is lost:
+   the skip link is still the first thing on the page. */
+.ncg-top {
+  position: fixed;
+  /* Right-hand edge, stacked above the assistant button, so it never sits over
+     the start of a reading line. The urgent "money already gone" card is the
+     one place a covered line could cost somebody something. */
+  right: 16px;
+  bottom: calc(env(safe-area-inset-bottom, 0px) + 146px);
+  z-index: 55;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--ncg-border);
+  background: var(--ncg-surface-strong);
+  color: var(--ncg-text-on-dark);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.4);
+  cursor: pointer;
+}
+.ncg-top[hidden] { display: none; }
+.ncg-top:hover { border-color: var(--ncg-accent); }
+.ncg-top svg { width: 20px; height: 20px; }
+@media (min-width: 900px) { .ncg-top { right: 20px; bottom: 90px; } }
