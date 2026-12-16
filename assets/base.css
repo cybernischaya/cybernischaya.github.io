@@ -52,7 +52,7 @@ hr {
   font-size: var(--ncg-fs-100);
   letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: var(--ncg-accent);
+  color: var(--ncg-accent-ink);
   margin: 0 0 var(--ncg-space-2);
 }
 

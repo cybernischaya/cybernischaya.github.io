@@ -167,7 +167,7 @@
   font-family: var(--ncg-font-mono);
   font-size: var(--ncg-fs-200);
   letter-spacing: 0.06em;
-  color: var(--ncg-accent);
+  color: var(--ncg-accent-ink);
   margin: 0 0 var(--ncg-space-4);
 }
 .hero__lead { font-size: var(--ncg-fs-500); color: var(--ncg-ink-700); max-width: 54ch; }

@@ -83,7 +83,7 @@ def head(title_hi, title_en, desc, path, active, extra_head=""):
 %(extra_head)s</head>
 <body class="ncg-ui" id="top">
 
-<a class="ncg-skip" href="#main">मुख्य सामग्री पर जाएँ / Skip to content</a>
+<a class="ncg-skip" href="#main"><span class="hi">मुख्य सामग्री पर जाएँ</span><span class="en">Skip to content</span></a>
 
 <header class="site-header">
   <div class="ncg-container site-header__inner">
@@ -101,11 +101,11 @@ def head(title_hi, title_en, desc, path, active, extra_head=""):
       <span><span class="hi">मेन्यू</span><span class="en">Menu</span></span>
     </button>
 
-    <nav class="site-nav" id="site-nav" aria-label="Main">
+    <nav class="site-nav" id="site-nav" aria-label="मुख्य मेन्यू / Main menu">
       <ul class="site-nav__list">
 %(nav)s
       </ul>
-      <div class="lang" role="group" aria-label="Language / भाषा">
+      <div class="lang" role="group" aria-label="भाषा / Language">
         <button class="lang__btn" type="button" data-lang="hi" aria-pressed="true" lang="hi">हिंदी</button>
         <button class="lang__btn" type="button" data-lang="en" aria-pressed="false" lang="en">English</button>
       </div>
@@ -126,7 +126,7 @@ def breadcrumb(trail):
             parts.append('<li><a href="%s">%s</a></li>' % (href, label))
         else:
             parts.append('<li aria-current="page">%s</li>' % label)
-    return ('<nav class="crumbs" aria-label="Breadcrumb"><div class="ncg-container">'
+    return ('<nav class="crumbs" aria-label="ब्रेडक्रंब / Breadcrumb"><div class="ncg-container">'
             '<ol>%s</ol></div></nav>' % "".join(parts))
 
 
@@ -157,7 +157,11 @@ _FOOTER = """
           <li><a href="/about/"><span class="hi">NCG के बारे में</span><span class="en">About NCG</span></a></li>
           <li><a href="/scams/"><span class="hi">साइबर ठगी के प्रकार</span><span class="en">Scam types</span></a></li>
           <li><a href="/if-scammed/"><span class="hi">ठगी हो गई तो</span><span class="en">If you are scammed</span></a></li>
+          <li><a href="/quiz/"><span class="hi">क्विज़</span><span class="en">Quiz</span></a></li>
+          <li><a href="/practice/"><span class="hi">अभ्यास</span><span class="en">Practice</span></a></li>
+          <li><a href="/checklist/"><span class="hi">चेकलिस्ट</span><span class="en">Checklist</span></a></li>
           <li><a href="/#contact"><span class="hi">संपर्क</span><span class="en">Contact</span></a></li>
+          <li><a href="/privacy/"><span class="hi">निजता और अस्वीकरण</span><span class="en">Privacy and disclaimer</span></a></li>
         </ul>
       </div>
       <div>
@@ -177,7 +181,7 @@ _FOOTER = """
   </div>
 </footer>
 
-<div class="callbar" aria-label="Quick help">
+<div class="callbar" aria-label="तुरंत मदद / Quick help">
   <a class="ncg-btn ncg-btn--danger" href="tel:1930"><span class="hi">1930</span><span class="en">1930</span></a>
   <a class="ncg-btn ncg-btn--secondary" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer"><span class="hi">शिकायत</span><span class="en">Complaint</span></a>
 </div>
@@ -316,10 +320,10 @@ def filters():
         '<button class="chip" type="button" data-filter="who" data-value="%s" aria-pressed="false">'
         '<span class="hi">%s</span><span class="en">%s</span></button>' % (v, hi, en)
         for v, hi, en in WHO)
-    return """    <form class="filters" id="scam-filters" role="search" aria-label="Scam pages">
+    return """    <form class="filters" id="scam-filters" role="search" aria-label="ठगी के पेज / Scam pages">
       <div class="filters__search">
         <label class="filters__label" for="scam-q"><span class="hi">पेज खोजें</span><span class="en">Search the pages</span></label>
-        <input class="filters__input" id="scam-q" type="search" name="q" autocomplete="off" placeholder="OTP, नौकरी, लोन, डिलीवरी …">
+        <input class="filters__input" id="scam-q" type="search" name="q" autocomplete="off" placeholder="OTP, loan, नौकरी, लोन …">
       </div>
       <fieldset class="filters__group">
         <legend><span class="hi">क्या माँगा जाता है</span><span class="en">What the scam asks for</span></legend>
@@ -680,7 +684,7 @@ def quiz_page():
         body.append('''      <li class="quiz__item" data-ans="%(ans)d">
         <p class="quiz__count">%(n)d / %(total)d</p>
         <h2 class="quiz__q"><span class="hi">%(q_hi)s</span><span class="en">%(q_en)s</span></h2>
-        <div class="quiz__opts" role="group" aria-label="Answer options">
+        <div class="quiz__opts" role="group" aria-label="जवाब के विकल्प / Answer options">
 %(opts)s
         </div>
         <p class="quiz__verdict quiz__verdict--ok" hidden><span class="hi">सही: यह सुरक्षित तरीका है।</span><span class="en">Correct: that is the safe way.</span></p>
@@ -749,7 +753,7 @@ def practice_page():
         <p class="train__meta"><span class="hi">%(kind_hi)s · %(from_hi)s</span><span class="en">%(kind_en)s · %(from_en)s</span></p>
         <p class="train__body"><span class="hi">%(body_hi)s</span><span class="en">%(body_en)s</span></p>
         <p class="train__ask"><span class="hi">इस संदेश में ख़तरे के कौन-कौन से संकेत हैं? जो दिखें उन्हें चुनें।</span><span class="en">Which warning signs are in this message? Pick the ones you can see.</span></p>
-        <div class="train__signs" role="group" aria-label="Warning signs">
+        <div class="train__signs" role="group" aria-label="ख़तरे के संकेत / Warning signs">
 %(signs)s
         </div>
         <div class="train__foot">
@@ -816,10 +820,77 @@ def checklist_page():
             + "\n".join(body) + footer(INTERACTIVE_JS))
 
 
+
+def privacy_page():
+    path = "/privacy/"
+    title_hi = "निजता और अस्वीकरण"
+    title_en = "Privacy and disclaimer"
+    desc = "यह साइट क्या सेव करती है, क्या नहीं; Parth से बात करने पर क्या होता है; और NCG क्या नहीं है।"
+    body = []
+    body.append(breadcrumb([("/", "होम", "Home"), (None, "निजता और अस्वीकरण", "Privacy and disclaimer")]))
+    body.append('<section class="section">\n  <div class="ncg-container">')
+    body.append('    <div class="section__head">\n      <p class="eyebrow">Privacy</p>')
+    body.append('      <h1><span class="hi">%s</span><span class="en">%s</span></h1>' % (title_hi, title_en))
+    body.append('      <p class="lead-lg"><span class="hi">यह पेज बताता है कि साइट क्या सेव करती है और क्या नहीं। इसे आख़िरी बार 16 दिसंबर 2026 को लिखा गया था।</span><span class="en">This page says what the site saves and what it does not. It was last written on 16 December 2026.</span></p>')
+    body.append("    </div>")
+    body.append('    <div class="stack">')
+
+    body.append('''      <section class="ncg-card">
+        <h2><span class="hi">साइट क्या सेव करती है</span><span class="en">What the site saves</span></h2>
+        <ul class="ticklist">
+          <li><span class="hi">कोई खाता नहीं बनता, कोई लॉगिन नहीं है।</span><span class="en">No account is created and there is no login.</span></li>
+          <li><span class="hi">कोई विज्ञापन, ट्रैकिंग या एनालिटिक्स नहीं है।</span><span class="en">No advertising, tracking or analytics.</span></li>
+          <li><span class="hi">कोई कुकी नहीं सेट होती।</span><span class="en">No cookies are set.</span></li>
+          <li><span class="hi">सिर्फ़ एक चीज़ ब्राउज़र में रखी जाती है: आपकी भाषा की पसंद (हिंदी या English), ताकि अगली बार वही भाषा खुले। इसे ब्राउज़र की सेटिंग से कभी भी मिटाया जा सकता है।</span><span class="en">Only one thing is kept in your browser: your language choice (Hindi or English), so the same one opens next time. It can be cleared from your browser settings at any time.</span></li>
+        </ul>
+      </section>''')
+
+    body.append('''      <section class="ncg-card">
+        <h2><span class="hi">Parth से बात करने पर</span><span class="en">When you talk to Parth</span></h2>
+        <p><span class="hi">Parth इस साइट का सहायक है, जो हर पेज के कोने में गोल बटन से खुलता है। आप जो लिखते हैं, वह जवाब पाने के लिए सहायक सेवा को भेजा जाता है। यह साइट का वह हिस्सा है जहाँ आपका लिखा हुआ ब्राउज़र से बाहर जाता है।</span><span class="en">Parth is this site's assistant and opens from the round button in the corner of every page. What you type is sent to the assistant service to get an answer. This is the one part of the site where something you write leaves your browser.</span></p>
+        <p><span class="hi">इस साइट के पेज उस बातचीत की कॉपी नहीं रखते। सहायक सेवा की अपनी नीति हो सकती है, इसलिए वहाँ OTP, PIN, पासवर्ड, कार्ड नंबर या कोई पहचान संख्या कभी न लिखें। ऐसी कोई बात किसी भी सहायक से न कहें।</span><span class="en">The pages of this site keep no copy of that conversation. The assistant service may have its own policy, so never type an OTP, PIN, password, card number or any ID number there. Do not tell any assistant that kind of thing.</span></p>
+        <p><span class="hi">Parth एक सहायक है, आधिकारिक हेल्पलाइन नहीं। पैसा कट गया हो तो पहले <a href="tel:1930">1930</a> पर कॉल करें और अपने बैंक को बताएँ।</span><span class="en">Parth is an assistant, not an official helpline. If money has been taken, call <a href="tel:1930">1930</a> first and tell your bank.</span></p>
+      </section>''')
+
+    body.append('''      <section class="ncg-card">
+        <h2><span class="hi">क्विज़, अभ्यास और चेकलिस्ट</span><span class="en">Quiz, practice and checklist</span></h2>
+        <p><span class="hi">क्विज़ के जवाब, अभ्यास के निशान और चेकलिस्ट के टिक सिर्फ़ आपके ब्राउज़र में उसी पल रहते हैं। वे कहीं भेजे नहीं जाते, सेव नहीं होते, और पेज बंद करने पर मिट जाते हैं। कहीं कोई नाम, ईमेल या फ़ोन नंबर नहीं माँगा जाता।</span><span class="en">Quiz answers, practice marks and checklist ticks live only in your browser at that moment. They are not sent anywhere, not saved, and they clear when you close the page. No name, email or phone number is asked for anywhere.</span></p>
+      </section>''')
+
+    body.append('''      <section class="ncg-card">
+        <h2><span class="hi">संपर्क: इस साइट पर मैसेज का डिब्बा नहीं है</span><span class="en">Contact: this site runs no message box</span></h2>
+        <p><span class="hi">NCG एक व्यक्ति चलाता है, कोई सपोर्ट डेस्क नहीं। साइट पर कोई फ़ॉर्म नहीं है, इसलिए यहाँ कुछ भी लिखकर नहीं भेजा जाता और जवाब का कोई वादा नहीं है।</span><span class="en">NCG is run by one person, not a support desk. There is no form on the site, so nothing is collected here and no reply is promised.</span></p>
+        <ul class="ticklist">
+          <li><span class="hi">सवाल पूछने के लिए Parth इस्तेमाल करें।</span><span class="en">Use Parth for questions.</span></li>
+          <li><span class="hi">किसी पेज में गलती दिखे तो <a href="https://github.com/cybernischaya/cybernischaya.github.io/issues" target="_blank" rel="noopener noreferrer">सार्वजनिक repository के issues</a> पर लिखें। वहाँ लिखी बात मालिक तक पहुँचती है।</span><span class="en">If a page has a mistake, write it on the <a href="https://github.com/cybernischaya/cybernischaya.github.io/issues" target="_blank" rel="noopener noreferrer">public repository's issues</a>. What is written there reaches the owner.</span></li>
+        </ul>
+      </section>''')
+
+    body.append('''      <section class="ncg-card">
+        <h2><span class="hi">बाहरी लिंक और दूसरी साइटें</span><span class="en">External links and other sites</span></h2>
+        <p><span class="hi">इस साइट से खुलने वाले सरकारी और दूसरे लिंक उनकी अपनी वेबसाइटों पर ले जाते हैं। वहाँ कौन-सी जानकारी ली जाती है, यह उनकी नीति पर है, NCG के हाथ में नहीं। पता (domain) खुद देखें।</span><span class="en">The government and other links here open their own websites. What those sites collect is up to their own policies, not NCG's. Check the domain yourself.</span></p>
+      </section>''')
+
+    body.append('''      <section class="ncg-card">
+        <h2><span class="hi">अस्वीकरण</span><span class="en">Disclaimer</span></h2>
+        <ul class="neverlist">
+          <li><span class="hi"><strong>NCG सरकारी संस्था नहीं है।</strong> यह किसी विभाग, पुलिस, बैंक, नियामक या आधिकारिक शिकायत पोर्टल से जुड़ा नहीं है और कोई शिकायत दर्ज नहीं करता।</span><span class="en"><strong>NCG is not a government body.</strong> It is not connected to any department, police unit, bank, regulator or official complaint portal, and it files no complaints.</span></li>
+          <li><span class="hi">यहाँ दी जानकारी सिर्फ़ जागरूकता के लिए है, कानूनी या पेशेवर सलाह नहीं।</span><span class="en">The information here is for awareness only and is not legal or professional advice.</span></li>
+          <li><span class="hi">शिकायत करने से पैसा वापस मिलने की गारंटी नहीं होती।</span><span class="en">Reporting does not guarantee that money comes back.</span></li>
+          <li><span class="hi">नंबर और नियम बदलते रहते हैं, इसलिए हर पेज पर आख़िरी जाँच की तारीख दी जाती है और शिकायत से पहले आधिकारिक साइट देखने को कहा जाता है।</span><span class="en">Numbers and rules change, so every page carries a last-checked date and asks you to confirm on the official site before you act.</span></li>
+        </ul>
+      </section>''')
+    body.append("    </div>")
+    body.append("  </div>\n</section>")
+    return (head(title_hi, title_en, desc, path, "/privacy/")
+            + "\n".join(body) + footer())
+
+
 def sitemap():
     urls = [("/", "2026-12-16"), ("/scams/", "2026-12-16"), ("/if-scammed/", "2026-12-16"),
             ("/about/", "2026-12-16"), ("/help/", "2026-12-16"), ("/quiz/", "2026-12-16"),
-            ("/practice/", "2026-12-16"), ("/checklist/", "2026-12-16")]
+            ("/practice/", "2026-12-16"), ("/checklist/", "2026-12-16"),
+            ("/privacy/", "2026-12-16")]
     for s in SCAMS:
         urls.append(("/scams/%s/" % s["slug"], "2026-12-16"))
     rows = "\n".join(
@@ -839,6 +910,7 @@ def main():
     write("quiz/index.html", quiz_page())
     write("practice/index.html", practice_page())
     write("checklist/index.html", checklist_page())
+    write("privacy/index.html", privacy_page())
     write("sitemap.xml", sitemap())
 
 
