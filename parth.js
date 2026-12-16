@@ -17,6 +17,35 @@
     return false;
   };
 
+  // Every word the widget itself shows, in both languages. The greeting is
+  // handled separately, because it is a chat message and not chrome.
+  var T = {
+    hi: {
+      fab: 'सारथी से बात करें - NCG साइबर सहायक',
+      fabName: 'सारथी', fabSub: 'NCG सहायक',
+      panel: 'सारथी - NCG साइबर सहायक',
+      ttl: 'सारथी', sub: 'NCG साइबर सहायक · AI',
+      close: 'बंद करें',
+      note: 'मैं AI सहायक हूँ, सरकारी अधिकारी नहीं। पैसा कट गया हो तो पहले <a href="tel:1930">1930</a> पर कॉल करें।',
+      ph: 'अपनी दिक्कत छोटे में लिखें...',
+      inputLabel: 'अपना सवाल लिखें',
+      send: 'भेजें',
+      err: 'जवाब नहीं आ पाया। इंटरनेट जाँच कर फिर लिखें। पैसा कट गया हो तो अभी 1930 पर कॉल करें।'
+    },
+    en: {
+      fab: 'Talk to Sarthi - NCG cyber assistant',
+      fabName: 'Sarthi', fabSub: 'NCG assistant',
+      panel: 'Sarthi - NCG cyber assistant',
+      ttl: 'Sarthi', sub: 'NCG cyber assistant · AI',
+      close: 'Close',
+      note: 'I am an AI assistant, not a government official. If money has gone, call <a href="tel:1930">1930</a> first.',
+      ph: 'Describe your problem briefly...',
+      inputLabel: 'Write your question',
+      send: 'Send',
+      err: 'No reply came. Check your internet and try again. If money has gone, call 1930 now.'
+    }
+  };
+
   var css = ''
     + '#prt-root{position:fixed;z-index:60;right:16px;bottom:22px;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans Devanagari",Arial,sans-serif}'
     + '@media(max-width:640px){#prt-root{bottom:calc(env(safe-area-inset-bottom,0px) + 78px);right:12px}}'
@@ -102,6 +131,27 @@
   var input = document.getElementById('prt-in');
   var send = document.getElementById('prt-send');
   var closeBtn = document.getElementById('prt-close');
+  var fabLabel = fab.querySelector('.lbl');
+  var ttlEl = panel.querySelector('.ttl');
+  var subEl = panel.querySelector('.sub');
+  var noteEl = document.getElementById('prt-note');
+
+  // Put the widget's own labels in the page's language. Called once on load and
+  // again whenever the site's language toggle is used.
+  function applyLang() {
+    var t = T[isEN() ? 'en' : 'hi'];
+    fab.setAttribute('aria-label', t.fab);
+    fabLabel.innerHTML = t.fabName + '<small>' + t.fabSub + '</small>';
+    panel.setAttribute('aria-label', t.panel);
+    ttlEl.textContent = t.ttl;
+    subEl.textContent = t.sub;
+    closeBtn.setAttribute('aria-label', t.close);
+    noteEl.innerHTML = t.note;
+    input.setAttribute('placeholder', t.ph);
+    input.setAttribute('aria-label', t.inputLabel);
+    send.setAttribute('aria-label', t.send);
+  }
+  applyLang();
 
   var history = [];
   var greetEl = null;
@@ -162,7 +212,10 @@
   document.addEventListener('click', function (e) {
     var t = e.target;
     while (t && t !== document) {
-      if (t.getAttribute && t.getAttribute('data-lang')) { setTimeout(ensureGreeting, 0); return; }
+      if (t.getAttribute && t.getAttribute('data-lang')) {
+        setTimeout(function () { ensureGreeting(); applyLang(); }, 0);
+        return;
+      }
       t = t.parentNode;
     }
   }, true);
@@ -223,7 +276,7 @@
       })
       .catch(function () {
         typing(false);
-        add('a', 'जवाब नहीं आ पाया। इंटरनेट जाँच कर फिर लिखें। पैसा कट गया हो तो अभी 1930 पर कॉल करें।', 'err');
+        add('a', T[isEN() ? 'en' : 'hi'].err, 'err');
       })
       .then(function () {
         busy = false;
