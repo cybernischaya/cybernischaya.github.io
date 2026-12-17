@@ -141,7 +141,7 @@ def head(title_hi, title_en, desc, path, active, extra_head="", jsonld=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>%(title_hi)s | Nischaya Cyber Guardians</title>
+<title>%(title_hi)s | Nischaya Cyber Guardians, बलिया</title>
 <meta name="description" content="%(desc)s">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="referrer" content="strict-origin-when-cross-origin">
