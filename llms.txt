@@ -7,6 +7,7 @@
 ## मुख्य पेज
 
 - [मुख्य पेज / Home](https://cybernischaya.github.io/): NCG क्या है, आम ठगियाँ (UPI/OTP, नकली नौकरी, लोन ऐप, डिजिटल अरेस्ट आदि), ठगी होने पर 1930 और cybercrime.gov.in पर शिकायत का क्रम, RBI के नियम, आधिकारिक हेल्पलाइन नंबर, और NCG से संपर्क फ़ॉर्म।
+- [1930 हेल्पलाइन / 1930 helpline](https://cybernischaya.github.io/1930/): 1930 क्या है, कब कॉल करें, क्या जानकारी तैयार रखें, कॉल के बाद क्या होता है, और अक्सर पूछे जाने वाले सवाल। / What 1930 is, when to call, what to keep ready, what happens after the call, and common questions.
 - [साइबर ठगी के प्रकार / Scam types](https://cybernischaya.github.io/scams/): बारह ठगियाँ, हर एक का अलग पेज, खोज और फ़िल्टर के साथ।
 - [आधिकारिक मदद / Official help](https://cybernischaya.github.io/help/): जाँचे हुए सरकारी नंबर और पोर्टल, हर एक के स्रोत और जाँच की तारीख के साथ।
 - [क्विज़ / Quiz](https://cybernischaya.github.io/quiz/): 12 सवाल, हर जवाब के साथ कारण; कोई नाम नहीं माँगा जाता और कुछ सेव नहीं होता।

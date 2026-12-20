@@ -1,4 +1,9 @@
 User-agent: *
 Allow: /
 
+# Internal and duplicate pages, kept out of search results.
+Disallow: /preset-1/
+Disallow: /csc-tools/
+Disallow: /design-tokens.html
+
 Sitemap: https://cybernischaya.github.io/sitemap.xml
