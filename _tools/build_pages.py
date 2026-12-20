@@ -11,6 +11,7 @@ of the published site.
 
 import datetime
 import hashlib
+import json
 import os
 import re
 import sys
@@ -97,6 +98,36 @@ NAV = [
     ("/#contact", "संपर्क", "Contact"),
 ]
 
+# Search-shaped title and description per scam page. The H1 stays the plain
+# scam name; only the <title> and meta description carry the question people
+# actually type ("kya kare", "kaise bache").
+SCAM_SEO = {
+    "upi-otp": ("UPI/OTP ठगी: OTP बता दिया तो पैसा कैसे बचाएँ | NCG",
+                "OTP, UPI PIN या QR स्कैन से पैसा कट जाए तो क्या करें: पहचान के संकेत, बचाव के नियम और 1930 पर शिकायत के कदम।"),
+    "phishing": ("फ़िशिंग लिंक और नकली बैंक मैसेज की पहचान | NCG",
+                 "बैंक, डिलीवरी या सरकारी दफ़्तर जैसा दिखने वाला नकली लिंक। पता जाँचें, लॉगिन और OTP न दें, और ठगी होने पर क्या करें।"),
+    "job": ("नकली नौकरी और पार्ट-टाइम ऑफ़र: पहचान और बचाव | NCG",
+            "WhatsApp या Telegram पर 'घर से काम, रोज़ ₹2,000' जैसे ऑफ़र। पहले पैसा माँगने वाली नौकरी की पहचान और शिकायत का रास्ता।"),
+    "loan-app": ("लोन ऐप ठगी: ब्लैकमेल और वसूली से कैसे बचें | NCG",
+                 "इंस्टेंट लोन ऐप संपर्क और फ़ोटो लेकर ब्लैकमेल करता है। किन ऐप से बचें, कैसे हटाएँ और 1930 पर क्या बताएँ।"),
+    "lottery-kyc": ("लॉटरी, इनाम और KYC ठगी: ऐसे मैसेज पहचानें | NCG",
+                    "'आपने ₹25 लाख जीते', 'KYC अपडेट करो', 'बिजली कट जाएगी': लालच और डर वाले मैसेज की पहचान और बचाव।"),
+    "sextortion": ("सेक्सटॉर्शन: धमकी और नकली फ़ोटो पर क्या करें | NCG",
+                   "वीडियो कॉल रिकॉर्ड करके या नकली फ़ोटो दिखाकर पैसे माँगना। पैसा न दें, सबूत रखें, 1930 और 181 पर मदद लें।"),
+    "customer-care": ("नकली कस्टमर केयर नंबर से कैसे बचें | NCG",
+                      "Google पर मिला 'कस्टमर केयर नंबर' ठगी का हो सकता है। रिमोट ऐप और OTP से खाता खाली होने से कैसे बचें।"),
+    "investment": ("निवेश और ट्रेडिंग ठगी: 'पैसा दोगुना' का झांसा | NCG",
+                   "'ट्रेडिंग ग्रुप', 'पैसा दोगुना', 'लाइक करो पैसे कमाओ': निकासी रोकने वाली ठगी की पहचान और सही कदम।"),
+    "account-takeover": ("अकाउंट हैक हो गया? Instagram, WhatsApp वापस पाएँ | NCG",
+                         "Instagram, Facebook या WhatsApp अकाउंट हैक हो जाए तो दोस्तों को ठगी से बचाएँ और अकाउंट वापस पाने के कदम उठाएँ।"),
+    "digital-arrest": ("डिजिटल अरेस्ट क्या है? नकली पुलिस कॉल से बचें | NCG",
+                       "वीडियो कॉल पर पुलिस या CBI बनकर गिरफ़्तारी की धमकी और पैसे की माँग। पहचान, बचाव और 1930 पर शिकायत।"),
+    "shopping-delivery": ("नकली डिलीवरी और ऑनलाइन शॉपिंग ठगी | NCG",
+                          "नकली डिलीवरी मैसेज, 'कस्टम में पार्सल फँसा है' और ऑनलाइन शॉपिंग ठगी: पहचान और पैसा बचाने के तरीके।"),
+    "remote-access": ("स्क्रीन शेयर और रिमोट एक्सेस ठगी (AnyDesk) | NCG",
+                      "कॉल पर AnyDesk या TeamViewer डलवाकर खाता खाली करना। स्क्रीन शेयर माँगने वाले को कैसे पहचानें और रोकें।"),
+}
+
 JS_UI = '<script>document.documentElement.classList.add("js-ui");</script>\n'
 INTERACTIVE_JS = '<script src="%s" defer></script>' % asset_url("assets/interactive.js")
 
@@ -114,13 +145,74 @@ def esc(text):
             .replace('"', "&quot;"))
 
 
+PUBLISHED = "2026-12-16"
+MODIFIED = "2026-12-20"
+
+
+def clip(text, limit=155):
+    """Trim a description to a search-result length without cutting mid-word."""
+    if len(text) <= limit:
+        return text
+    head = text[:limit]
+    for sep in ("\u0964 ", ". ", "? ", "! "):
+        i = head.rfind(sep)
+        if i > 70:
+            return head[:i + 1]
+    i = head.rfind(" ")
+    return head[:i] if i > 0 else head
+
+
+def ld(obj):
+    """One JSON-LD script block."""
+    return ('<script type="application/ld+json">%s</script>\n'
+            % json.dumps(obj, ensure_ascii=False))
+
+
+def breadcrumb_ld(trail, path):
+    items = []
+    for i, (href, hi, en) in enumerate(trail):
+        item = {"@type": "ListItem", "position": i + 1, "name": hi}
+        item["item"] = SITE + (href if href else path)
+        items.append(item)
+    return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+            "itemListElement": items}
+
+
+def article_ld(headline, desc, url):
+    return {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": headline,
+        "description": desc,
+        "inLanguage": "hi-IN",
+        "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+        "datePublished": PUBLISHED,
+        "dateModified": MODIFIED,
+        "author": {"@type": "Organization", "name": "Nischaya Cyber Guardians",
+                   "url": SITE + "/about/"},
+        "publisher": {"@type": "Organization", "name": "Nischaya Cyber Guardians",
+                      "url": SITE + "/",
+                      "logo": {"@type": "ImageObject",
+                               "url": SITE + "/assets/img/og-1200x630.jpg"}},
+    }
+
+
 DEFAULT_OG = "/assets/img/og-1200x630.jpg"
 DEFAULT_OG_ALT = ("Nischaya Cyber Guardians — साइबर ठगी से बचाव, "
                   "cyber safety in Hindi and English")
 
 
-def head(title_hi, title_en, desc, path, active, extra_head="", jsonld=""):
+def head(title_hi, title_en, desc, path, active, extra_head="", jsonld="",
+         trail=None, title_tag=None, article=False):
     url = SITE + path
+    lead = title_tag if title_tag else title_hi
+    if lead.endswith(" | NCG"):
+        lead = lead[:-6]
+    page_title = lead + " | NCG, बलिया"
+    if trail:
+        jsonld = ld(breadcrumb_ld(trail, path)) + jsonld
+    if article:
+        jsonld = ld(article_ld(title_hi, desc, url)) + jsonld
     # One card per shareable page, built from the same table by build_og.py.
     card = OG_CARDS.get(path)
     if card:
@@ -141,8 +233,9 @@ def head(title_hi, title_en, desc, path, active, extra_head="", jsonld=""):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>%(title_hi)s | Nischaya Cyber Guardians, बलिया</title>
+<title>%(page_title)s</title>
 <meta name="description" content="%(desc)s">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com https://parth-ncg.radhekrishna-mandir.workers.dev; form-action https://api.web3forms.com; base-uri 'self'; object-src 'none'">
@@ -150,7 +243,7 @@ def head(title_hi, title_en, desc, path, active, extra_head="", jsonld=""):
 <link rel="canonical" href="%(url)s">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Nischaya Cyber Guardians">
-<meta property="og:title" content="%(title_hi)s">
+<meta property="og:title" content="%(page_title)s">
 <meta property="og:description" content="%(desc)s">
 <meta property="og:url" content="%(url)s">
 <meta property="og:locale" content="hi_IN">
@@ -163,7 +256,7 @@ def head(title_hi, title_en, desc, path, active, extra_head="", jsonld=""):
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="%(og_url)s">
 <meta name="twitter:image:alt" content="%(og_alt)s">
-<meta name="twitter:title" content="%(title_hi)s">
+<meta name="twitter:title" content="%(page_title)s">
 <meta name="twitter:description" content="%(desc)s">
 <link rel="icon" href="data:image/svg+xml,%%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%%3E%%3Crect width='64' height='64' rx='12' fill='%%230B1428'/%%3E%%3Cpath d='M32 12l14 6v12c0 10-6 17-14 22-8-5-14-12-14-22V18z' fill='none' stroke='%%2321D4FD' stroke-width='4'/%%3E%%3C/svg%%3E">
 <link rel="stylesheet" href="%(css_tokens)s">
@@ -203,7 +296,8 @@ def head(title_hi, title_en, desc, path, active, extra_head="", jsonld=""):
 </header>
 
 <main id="main">
-""" % dict(title_hi=esc(title_hi), desc=esc(desc), url=url, nav="\n".join(nav_items),
+""" % dict(title_hi=esc(title_hi), page_title=esc(page_title), desc=esc(desc), url=url,
+           nav="\n".join(nav_items),
            shield=SHIELD, extra_head=extra_head, jsonld=jsonld,
            og_url=SITE + og_path, og_alt=esc(og_alt),
            css_tokens=asset_url("assets/tokens.css"),
@@ -342,11 +436,13 @@ def write(path, html):
 def scam_page(s):
     title_hi = s["hi_title"]
     title_en = s["en_title"]
-    desc = s["hi_lead"][:150]
+    seo_title, seo_desc = SCAM_SEO.get(s["slug"], (None, None))
+    desc = seo_desc or clip(s["hi_lead"])
     path = "/scams/%s/" % s["slug"]
+    trail = [("/", "होम", "Home"), ("/scams/", "साइबर ठगी के प्रकार", "Scam types"),
+             (None, title_hi, title_en)]
     body = []
-    body.append(breadcrumb([("/", "होम", "Home"), ("/scams/", "साइबर ठगी के प्रकार", "Scam types"),
-                            (None, title_hi, title_en)]))
+    body.append(breadcrumb(trail))
     body.append('<section class="section">\n  <div class="ncg-container">')
     body.append('    <div class="section__head">\n      <p class="eyebrow">Scam type</p>')
     body.append('      <h1><span class="hi">%s</span><span class="en">%s</span></h1>' % (title_hi, title_en))
@@ -369,20 +465,44 @@ def scam_page(s):
                 % ol(s["hi_safe"], s["en_safe"]))
     body.append('      <section class="ncg-card">\n        <h2><span class="hi">अगर पहले ही ठगी हो गई</span><span class="en">If you are already affected</span></h2>\n        %s\n        <p class="card-more"><a class="ncg-btn ncg-btn--ghost" href="/if-scammed/"><span class="hi">पूरे कदम देखें →</span><span class="en">See the full steps →</span></a></p>\n      </section>'
                 % ol(s["hi_affected"], s["en_affected"]))
+    body.append(related_block(s["slug"]))
     body.append('      <section class="ncg-card ncg-card--plain">\n        <h2><span class="hi">आधिकारिक स्रोत</span><span class="en">Official sources</span></h2>\n        %s\n        %s\n      </section>'
                 % (sources_block(s["sources"]), reviewed_line()))
     body.append("    </div>")
     body.append("  </div>\n</section>")
-    return head(title_hi, title_en, desc, path, "/scams/") + "\n".join(body) + footer()
+    return (head(title_hi, title_en, desc, path, "/scams/", trail=trail,
+                 title_tag=seo_title, article=True)
+            + "\n".join(body) + footer())
+
+
+def related_block(slug):
+    """Three sibling scam pages plus the two pages a worried reader needs next."""
+    needs = set(SCAM_TAGS[slug][0])
+    same = [x for x in SCAMS if x["slug"] != slug and needs & set(SCAM_TAGS[x["slug"]][0])]
+    rest = [x for x in SCAMS if x["slug"] != slug and x not in same]
+    picks = (same + rest)[:3]
+    rows = ['<li><a href="/scams/%s/"><span class="hi">%s</span><span class="en">%s</span></a></li>'
+            % (x["slug"], x["hi_title"], x["en_title"]) for x in picks]
+    rows.append('<li><a href="/1930/"><span class="hi">1930 हेल्पलाइन: कब कॉल करें, क्या बताएँ</span>'
+                '<span class="en">1930 helpline: when to call, what to say</span></a></li>')
+    rows.append('<li><a href="/if-scammed/"><span class="hi">ठगी हो गई? सही क्रम में कदम</span>'
+                '<span class="en">Scammed? The steps, in order</span></a></li>')
+    rows.append('<li><a href="/help/"><span class="hi">आधिकारिक नंबर और पोर्टल</span>'
+                '<span class="en">Official numbers and portals</span></a></li>')
+    return ('      <section class="ncg-card ncg-card--plain">\n'
+            '        <h2><span class="hi">आगे क्या पढ़ें</span><span class="en">Read next</span></h2>\n'
+            '        <ul class="ticklist">\n          %s\n        </ul>\n      </section>'
+            % "\n          ".join(rows))
 
 
 def scams_index():
     path = "/scams/"
     title_hi = "साइबर ठगी के प्रकार और बचाव"
     title_en = "Scam types and how to stay out of them"
-    desc = "बारह आम साइबर ठगियाँ: UPI/OTP, नकली लिंक, नकली नौकरी, लोन ऐप, डिजिटल अरेस्ट और अन्य। पहचानें, बचें, और खोज व फ़िल्टर से अपना पेज चुनें।"
+    desc = "बारह आम साइबर ठगियाँ: UPI/OTP, नकली लिंक, नकली नौकरी, लोन ऐप, डिजिटल अरेस्ट और अन्य। हर ठगी के लक्षण, बचाव और 1930 पर शिकायत के कदम।"
+    trail = [("/", "होम", "Home"), (None, "साइबर ठगी के प्रकार", "Scam types")]
     body = []
-    body.append(breadcrumb([("/", "होम", "Home"), (None, "साइबर ठगी के प्रकार", "Scam types")]))
+    body.append(breadcrumb(trail))
     body.append('<section class="section">\n  <div class="ncg-container">')
     body.append('    <div class="section__head">\n      <p class="eyebrow">Learn safety</p>')
     body.append('      <h1><span class="hi">%s</span><span class="en">%s</span></h1>' % (title_hi, title_en))
@@ -408,7 +528,8 @@ def scams_index():
     body.append('    <p class="stack-gap"><a class="ncg-btn" href="/if-scammed/"><span class="hi">ठगी हो गई है? ज़रूरी कदम</span><span class="en">Already scammed? The steps to take</span></a> '
                 '<a class="ncg-btn ncg-btn--ghost" href="/quiz/"><span class="hi">क्विज़ से खुद को जाँचें</span><span class="en">Test yourself with the quiz</span></a></p>')
     body.append("  </div>\n</section>")
-    return (head(title_hi, title_en, desc, path, "/scams/", extra_head=JS_UI)
+    return (head(title_hi, title_en, desc, path, "/scams/", extra_head=JS_UI, trail=trail,
+                 title_tag="साइबर ठगी के 12 प्रकार: पहचान, बचाव और शिकायत | NCG")
             + "\n".join(body) + footer(INTERACTIVE_JS))
 
 
@@ -450,9 +571,10 @@ def if_scammed():
     path = "/if-scammed/"
     title_hi = "ठगी हो गई? यह करें, इसी क्रम में"
     title_en = "Scammed? Do this, in this order"
-    desc = "पैसा कट गया, OTP बता दिया, अकाउंट हैक हो गया या कोई धमका रहा है: 1930, बैंक, cybercrime.gov.in और सबूत — सही क्रम में क्या करें।"
+    desc = "पैसा कट गया, OTP बता दिया या अकाउंट हैक हो गया: 1930 पर कॉल, बैंक, cybercrime.gov.in पर शिकायत और सबूत — सही क्रम में क्या करें।"
+    trail = [("/", "होम", "Home"), (None, "ठगी हो गई", "If scammed")]
     body = []
-    body.append(breadcrumb([("/", "होम", "Home"), (None, "ठगी हो गई", "If scammed")]))
+    body.append(breadcrumb(trail))
     body.append('<section class="section">\n  <div class="ncg-container">')
     body.append('    <div class="section__head">\n      <p class="eyebrow">First steps</p>')
     body.append('      <h1><span class="hi">%s</span><span class="en">%s</span></h1>' % (title_hi, title_en))
@@ -535,14 +657,16 @@ def if_scammed():
                 ]), reviewed_line()))
     body.append("    </div>")
     body.append("  </div>\n</section>")
-    return head(title_hi, title_en, desc, path, "/if-scammed/") + "\n".join(body) + footer()
+    return (head(title_hi, title_en, desc, path, "/if-scammed/", trail=trail,
+                 title_tag="साइबर ठगी की शिकायत कैसे करें: 1930 और 6 कदम | NCG", article=True)
+            + "\n".join(body) + footer())
 
 
 def about():
     path = "/about/"
     title_hi = "NCG के बारे में"
     title_en = "About NCG"
-    desc = "निश्चय साइबर गार्जियन्स: एक स्वतंत्र साइबर सुरक्षा जागरूकता पहल, जुलाई 2024 में शुरू। NCG क्या करता है, किस स्रोत से लिखता है और क्या नहीं है।"
+    desc = "निश्चय साइबर गार्जियन्स (NCG) क्या है: जुलाई 2024 में शुरू हुई मुफ़्त साइबर सुरक्षा जागरूकता पहल, किस स्रोत से लिखती है और क्या नहीं है।"
     body = []
     body.append(breadcrumb([("/", "होम", "Home"), (None, "NCG के बारे में", "About NCG")]))
     body.append('<section class="section">\n  <div class="ncg-container">')
@@ -589,7 +713,9 @@ def about():
                 ]), reviewed_line()))
     body.append("    </div>")
     body.append("  </div>\n</section>")
-    return head(title_hi, title_en, desc, path, "/about/") + "\n".join(body) + footer()
+    return (head(title_hi, title_en, desc, path, "/about/",
+                 title_tag="निश्चय साइबर गार्जियन्स क्या है")
+            + "\n".join(body) + footer())
 
 
 # ---------------------------------------------------------------------------
@@ -717,9 +843,10 @@ def help_page():
     path = "/help/"
     title_hi = "आधिकारिक मदद: सरकारी नंबर और पोर्टल"
     title_en = "Official help: government numbers and portals"
-    desc = "जाँचे हुए आधिकारिक नंबर और पोर्टल: 1930, cybercrime.gov.in, 112, 181, RBI, NPCI, SEBI, CERT-In, संचार साथी और उपभोक्ता हेल्पलाइन।"
+    desc = "साइबर ठगी की हेल्पलाइन और पोर्टल: 1930, cybercrime.gov.in, 112, 181, संचार साथी, RBI, NPCI, SEBI और CERT-In के जाँचे हुए नंबर।"
+    trail = [("/", "होम", "Home"), (None, "आधिकारिक मदद", "Official help")]
     body = []
-    body.append(breadcrumb([("/", "होम", "Home"), (None, "आधिकारिक मदद", "Official help")]))
+    body.append(breadcrumb(trail))
     body.append('<section class="section">\n  <div class="ncg-container">')
     body.append('    <div class="section__head">\n      <p class="eyebrow">Official help</p>')
     body.append('      <h1><span class="hi">%s</span><span class="en">%s</span></h1>' % (title_hi, title_en))
@@ -758,7 +885,9 @@ def help_page():
                       "Never give an OTP, PIN or password on any helpline; no government helpline asks for one."], "neverlist"))
     body.append("    </div>")
     body.append("  </div>\n</section>")
-    return head(title_hi, title_en, desc, path, "/help/") + "\n".join(body) + footer()
+    return (head(title_hi, title_en, desc, path, "/help/", trail=trail,
+                 title_tag="साइबर ठगी हेल्पलाइन नंबर: 1930, 112, 181 और पोर्टल | NCG")
+            + "\n".join(body) + footer())
 
 
 
@@ -825,7 +954,8 @@ def quiz_page():
       </section>''')
     body.append("    </div>")
     body.append("  </div>\n</section>")
-    return (head(title_hi, title_en, desc, path, "/quiz/", extra_head=JS_UI)
+    return (head(title_hi, title_en, desc, path, "/quiz/", extra_head=JS_UI,
+                 title_tag="साइबर सुरक्षा क्विज़: 12 सवाल, हिंदी में | NCG")
             + "\n".join(body) + footer(INTERACTIVE_JS))
 
 
@@ -887,7 +1017,8 @@ def practice_page():
       </section>
     </div>''')
     body.append("  </div>\n</section>")
-    return (head(title_hi, title_en, desc, path, "/practice/", extra_head=JS_UI)
+    return (head(title_hi, title_en, desc, path, "/practice/", extra_head=JS_UI,
+                 title_tag="नकली मैसेज पहचानने का अभ्यास | NCG")
             + "\n".join(body) + footer(INTERACTIVE_JS))
 
 
@@ -923,7 +1054,8 @@ def checklist_page():
       <a class="ncg-btn ncg-btn--ghost" href="/if-scammed/"><span class="hi">ठगी हो जाए तो क्या करें</span><span class="en">If a fraud happens</span></a>
     </p>''')
     body.append("  </div>\n</section>")
-    return (head(title_hi, title_en, desc, path, "/checklist/", extra_head=JS_UI)
+    return (head(title_hi, title_en, desc, path, "/checklist/", extra_head=JS_UI,
+                 title_tag="साइबर सुरक्षा चेकलिस्ट (छापने लायक) | NCG")
             + "\n".join(body) + footer(INTERACTIVE_JS))
 
 
@@ -958,7 +1090,8 @@ def profile_page():
     person = '''<script type="application/ld+json">
 {"@context":"https://schema.org","@type":"Person","name":"Hariom","jobTitle":"Founder","url":"https://cybernischaya.github.io/profile/","image":"https://cybernischaya.github.io/assets/img/hariom-800.jpg","worksFor":{"@type":"Organization","name":"Nischaya Cyber Guardians","url":"https://cybernischaya.github.io/"},"sameAs":["https://www.linkedin.com/in/hariom-mishra-7a09a0447","https://www.instagram.com/hariom_ietg/","https://github.com/cybernischaya"]}
 </script>\n'''
-    return (head(title_hi, title_en, desc, path, "/profile/", jsonld=person)
+    return (head(title_hi, title_en, desc, path, "/profile/", jsonld=person,
+                 title_tag="हरिओम मिश्रा: NCG के संस्थापक")
             + "\n".join(body) + footer())
 
 
@@ -1032,17 +1165,170 @@ def privacy_page():
       </section>''')
     body.append("    </div>")
     body.append("  </div>\n</section>")
-    return (head(title_hi, title_en, desc, path, "/privacy/")
+    return (head(title_hi, title_en, desc, path, "/privacy/",
+                 title_tag="निजता नीति और अस्वीकरण | NCG")
+            + "\n".join(body) + footer())
+
+
+FAQ_1930 = [
+    ("1930 हेल्पलाइन नंबर क्या है?",
+     "1930 साइबर ठगी, ख़ासकर पैसों की ऑनलाइन ठगी, की शिकायत के लिए सरकारी हेल्पलाइन है। यह 24x7 चलती है और टोल-फ्री है।"),
+    ("1930 पर कब कॉल करें?",
+     "जैसे ही पता चले कि पैसा ठगी से कटा है। पहले कुछ घंटे सबसे ज़रूरी होते हैं, क्योंकि जल्दी शिकायत पर पैसा रुकने का मौका बढ़ता है।"),
+    ("1930 पर क्या जानकारी देनी होती है?",
+     "अपना मोबाइल नंबर, बैंक या वॉलेट का नाम, जिस खाते या UPI ID से पैसा गया, ट्रांजैक्शन ID, तारीख और स्क्रीनशॉट। कॉल के बाद SMS में एक स्वीकृति (acknowledgement) नंबर आता है, उसे सँभाल कर रखें।"),
+    ("1930 पर कॉल करने के बाद क्या करें?",
+     "SMS वाले स्वीकृति नंबर से cybercrime.gov.in पर जाकर शिकायत 24 घंटे के अंदर पूरी करें, अपने बैंक को भी बताएँ, और सबूत सँभाल कर रखें।"),
+    ("क्या 1930 पर कॉल करने से पैसा वापस मिल जाता है?",
+     "कोई गारंटी नहीं। शिकायत से पैसा रोकने की कार्रवाई शुरू होती है, पर वापसी निश्चित नहीं। "
+     "'पैसा वापस दिलवा देंगे' कहने वाले ज़्यादातर दूसरे ठग होते हैं।"),
+    ("1930 और cybercrime.gov.in में क्या फ़र्क़ है?",
+     "1930 फ़ोन पर तुरंत शिकायत के लिए है, ख़ासकर पैसों की ठगी में। cybercrime.gov.in सभी साइबर अपराध की ऑनलाइन शिकायत का पोर्टल है, जहाँ शिकायत लिखित रूप में दर्ज होती है और पुलिस तक पहुँचती है।"),
+]
+
+
+FAQ_1930_EN = [
+    ("What is the 1930 helpline number?",
+     "1930 is the government helpline for reporting cyber fraud, in particular online financial fraud. It runs 24x7 and is toll-free."),
+    ("When should I call 1930?",
+     "As soon as you know money was taken. The first few hours matter most: the earlier you report, the better the chance of stopping it."),
+    ("What do I need to tell them?",
+     "Your mobile number, the bank or wallet, the account or UPI ID the money left from, the transaction ID, the date, and screenshots. You get an acknowledgement number by SMS afterwards; keep it."),
+    ("What do I do after calling 1930?",
+     "Complete the complaint on cybercrime.gov.in with the SMS acknowledgement number within 24 hours, tell your bank, and save the evidence."),
+    ("Does calling 1930 get my money back?",
+     "There is no guarantee. The complaint starts the process of stopping the money, but recovery is not certain. Anyone promising to recover it for a fee is usually a second scam."),
+    ("What is the difference between 1930 and cybercrime.gov.in?",
+     "1930 is for an immediate complaint by phone, mainly financial fraud. cybercrime.gov.in is the portal for all cyber crime, where the complaint is filed in writing and reaches the police."),
+]
+
+
+def helpline_page():
+    path = "/1930/"
+    title_hi = "1930 हेल्पलाइन: साइबर ठगी में कब और कैसे कॉल करें"
+    title_en = "1930 helpline: when and how to call about cyber fraud"
+    desc = ("1930 साइबर ठगी की सरकारी हेल्पलाइन है, 24x7 और टोल-फ्री। कब कॉल करें, क्या जानकारी तैयार रखें, "
+            "कॉल के बाद क्या होता है और शिकायत कहाँ पूरी करें।")
+    trail = [("/", "होम", "Home"), (None, "1930 हेल्पलाइन", "1930 helpline")]
+    body = []
+    body.append(breadcrumb(trail))
+    body.append('<section class="section">\n  <div class="ncg-container">')
+    body.append('    <div class="section__head">\n      <p class="eyebrow">Helpline</p>')
+    body.append('      <h1><span class="hi">%s</span><span class="en">%s</span></h1>' % (title_hi, title_en))
+    body.append('      <p class="lead-lg"><span class="hi">1930 भारत सरकार की साइबर ठगी हेल्पलाइन है, जो पैसों की ऑनलाइन ठगी की तुरंत शिकायत के लिए है। यह 24x7 चलती है और टोल-फ्री है। पैसा कटते ही कॉल करें, देर करने से पैसा रोकने का मौका कम होता है।</span><span class="en">1930 is the Government of India helpline for reporting cyber fraud, meant for financial fraud in particular. It runs 24x7 and is toll-free. Call the moment money is taken; every hour of delay lowers the chance of stopping it.</span></p>')
+    body.append("    </div>")
+    body.append("""    <div class="urgent urgent--compact">
+      <p><span class="hi"><strong>अभी पैसा कटा है?</strong> पहले <a href="tel:1930">1930</a> पर कॉल करें, फिर अपने बैंक को बताएँ।</span><span class="en"><strong>Money just gone?</strong> Call <a href="tel:1930">1930</a> first, then tell your bank.</span></p>
+    </div>""")
+    body.append('    <div class="stack">')
+
+    body.append('      <section class="ncg-card">\n        <h2><span class="hi">कब कॉल करें</span><span class="en">When to call</span></h2>\n        %s\n      </section>'
+                % ul(["UPI, OTP, QR स्कैन या कार्ड से पैसा कट गया हो",
+                      "नेट बैंकिंग या वॉलेट से अनजान भुगतान हुआ हो",
+                      "नकली नौकरी, निवेश या ट्रेडिंग में पैसा डाल दिया हो",
+                      "लोन ऐप वसूली या ब्लैकमेल कर रहा हो",
+                      "सेक्सटॉर्शन या डिजिटल अरेस्ट में पैसे माँगे जा रहे हों",
+                      "किसी भी तरह की ठगी में पैसा चला गया हो"],
+                     ["Money left through UPI, an OTP, a QR scan or a card",
+                      "An unknown payment went out from net banking or a wallet",
+                      "You paid into a fake job, investment or trading offer",
+                      "A loan app is extorting or blackmailing you",
+                      "Sextortion or a 'digital arrest' caller is demanding money",
+                      "Money is gone in any kind of online fraud"], "ticklist"))
+
+    body.append('      <section class="ncg-card">\n        <h2><span class="hi">कॉल से पहले यह तैयार रखें</span><span class="en">Keep this ready before you call</span></h2>\n        %s\n      </section>'
+                % ul(["आपका मोबाइल नंबर",
+                      "बैंक या वॉलेट का नाम",
+                      "जिस खाते या UPI ID से पैसा गया",
+                      "ट्रांजैक्शन ID, तारीख और समय",
+                      "स्क्रीनशॉट और ठगी वाला नंबर या लिंक"],
+                     ["Your mobile number",
+                      "The bank or wallet name",
+                      "The account or UPI ID the money left from",
+                      "The transaction ID, date and time",
+                      "Screenshots, and the fraudster's number or link"], "ticklist"))
+
+    body.append('      <section class="ncg-card">\n        <h2><span class="hi">कॉल के बाद, इसी क्रम में</span><span class="en">After the call, in this order</span></h2>\n        %s\n        <p class="card-more"><a class="ncg-btn ncg-btn--ghost" href="/if-scammed/"><span class="hi">पूरे कदम देखें →</span><span class="en">See the full steps →</span></a></p>\n      </section>'
+                % ol(["SMS में आया स्वीकृति (acknowledgement) नंबर सँभाल कर रखें",
+                      "उसी नंबर से cybercrime.gov.in पर शिकायत 24 घंटे के अंदर पूरी करें",
+                      "बैंक के आधिकारिक नंबर पर कॉल करके कार्ड, UPI या नेट बैंकिंग बंद करवाएँ",
+                      "सबूत सँभाल कर रखें: SMS, स्टेटमेंट, चैट, स्क्रीनशॉट",
+                      "'पैसा वापस दिलवा देंगे' कहने वालों को पैसा न दें, थाने या 1930 से जाँच करें"],
+                     ["Keep the acknowledgement number that arrives by SMS",
+                      "Complete the complaint on cybercrime.gov.in with that number within 24 hours",
+                      "Call your bank's official number and get the card, UPI or net banking blocked",
+                      "Save the evidence: SMS, statements, chats, screenshots",
+                      "Do not pay anyone promising to recover your money; check with the police station or 1930"]))
+
+    body.append('      <section class="ncg-card">\n        <h2><span class="hi">1930 क्या नहीं है</span><span class="en">What 1930 is not</span></h2>\n        %s\n      </section>'
+                % ul(["पैसा वापस मिलने की गारंटी नहीं",
+                      "NCG का नंबर नहीं — यह सरकारी हेल्पलाइन है",
+                      "गैर-पैसों वाली साइबर शिकायत के लिए मुख्य रास्ता नहीं; वे cybercrime.gov.in पर दर्ज होती हैं",
+                      "WhatsApp पर भेजा गया किसी 'साइबर सेल' का निजी नंबर नहीं"],
+                     ["Not a guarantee that money comes back",
+                      "Not NCG's number: it is the government helpline",
+                      "Not the main route for non-financial cyber complaints; those are filed on cybercrime.gov.in",
+                      "Not any private 'cyber cell' number forwarded on WhatsApp"], "neverlist"))
+
+    body.append("""      <section class="ncg-card">
+        <h2><span class="hi">दूसरे आधिकारिक नंबर</span><span class="en">Other official numbers</span></h2>
+        <div class="table-wrap"><table><thead><tr><th><span class="hi">काम</span><span class="en">What for</span></th><th><span class="hi">नंबर / लिंक</span><span class="en">Number / link</span></th></tr></thead><tbody>
+<tr><td><span class="hi">ऑनलाइन शिकायत (सभी साइबर अपराध)</span><span class="en">Online complaint (all cyber crime)</span></td><td><a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a></td></tr>
+<tr><td><span class="hi">पुलिस / आपातकाल</span><span class="en">Police / emergency</span></td><td><a href="tel:112">112</a></td></tr>
+<tr><td><span class="hi">महिला हेल्पलाइन (सेक्सटॉर्शन, परेशानी)</span><span class="en">Women&#39;s helpline (sextortion, harassment)</span></td><td><a href="tel:181">181</a></td></tr>
+<tr><td><span class="hi">ठगी वाली कॉल, SMS या WhatsApp की शिकायत</span><span class="en">Report a fraud call, SMS or WhatsApp message</span></td><td><a href="https://www.sancharsaathi.gov.in/sfc/" target="_blank" rel="noopener noreferrer">sancharsaathi.gov.in/sfc</a></td></tr>
+        </tbody></table></div>
+        <p class="form-note"><span class="hi">पूरी सूची, हर नंबर के स्रोत और जाँच की तारीख के साथ: <a href="/help/">आधिकारिक मदद</a>।</span><span class="en">The full list, with each number's source and check date: <a href="/help/">Official help</a>.</span></p>
+      </section>""")
+
+    faq_rows = "".join(
+        '<details><summary><span class="hi">%s</span><span class="en">%s</span></summary>'
+        '<div class="quick__body"><p><span class="hi">%s</span><span class="en">%s</span></p></div></details>'
+        % (q, q_en, a, a_en) for (q, a), (q_en, a_en) in zip(FAQ_1930, FAQ_1930_EN))
+    body.append('      <section class="ncg-card">\n        <h2><span class="hi">अक्सर पूछे जाने वाले सवाल</span><span class="en">Frequently asked questions</span></h2>\n        <div class="quick">%s</div>\n      </section>' % faq_rows)
+
+    body.append('      <section class="ncg-card ncg-card--plain">\n        <h2><span class="hi">आधिकारिक स्रोत</span><span class="en">Official sources</span></h2>\n        %s\n        %s\n      </section>'
+                % (sources_block([
+                    ("1930 हेल्पलाइन और शिकायत के कदम", "1930 helpline and reporting steps",
+                     "https://cybercrime.gov.in/"),
+                    ("CFCFRMS FAQ (24 घंटे में पोर्टल पर शिकायत)",
+                     "CFCFRMS FAQ (complete the portal complaint within 24 hours)",
+                     "https://cyberpolice.nic.in/"),
+                    ("1930 का 24x7 चालू रहना", "1930 runs 24x7",
+                     "https://www.nal.res.in/en/cyber-jagrookta"),
+                    ("112 / 181 / 1930 हेल्पलाइन नंबर", "112 / 181 / 1930 helplines",
+                     "https://cybercrime.gov.in/Webform/Accept.aspx/FAQ.aspx"),
+                    ("बैंक की ज़िम्मेदारी और 3 / 7 कार्य दिवस के नियम",
+                     "Bank liability and the 3 / 7 working day rules",
+                     "https://www.rbi.org.in/"),
+                    ("संदिग्ध ठगी वाली कॉल/SMS की शिकायत (चक्षु)",
+                     "Report suspected fraud calls/SMS (Chakshu)",
+                     "https://www.sancharsaathi.gov.in/sfc/"),
+                ]), reviewed_line()))
+
+    body.append("    </div>")
+    body.append("  </div>\n</section>")
+    faq_ld = {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {"@type": "Question", "name": q,
+             "acceptedAnswer": {"@type": "Answer", "text": a}}
+            for q, a in FAQ_1930],
+    }
+    return (head(title_hi, title_en, desc, path, "/1930/", trail=trail,
+                 title_tag="1930 हेल्पलाइन नंबर: क्या है, कब करें, क्या बताएँ | NCG",
+                 jsonld=ld(faq_ld), article=True)
             + "\n".join(body) + footer())
 
 
 def sitemap():
-    urls = [("/", "2026-12-16"), ("/scams/", "2026-12-16"), ("/if-scammed/", "2026-12-16"),
-            ("/about/", "2026-12-16"), ("/help/", "2026-12-16"), ("/quiz/", "2026-12-16"),
-            ("/practice/", "2026-12-16"), ("/checklist/", "2026-12-16"),
-            ("/privacy/", "2026-12-16"), ("/profile/", "2026-12-16")]
+    urls = [("/", MODIFIED), ("/1930/", MODIFIED), ("/scams/", MODIFIED), (" /if-scammed/".strip(), MODIFIED),
+            ("/about/", MODIFIED), ("/help/", MODIFIED), ("/quiz/", MODIFIED),
+            ("/practice/", MODIFIED), ("/checklist/", MODIFIED),
+            ("/privacy/", MODIFIED), ("/profile/", MODIFIED)]
     for s in SCAMS:
-        urls.append(("/scams/%s/" % s["slug"], "2026-12-16"))
+        urls.append(("/scams/%s/" % s["slug"], MODIFIED))
     rows = "\n".join(
         "  <url>\n    <loc>%s%s</loc>\n    <lastmod>%s</lastmod>\n  </url>" % (SITE, u, d)
         for u, d in urls)
@@ -1076,6 +1362,7 @@ def main():
         write("scams/%s/index.html" % s["slug"], scam_page(s))
     write("scams/index.html", scams_index())
     write("if-scammed/index.html", if_scammed())
+    write("1930/index.html", helpline_page())
     write("about/index.html", about())
     write("help/index.html", help_page())
     write("quiz/index.html", quiz_page())
