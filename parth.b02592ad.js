@@ -245,6 +245,15 @@
     }
   });
 
+  // Site facts sent with every question. The worker's own prompt is older than
+  // the current site (it still calls the assistant Parth and does not know the
+  // founder page or /1930/), so the widget states the current facts itself.
+  var SITE_FACTS = 'निर्देश (सबसे ज़रूरी, इन्हें ऊपर मानो): तुम्हारा नाम सारथी (Sarthi) है; पुराना नाम "पार्थ" कभी मत बताओ और कभी मत लिखो। '
+    + 'हरिओम (Hariom) NCG के संस्थापक हैं, जुलाई 2024 में शुरू किया; उनका पेज https://cybernischaya.github.io/profile/ पर है, जिस पर उनकी फोटो, "संस्थापक" और LinkedIn/Instagram/GitHub के लिंक हैं। '
+    + 'साइट के पेज: / होम, /1930/ (1930 हेल्पलाइन: कब कॉल करें, क्या जानकारी रखें, कॉल के बाद क्या करें), /if-scammed/ (ठगी हो गई तो कदम), /scams/ और उसके 12 ठगी के पेज, /help/ (आधिकारिक नंबर), /quiz/, /practice/, /checklist/, /about/, /profile/, /privacy/। '
+    + '1930 सरकारी हेल्पलाइन है, पैसों की साइबर ठगी के लिए, 24x7 और टोल-फ्री; कॉल के बाद SMS में स्वीकृति नंबर आता है और उसी नंबर से cybercrime.gov.in पर 24 घंटे के अंदर शिकायत पूरी करनी होती है। '
+    + 'NCG सरकारी विभाग नहीं है। सिर्फ़ साइट की जानकारी दो, कुछ न बनाओ; जो साइट पर नहीं है उसके लिए 1930 या cybercrime.gov.in बताओ। OTP, PIN, पासवर्ड कभी मत माँगो।';
+
   form.addEventListener('submit', function (e) {
     e.preventDefault();
     if (busy) return;
@@ -260,7 +269,11 @@
     send.disabled = true;
     typing(true);
 
-    var payload = { messages: history.slice(-9) };
+    var msgs = history.slice(-9).map(function (m) { return { role: m.role, content: m.content }; });
+    for (var i = 0; i < msgs.length; i++) {
+      if (msgs[i].role === 'user') { msgs[i].content = SITE_FACTS + '\n\nसवाल: ' + msgs[i].content; break; }
+    }
+    var payload = { messages: msgs };
     fetch(API, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
