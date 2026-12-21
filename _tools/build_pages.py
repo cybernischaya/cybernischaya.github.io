@@ -238,7 +238,7 @@ def head(title_hi, title_en, desc, path, active, extra_head="", jsonld="",
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com https://parth-ncg.radhekrishna-mandir.workers.dev; form-action https://api.web3forms.com; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com https://parth-ncg.radhekrishna-mandir.workers.dev https://cloudflareinsights.com; form-action https://api.web3forms.com; base-uri 'self'; object-src 'none'">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="%(url)s">
 <meta property="og:type" content="article">
@@ -386,6 +386,7 @@ _FOOTER = """
   <a class="ncg-btn ncg-btn--secondary" href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer"><span class="hi">शिकायत</span><span class="en">Complaint</span></a>
 </div>
 
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "68feb03530f74923aec0c97e09d2aa3e"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="%(js_site)s" defer></script>
 <script src="%(js_parth)s" defer></script>
 </body>
