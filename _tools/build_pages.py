@@ -91,6 +91,7 @@ def prune_assets():
 NAV = [
     ("/", "होम", "Home"),
     ("/scams/", "सुरक्षा सीखें", "Learn safety"),
+    ("/checker/", "लिंक जाँचें", "Link check"),
     ("/quiz/", "क्विज़", "Quiz"),
     ("/if-scammed/", "ठगी हो गई", "If scammed"),
     ("/help/", "आधिकारिक मदद", "Official help"),
@@ -203,7 +204,12 @@ DEFAULT_OG_ALT = ("Nischaya Cyber Guardians — साइबर ठगी से
 
 
 def head(title_hi, title_en, desc, path, active, extra_head="", jsonld="",
-         trail=None, title_tag=None, article=False):
+         trail=None, title_tag=None, article=False, extra_connect=()):
+    # extra_connect widens connect-src for one page only: the website checker
+    # asks the domain registries (RDAP) directly from the visitor's browser.
+    connect = ["'self'", "https://api.web3forms.com",
+               "https://parth-ncg.radhekrishna-mandir.workers.dev",
+               "https://cloudflareinsights.com"] + list(extra_connect)
     url = SITE + path
     lead = title_tag if title_tag else title_hi
     if lead.endswith(" | NCG"):
@@ -238,7 +244,7 @@ def head(title_hi, title_en, desc, path, active, extra_head="", jsonld="",
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.web3forms.com https://parth-ncg.radhekrishna-mandir.workers.dev https://cloudflareinsights.com; form-action https://api.web3forms.com; base-uri 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src %(connect_src)s; form-action https://api.web3forms.com; base-uri 'self'; object-src 'none'">
 <meta name="color-scheme" content="light">
 <link rel="canonical" href="%(url)s">
 <meta property="og:type" content="article">
@@ -304,7 +310,7 @@ def head(title_hi, title_en, desc, path, active, extra_head="", jsonld="",
            css_base=asset_url("assets/base.css"),
            css_components=asset_url("assets/components.css"),
            js_site=asset_url("assets/site.js"),
-           js_parth=asset_url("parth.js"))
+           js_parth=asset_url("parth.js"), connect_src=" ".join(connect))
 
 
 def breadcrumb(trail):
@@ -359,6 +365,7 @@ _FOOTER = """
           <li><a href="/quiz/"><span class="hi">क्विज़</span><span class="en">Quiz</span></a></li>
           <li><a href="/practice/"><span class="hi">अभ्यास</span><span class="en">Practice</span></a></li>
           <li><a href="/checklist/"><span class="hi">चेकलिस्ट</span><span class="en">Checklist</span></a></li>
+          <li><a href="/checker/"><span class="hi">लिंक जाँचें</span><span class="en">Check a link</span></a></li>
           <li><a href="/#contact"><span class="hi">संपर्क</span><span class="en">Contact</span></a></li>
           <li><a href="/privacy/"><span class="hi">निजता और अस्वीकरण</span><span class="en">Privacy and disclaimer</span></a></li>
           <li><a href="/profile/"><span class="hi">हरिओम (संस्थापक)</span><span class="en">Hariom (founder)</span></a></li>
@@ -525,6 +532,11 @@ def scams_index():
       <p><span class="hi">इस खोज और इन फ़िल्टर से कोई पेज नहीं मिला।</span><span class="en">No page matches this search and these filters.</span></p>
       <p><span class="hi">शब्द छोटा करके देखें, या सब फ़िल्टर हटा दें।</span><span class="en">Try a shorter word, or clear the filters.</span></p>
       <button class="ncg-btn" type="button" data-reset><span class="hi">सब हटाएँ</span><span class="en">Clear all</span></button>
+    </div>''')
+    body.append('''    <div class="ncg-card" style="margin-block:var(--ncg-space-6)">
+      <h2><span class="hi">कोई लिंक मिला और शक है?</span><span class="en">Got a link and not sure about it?</span></h2>
+      <p><span class="hi">वेबसाइट जाँचने वाला पेज खोलें: लिंक डालें और मीटर देखें कि वह कितना जोखिम भरा लगता है और क्यों।</span><span class="en">Open the website checker: paste the link and see how risky it looks, and why.</span></p>
+      <p><a class="ncg-btn" href="/checker/"><span class="hi">वेबसाइट जाँचें</span><span class="en">Check a website</span></a></p>
     </div>''')
     body.append('    <p class="stack-gap"><a class="ncg-btn" href="/if-scammed/"><span class="hi">ठगी हो गई है? ज़रूरी कदम</span><span class="en">Already scammed? The steps to take</span></a> '
                 '<a class="ncg-btn ncg-btn--ghost" href="/quiz/"><span class="hi">क्विज़ से खुद को जाँचें</span><span class="en">Test yourself with the quiz</span></a></p>')
@@ -1106,7 +1118,7 @@ def privacy_page():
     body.append('<section class="section">\n  <div class="ncg-container">')
     body.append('    <div class="section__head">\n      <p class="eyebrow">Privacy</p>')
     body.append('      <h1><span class="hi">%s</span><span class="en">%s</span></h1>' % (title_hi, title_en))
-    body.append('      <p class="lead-lg"><span class="hi">यह पेज बताता है कि साइट क्या सेव करती है और क्या नहीं। इसे आख़िरी बार 16 दिसंबर 2026 को लिखा गया था।</span><span class="en">This page says what the site saves and what it does not. It was last written on 16 December 2026.</span></p>')
+    body.append('      <p class="lead-lg"><span class="hi">यह पेज बताता है कि साइट क्या सेव करती है और क्या नहीं। इसे आख़िरी बार 22 दिसंबर 2026 को लिखा गया था।</span><span class="en">This page says what the site saves and what it does not. It was last written on 22 December 2026.</span></p>')
     body.append("    </div>")
     body.append('    <div class="stack">')
 
@@ -1116,7 +1128,7 @@ def privacy_page():
           <li><span class="hi">कोई खाता नहीं बनता, कोई लॉगिन नहीं है।</span><span class="en">No account is created and there is no login.</span></li>
           <li><span class="hi">कोई विज्ञापन, ट्रैकिंग या एनालिटिक्स नहीं है।</span><span class="en">No advertising, tracking or analytics.</span></li>
           <li><span class="hi">कोई कुकी नहीं सेट होती।</span><span class="en">No cookies are set.</span></li>
-          <li><span class="hi">सिर्फ़ एक चीज़ ब्राउज़र में रखी जाती है: आपकी भाषा की पसंद (हिंदी या English), ताकि अगली बार वही भाषा खुले। इसे ब्राउज़र की सेटिंग से कभी भी मिटाया जा सकता है।</span><span class="en">Only one thing is kept in your browser: your language choice (Hindi or English), so the same one opens next time. It can be cleared from your browser settings at any time.</span></li>
+          <li><span class="hi">दो चीज़ें ब्राउज़र में रखी जाती हैं: आपकी भाषा की पसंद (हिंदी या English), और वेबसाइट जाँचने वाले पेज पर देखे गए डोमेन के रजिस्ट्रेशन जवाब की 7 दिन की छोटी कॉपी। दोनों ब्राउज़र की सेटिंग से कभी भी मिटाई जा सकती हैं।</span><span class="en">Two things are kept in your browser: your language choice (Hindi or English), and a 7-day copy of registry answers for domains you checked on the website-checker page. Both can be cleared from your browser settings at any time.</span></li>
         </ul>
       </section>''')
 
@@ -1130,6 +1142,12 @@ def privacy_page():
     body.append('''      <section class="ncg-card">
         <h2><span class="hi">क्विज़, अभ्यास और चेकलिस्ट</span><span class="en">Quiz, practice and checklist</span></h2>
         <p><span class="hi">क्विज़ के जवाब, अभ्यास के निशान और चेकलिस्ट के टिक सिर्फ़ आपके ब्राउज़र में उसी पल रहते हैं। वे कहीं भेजे नहीं जाते, सेव नहीं होते, और पेज बंद करने पर मिट जाते हैं। कहीं कोई नाम, ईमेल या फ़ोन नंबर नहीं माँगा जाता।</span><span class="en">Quiz answers, practice marks and checklist ticks live only in your browser at that moment. They are not sent anywhere, not saved, and they clear when you close the page. No name, email or phone number is asked for anywhere.</span></p>
+      </section>''')
+
+    body.append('''      <section class="ncg-card" id="checker">
+        <h2><span class="hi">वेबसाइट जाँचने वाला पेज (/checker/)</span><span class="en">The website checker (/checker/)</span></h2>
+        <p><span class="hi">उस पेज पर जो लिंक आप डालते हैं, वह NCG के पास नहीं जाता और कहीं सेव नहीं होता। जाँच आपके ब्राउज़र में ही होती है। एक ही चीज़ बाहर जाती है: डोमेन का रजिस्ट्रेशन रिकॉर्ड पूछने के लिए सीधे उस रजिस्ट्री को अनुरोध जाता है (जैसे .com के लिए Verisign, .in के लिए NIXI), जिससे वह रजिस्ट्री आपका IP पता देख सकती है।</span><span class="en">The link you paste into that page does not reach NCG and is not saved anywhere; the check runs inside your browser. One thing does leave it: a request to the domain's registry (Verisign for .com, NIXI for .in and so on) to read the registration record, so that registry can see your IP address.</span></p>
+        <p><span class="hi">उस जवाब की एक छोटी कॉपी आपके ब्राउज़र में 7 दिन तक रखी जाती है, ताकि वही डोमेन दोबारा जाँचने पर रजिस्ट्री को फिर सवाल न जाए। यह कॉपी किसी और काम नहीं आती और ब्राउज़र का डेटा साफ़ करने पर मिट जाती है। भाषा की पसंद की तरह यह भी सिर्फ़ आपके ब्राउज़र में है।</span><span class="en">A short copy of that answer is kept in your browser for 7 days, so checking the same domain again does not ask the registry a second time. That copy is used for nothing else and clears with your browser data. Like the language choice, it lives only in your browser.</span></p>
       </section>''')
 
     body.append('''      <section class="ncg-card">
@@ -1161,6 +1179,7 @@ def privacy_page():
           <li><span class="hi"><strong>NCG सरकारी संस्था नहीं है।</strong> यह किसी विभाग, पुलिस, बैंक, नियामक या आधिकारिक शिकायत पोर्टल से जुड़ा नहीं है और कोई शिकायत दर्ज नहीं करता।</span><span class="en"><strong>NCG is not a government body.</strong> It is not connected to any department, police unit, bank, regulator or official complaint portal, and it files no complaints.</span></li>
           <li><span class="hi">यहाँ दी जानकारी सिर्फ़ जागरूकता के लिए है, कानूनी या पेशेवर सलाह नहीं।</span><span class="en">The information here is for awareness only and is not legal or professional advice.</span></li>
           <li><span class="hi">शिकायत करने से पैसा वापस मिलने की गारंटी नहीं होती।</span><span class="en">Reporting does not guarantee that money comes back.</span></li>
+          <li><span class="hi"><strong>वेबसाइट जाँचने वाला मीटर सिर्फ़ अंदाज़ा देता है।</strong> वह किसी वेबसाइट के बारे में गारंटी, प्रमाण या फ़ैसला नहीं है और कानूनी या पेशेवर सलाह नहीं। स्कोर के आधार पर लिया गया कोई भी फ़ैसला उपयोगकर्ता का अपना फ़ैसला है और उसकी ज़िम्मेदारी भी उसी की है। NCG किसी साइट को सुरक्षित या ठगी का दर्जा नहीं देता।</span><span class="en"><strong>The website checker gives an indicative score only.</strong> It is not a guarantee, a proof or a verdict about any website, and it is not legal or professional advice. Any decision taken on the result is the user's own, and so is its responsibility. NCG does not certify any site as safe, or declare any site a scam.</span></li>
           <li><span class="hi">नंबर और नियम बदलते रहते हैं, इसलिए हर पेज पर आख़िरी जाँच की तारीख दी जाती है और शिकायत से पहले आधिकारिक साइट देखने को कहा जाता है।</span><span class="en">Numbers and rules change, so every page carries a last-checked date and asks you to confirm on the official site before you act.</span></li>
         </ul>
       </section>''')
@@ -1325,6 +1344,7 @@ def helpline_page():
 
 def sitemap():
     urls = [("/", MODIFIED), ("/1930/", MODIFIED), ("/scams/", MODIFIED), (" /if-scammed/".strip(), MODIFIED),
+            ("/checker/", MODIFIED),
             ("/about/", MODIFIED), ("/help/", MODIFIED), ("/quiz/", MODIFIED),
             ("/practice/", MODIFIED), ("/checklist/", MODIFIED),
             ("/privacy/", MODIFIED), ("/profile/", MODIFIED)]
@@ -1369,11 +1389,186 @@ def main():
     write("quiz/index.html", quiz_page())
     write("practice/index.html", practice_page())
     write("checklist/index.html", checklist_page())
+    write("checker/index.html", checker_page())
     write("privacy/index.html", privacy_page())
     write("profile/index.html", profile_page())
     write("sitemap.xml", sitemap())
     stamp_index()
     prune_assets()
+
+
+# --------------------------------------------------------------------------
+# Website checker (/checker/)
+# --------------------------------------------------------------------------
+
+# Registries the page's script is allowed to ask (connect-src). One entry per
+# RDAP server used in _tools/checker.js; keep the two lists in step.
+CHECKER_HOSTS = [
+    "https://rdap.verisign.com", "https://rdap.nixiregistry.in",
+    "https://rdap.publicinterestregistry.org", "https://rdap.identitydigital.services",
+    "https://rdap.centralnic.com", "https://rdap.zdnsgtld.com", "https://rdap.radix.host",
+    "https://rdap.gmoregistry.net", "https://rdap.nic.club", "https://rdap.nic.biz",
+    "https://rdap.nic.vip", "https://rdap.nic.win", "https://rdap.nic.work",
+    "https://rdap.nic.loan", "https://rdap.nic.bid", "https://rdap.nic.buzz",
+    "https://rdap.registry.click", "https://rdap.registry.cloud", "https://rdap.registry.bar",
+    "https://rdap.uniregistry.net", "https://rdap.nominet.uk",
+    "https://pubapi.registry.google", "https://rdap.ca.fury.ca",
+    "https://rdap.cctld.au", "https://rdap.sgnic.sg",
+]
+
+
+def _tools_file(name):
+    with open(os.path.join(ROOT, "_tools", name), encoding="utf-8") as fh:
+        return fh.read()
+
+
+def checker_page():
+    path = "/checker/"
+    title_hi = "वेबसाइट जाँचें: यह लिंक ठगी जैसा है या नहीं?"
+    title_en = "Check a website: does this link look like a scam?"
+    desc = ("कोई भी वेबसाइट का लिंक डालें और मीटर देखें: डोमेन कितना पुराना है, नाम किसी बैंक या कंपनी जैसा है, "
+            "सस्ता डोमेन है या नहीं, और लिंक की बनावट क्या कहती है। यह सिर्फ़ अंदाज़ा है, पक्का फ़ैसला नहीं।")
+    trail = [("/", "होम", "Home"), (None, "वेबसाइट जाँचें", "Website checker")]
+
+    css = _tools_file("checker.css")
+    js = _tools_file("checker.js")
+
+    body = []
+    body.append(breadcrumb(trail))
+    body.append('<section class="section section--tight" id="check">\n  <div class="ncg-container">')
+    body.append('    <div class="section__head">\n      <p class="eyebrow">NCG-07 · लिंक जाँच / Link check</p>')
+    body.append('      <h1><span class="hi">%s</span><span class="en">%s</span></h1>' % (title_hi, title_en))
+    body.append('      <p class="lead-lg"><span class="hi">जो लिंक SMS, WhatsApp, ईमेल या किसी कॉल से मिला है, उसे नीचे डालें। मीटर 0 से 100 तक नंबर देगा और साथ में बताएगा कि यह नंबर किन बातों से बना है। यह सिर्फ़ एक अंदाज़ा है, किसी साइट के बारे में पक्का फ़ैसला नहीं।</span><span class="en">Paste a link you got by SMS, WhatsApp, email or a call. The meter gives a number from 0 to 100 and shows what the number is built from. It is an estimate only, never a verdict about a website.</span></p>')
+    body.append("    </div>")
+
+    body.append('''    <div class="ncg-card ck" id="ck">
+      <form class="ck__form" id="ck-form" novalidate>
+        <label class="ck__label" for="ck-input"><span class="hi">वेबसाइट का लिंक</span><span class="en">Website link</span></label>
+        <div class="ck__row">
+          <input class="ck__input" id="ck-input" name="url" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="ck-hint" placeholder="https://example.com/page   ·   sbi-kyc-update.top">
+          <button class="ncg-btn" type="submit" id="ck-go"><span class="hi">जाँचें</span><span class="en">Check</span></button>
+        </div>
+        <p class="ck__hint" id="ck-hint"><span class="hi">लिंक चिपकाएँ (Ctrl+V)। पूरा मैसेज भी चलेगा: उसमें से पहला लिंक खुद निकाल लिया जाएगा।</span><span class="en">Paste the link (Ctrl+V). A whole forwarded message works too: the first link in it is picked out.</span></p>
+        <p class="ck__err" id="ck-error" role="alert" hidden></p>
+        <div class="ck__examples">
+          <span><span class="hi">उदाहरण:</span><span class="en">Examples:</span></span>
+          <button class="chip" type="button" data-ck-example="https://cybernischaya.github.io/"><span class="hi">भरोसेमंद लिंक</span><span class="en">A known link</span></button>
+          <button class="chip" type="button" data-ck-example="http://192.168.1.1/login"><span class="hi">IP वाला लिंक</span><span class="en">A bare-IP link</span></button>
+          <button class="chip" type="button" data-ck-example="https://sbi-kyc-update.top/"><span class="hi">बैंक जैसा नाम</span><span class="en">A bank-shaped name</span></button>
+        </div>
+      </form>
+
+      <div class="ck__result" id="ck-result" hidden>
+        <div class="meter" id="ck-meter" data-band="low">
+          <svg viewBox="0 0 240 140" aria-hidden="true" focusable="false">
+            <path class="meter__track" d="M20 124 A100 100 0 0 1 220 124"/>
+            <path class="meter__band meter__band--ok" d="M20 124 A100 100 0 0 1 30.9 78.6"/>
+            <path class="meter__band meter__band--caution" d="M30.9 78.6 A100 100 0 0 1 74.6 34.9"/>
+            <path class="meter__band meter__band--susp" d="M74.6 34.9 A100 100 0 0 1 150.9 28.9"/>
+            <path class="meter__band meter__band--high" d="M150.9 28.9 A100 100 0 0 1 220 124"/>
+            <g class="meter__needle" id="ck-needle" style="transform:rotate(-90deg)">
+              <line x1="120" y1="124" x2="120" y2="64"/>
+            </g>
+            <circle class="meter__hub" cx="120" cy="124" r="7"/>
+          </svg>
+          <p class="meter__value"><span id="ck-score">0</span><span class="meter__of">/100</span></p>
+        </div>
+        <div class="ck__verdict">
+          <p class="ck__band" id="ck-band" data-band="low"></p>
+          <p class="ck__sub" id="ck-sub"></p>
+        </div>
+        <ul class="ck__signals" id="ck-signals"></ul>
+        <p class="ck__facts" id="ck-facts"></p>
+        <p class="ck__pending" id="ck-pending" hidden></p>
+        <p class="ck__again"><button class="ncg-btn ncg-btn--secondary" type="button" id="ck-again"><span class="hi">दूसरा लिंक जाँचें</span><span class="en">Check another link</span></button></p>
+        <p class="ck__live" id="ck-live" role="status" aria-live="polite"></p>
+      </div>
+    </div>
+
+    <p class="form-note" style="margin-top:var(--ncg-space-4)"><span class="hi">नंबर 0 होने का मतलब "यह साइट सुरक्षित है" नहीं है। नंबर 100 का मतलब भी यह नहीं कि साइट पर मुक़दमा चल रहा है। मीटर सिर्फ़ बताता है कि लिंक कितना जोखिम भरा दिखता है।</span><span class="en">A score of 0 does not mean "this site is safe", and 100 does not mean a case has been filed against it. The meter only says how risky the link looks.</span></p>''')
+    body.append("  </div>\n</section>")
+
+    # What the meter looks at
+    body.append('<section class="section section--sunken">\n  <div class="ncg-container">')
+    body.append('    <div class="section__head">\n      <h2><span class="hi">मीटर किन बातों पर नंबर देता है</span><span class="en">What the meter scores</span></h2>')
+    body.append('      <p><span class="hi">हर बात का अपना थोड़ा नंबर है, और सब जोड़कर 100 तक स्कोर बनता है। कौन-सी बात कितना जोड़ती है, वह नतीजे में हर पंक्ति के आगे + के साथ दिखता है।</span><span class="en">Each point below adds to a score out of 100. The result shows how much each one added, next to a + sign.</span></p>\n    </div>')
+    body.append('    <div class="card-grid">')
+    cards = [
+        ("डोमेन कितना पुराना है",
+         "रजिस्ट्री (RDAP) से सीधे रजिस्ट्रेशन की तारीख पढ़ी जाती है। कुछ हफ़्ते पुराना डोमेन सबसे बड़ा संकेत है।",
+         "How old the domain is",
+         "The registration date is read straight from the registry (RDAP). A domain a few weeks old is the strongest single sign."),
+        ("नाम में बैंक या कंपनी का नाम",
+         "sbi, paytm, irctc, amazon जैसे नाम अगर पते में हैं पर डोमेन उसी कंपनी का नहीं है, तो यह ठगी का सबसे आम तरीका है।",
+         "A bank or brand name inside the address",
+         "If a name like sbi, paytm, irctc or amazon appears in the address but the domain is not that company's, that is the most common impersonation trick."),
+        ("डोमेन का अंत",
+         ".xyz, .top, .icu जैसे सस्ते सफ़िक्स ठगी में ज़्यादा दिखते हैं। इसका मतलब हर ऐसी साइट ठगी नहीं।",
+         "The domain ending",
+         "Cheap suffixes such as .xyz, .top and .icu show up more often in scams. It does not make every such site a scam."),
+        ("HTTPS या सिर्फ़ http",
+         "http वाला लिंक एन्क्रिप्टेड नहीं होता। पर HTTPS का ताला भी ईमानदारी की गारंटी नहीं: ठगी वाली साइटों पर भी ताला दिखता है।",
+         "HTTPS or plain http",
+         "An http link is not encrypted. But the HTTPS padlock is not proof of honesty either: scam sites carry it too."),
+        ("लिंक की बनावट",
+         "सीधा IP नंबर, पते में @, कई हाइफ़न, फ़ाइल डाउनलोड (.apk, .zip), या कहीं और भेजने वाला पैरामीटर।",
+         "How the link is built",
+         "A bare IP number, an @ inside the address, many hyphens, a file download (.apk, .zip), or a parameter that forwards you elsewhere."),
+        ("छोटे और मुफ़्त लिंक",
+         "bit.ly जैसे छोटे लिंक असली पता छिपाते हैं, और मुफ़्त होस्टिंग पर कोई भी मिनटों में साइट बना सकता है।",
+         "Short links and free hosting",
+         "Short links such as bit.ly hide the real address, and anyone can put a site on free hosting in minutes."),
+    ]
+    for hi_t, hi_p, en_t, en_p in cards:
+        body.append('      <article class="ncg-card">\n        <h3><span class="hi">%s</span><span class="en">%s</span></h3>\n        <p><span class="hi">%s</span><span class="en">%s</span></p>\n      </article>' % (hi_t, en_t, hi_p, en_p))
+    body.append("    </div>")
+    body.append("  </div>\n</section>")
+
+    # What it cannot see
+    body.append('<section class="section">\n  <div class="ncg-container">')
+    body.append('    <div class="section__head">\n      <h2><span class="hi">मीटर क्या नहीं देख सकता</span><span class="en">What the meter cannot see</span></h2>\n    </div>')
+    body.append('''    <div class="ncg-card">
+      <ul class="neverlist">
+        <li><span class="hi"><strong>साइट का कंटेंट।</strong> नकली पेज बिल्कुल असली जैसा दिख सकता है। मीटर पेज नहीं खोलता, सिर्फ़ पता पढ़ता है।</span><span class="en"><strong>The page itself.</strong> A fake page can look exactly like the real one. The meter never opens the page, it only reads the address.</span></li>
+        <li><span class="hi"><strong>हैक हुई असली साइट।</strong> किसी जानी-पहचानी कंपनी की साइट भी हैक हो सकती है, और तब भी पता असली ही दिखेगा।</span><span class="en"><strong>A hacked real site.</strong> A known company's own site can be compromised, and the address will still look genuine.</span></li>
+        <li><span class="hi"><strong>नई पर ईमानदार साइट।</strong> नए डोमेन पर नंबर अपने आप बढ़ जाता है, इसलिए नई दुकान या नई कंपनी को यह मीटर ज़्यादा जोखिम भरा दिखा सकता है।</span><span class="en"><strong>A new but honest site.</strong> A new domain raises the number by itself, so a new shop or a new company can look riskier than it is.</span></li>
+        <li><span class="hi"><strong>सामान या सेवा असली है या नहीं।</strong> साइट ठीक दिखे तो भी पहली बार पैसा देने से पहले सोचें।</span><span class="en"><strong>Whether the goods or the service are real.</strong> Even on a clean-looking site, think before paying for the first time.</span></li>
+      </ul>
+    </div>''')
+    body.append("  </div>\n</section>")
+
+    # What to do
+    body.append('<section class="section section--sunken">\n  <div class="ncg-container">')
+    body.append('    <div class="section__head">\n      <h2><span class="hi">मीटर जोखिम दिखाए तो क्या करें</span><span class="en">If the meter shows risk, do this</span></h2>\n    </div>')
+    body.append('''    <div class="ncg-card">
+      <ol>
+        <li><span class="hi"><strong>लिंक न खोलें।</strong> जिस काम के लिए लिंक आया है, वह काम बैंक या कंपनी के अपने ऐप से करें, लिंक से नहीं।</span><span class="en"><strong>Do not open the link.</strong> Do that work in the bank's or the company's own app instead of through a link.</span></li>
+        <li><span class="hi"><strong>कुछ भी न भरें।</strong> OTP, UPI PIN, कार्ड नंबर, CVV, आधार या पासवर्ड किसी लिंक वाले पेज पर कभी न डालें।</span><span class="en"><strong>Fill in nothing.</strong> Never put an OTP, UPI PIN, card number, CVV, Aadhaar or password into a page a link took you to.</span></li>
+        <li><span class="hi"><strong>भेजने वाले से दूसरे रास्ते पुष्टि करें।</strong> जिसने लिंक भेजा है, उसे उसी चैट में जवाब देकर नहीं, बल्कि जाने-पहचाने नंबर पर कॉल करके पूछें।</span><span class="en"><strong>Confirm with the sender another way.</strong> Ask on a number you already know, not by replying in the same chat.</span></li>
+        <li><span class="hi"><strong>पैसा कट गया हो तो देर न करें।</strong> पहले <a href="tel:1930">1930</a> पर कॉल करें, फिर बैंक को बताएँ और <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a> पर शिकायत पूरी करें। पूरा क्रम <a href="/if-scammed/">इस पेज</a> पर है।</span><span class="en"><strong>If money has gone, do not wait.</strong> Call <a href="tel:1930">1930</a> first, tell your bank, then complete the complaint on <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener noreferrer">cybercrime.gov.in</a>. The full order is on <a href="/if-scammed/">this page</a>.</span></li>
+        <li><span class="hi"><strong>शक हो तो भेज दें।</strong> लिंक की फ़ोटो या पता NCG को <a href="/#contact">संपर्क फ़ॉर्म</a> से भेजें। OTP या PIN कभी न भेजें।</span><span class="en"><strong>Unsure? Send it to NCG.</strong> Send a screenshot or the address through the <a href="/#contact">contact form</a>. Never send an OTP or a PIN.</span></li>
+      </ol>
+    </div>''')
+    body.append("  </div>\n</section>")
+
+    # Terms / disclaimer
+    body.append('<section class="section">\n  <div class="ncg-container">')
+    body.append('''    <div class="ncg-card ncg-card--plain">
+      <h2><span class="hi">ज़रूरी बात (अस्वीकरण)</span><span class="en">The important part (disclaimer)</span></h2>
+      <p><span class="hi">यह मीटर सिर्फ़ अंदाज़ा देता है। यह किसी वेबसाइट के बारे में गारंटी, प्रमाण या फ़ैसला नहीं है, और कानूनी या पेशेवर सलाह भी नहीं। स्कोर के आधार पर कोई भी फ़ैसला लेना आपका अपना फ़ैसला है, और उसकी ज़िम्मेदारी भी आपकी है। NCG किसी साइट को "सुरक्षित" या "ठगी" का दर्जा नहीं देता।</span><span class="en">This meter gives an indicative score only. It is not a guarantee, a proof or a verdict about any website, and it is not legal or professional advice. Any decision you take on the result is your own, and so is its responsibility. NCG does not certify any site as safe, or declare any site a scam.</span></p>
+      <p><span class="hi">यही बात साइट की शर्तों और निजता नीति में भी लिखी है: <a href="/privacy/">निजता और अस्वीकरण</a>।</span><span class="en">The same wording sits in the site's terms and privacy page: <a href="/privacy/">Privacy and disclaimer</a>.</span></p>
+      <p><span class="hi">जाँच के समय आपका लिंक NCG के पास नहीं जाता। सिर्फ़ डोमेन का रजिस्ट्रेशन रिकॉर्ड सीधे रजिस्ट्री से पूछा जाता है, और वह जवाब 7 दिन तक आपके ब्राउज़र में रखा जाता है ताकि बार-बार वही सवाल न जाए।</span><span class="en">Your link does not go to NCG. Only the domain's registration record is asked for, straight from the registry, and that answer is kept in your browser for 7 days so the same question is not asked again.</span></p>
+      <p>''' + reviewed_line() + '''</p>
+    </div>''')
+    body.append("  </div>\n</section>")
+
+    return (head(title_hi, title_en, desc, path, "/checker/",
+                 extra_head=JS_UI + "<style>\n" + css + "\n</style>\n",
+                 trail=trail, article=True,
+                 title_tag="वेबसाइट स्कैम चेकर: लिंक जाँचें | NCG",
+                 extra_connect=CHECKER_HOSTS)
+            + "\n".join(body)
+            + footer("<script>\n" + js + "\n</script>"))
 
 
 if __name__ == "__main__":
