@@ -1031,13 +1031,13 @@ html:not(.js-ui) .train__signs, html:not(.js-ui) .train__foot { display: none; }
   }
 }
 
-/* ---------- Eight nav items on a narrow desktop ----------
-   The site has eight menu items since the website checker was added. Between
-   the hamburger breakpoint (900px) and a full desktop width they used to wrap
-   onto a second line, which pushed the header taller for no reason. Below
-   1180px the items take less side padding and no gap, which fits all eight on
-   one line while keeping every tap target at its normal height. */
-@media (min-width: 901px) and (max-width: 1180px) {
+/* ---------- Eight nav items on a desktop ----------
+   The site has eight menu items since the website checker was added, and the
+   header container is capped at 1088px, so the menu is squeezed on every
+   desktop width, not only on small laptops. From the hamburger breakpoint up,
+   the items take less side padding and no gap: all eight fit on one line and
+   every tap target keeps its normal height. */
+@media (min-width: 901px) {
   .site-nav__list { gap: 0; }
   .site-nav__link { padding-inline: var(--ncg-space-1); }
 }
