@@ -1030,3 +1030,14 @@ html:not(.js-ui) .train__signs, html:not(.js-ui) .train__foot { display: none; }
     to   { transform: translateY(-10px); }
   }
 }
+
+/* ---------- Eight nav items on a desktop ----------
+   The site has eight menu items since the website checker was added, and the
+   header container is capped at 1088px, so the menu is squeezed on every
+   desktop width, not only on small laptops. From the hamburger breakpoint up,
+   the items take less side padding and no gap: all eight fit on one line and
+   every tap target keeps its normal height. */
+@media (min-width: 901px) {
+  .site-nav__list { gap: 0; }
+  .site-nav__link { padding-inline: var(--ncg-space-1); }
+}
