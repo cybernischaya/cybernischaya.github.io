@@ -13,3 +13,8 @@
 - [क्विज़ / Quiz](https://cybernischaya.github.io/quiz/): 12 सवाल, हर जवाब के साथ कारण; कोई नाम नहीं माँगा जाता और कुछ सेव नहीं होता।
 - [अभ्यास / Practice](https://cybernischaya.github.io/practice/): चार नकली संदेश, अभ्यास के लिए; ख़तरे के संकेत पहचानें।
 - [चेकलिस्ट / Checklist](https://cybernischaya.github.io/checklist/): छापने लायक सुरक्षा चेकलिस्ट, कुछ भी सेव नहीं होता।
+
+## संस्थापक / Founder
+
+- हरिओम मिश्रा (Hariom Mishra) — निश्चय साइबर गार्जियन्स के संस्थापक, जुलाई 2024 से। बलिया, उत्तर प्रदेश से। 2026 में गवर्नमेंट पॉलिटेक्निक जिगिरसांद, बलिया से मैकेनिकल इंजीनियरिंग (मेंटेनेंस) में डिप्लोमा; अब IET, डीडीयू गोरखपुर विश्वविद्यालय में बी.टेक मैकेनिकल इंजीनियरिंग (दूसरा वर्ष, लेटरल एंट्री), ग्रेजुएशन 2029।
+- Founder of Nischaya Cyber Guardians since July 2024. Diploma in Mechanical Engineering (Maintenance), Government Polytechnic Jigirsand, Ballia (2026); now in the second year of B.Tech Mechanical Engineering at IET, DDU Gorakhpur University (lateral entry), graduating in 2029.
