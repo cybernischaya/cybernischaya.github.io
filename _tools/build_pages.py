@@ -1078,7 +1078,7 @@ def profile_page():
     path = "/profile/"
     title_hi = "हरिओम, संस्थापक"
     title_en = "Hariom, founder"
-    desc = "हरिओम: निश्चय साइबर गार्जियन्स के संस्थापक। NCG जुलाई 2024 में शुरू हुआ। पहचान, काम और LinkedIn, Instagram व GitHub के लिंक।"
+    desc = "हरिओम मिश्रा: निश्चय साइबर गार्जियन्स (NCG) के संस्थापक, जुलाई 2024 से। मैकेनिकल इंजीनियरिंग के छात्र, IET डीडीयू गोरखपुर विश्वविद्यालय (2029)। पहचान, काम और LinkedIn, Instagram व GitHub के लिंक।"
     body = []
     body.append(breadcrumb([("/", "होम", "Home"), (None, "हरिओम", "Hariom")]))
     body.append('<section class="section">\n  <div class="ncg-container">')
@@ -1091,9 +1091,10 @@ def profile_page():
         <h1>Hariom</h1>
         <p class="profile__role"><span class="hi">संस्थापक, निश्चय साइबर गार्जियन्स</span><span class="en">Founder, Nischaya Cyber Guardians</span></p>
         <p><span class="hi">निश्चय साइबर गार्जियन्स (NCG) जुलाई 2024 में शुरू हुआ, और इसे हरिओम चलाते हैं। यह एक मुफ़्त जागरूकता पहल है: साइबर ठगियाँ आसान भाषा में समझाना, और ठगी हो जाने पर आधिकारिक शिकायत तक का सही रास्ता बताना।</span><span class="en">Nischaya Cyber Guardians (NCG) started in July 2024 and is run by Hariom. It is a free awareness initiative: scams explained in plain language, and the right route to an official complaint if a fraud has already happened.</span></p>
+        <p><span class="hi">हरिओम मिश्रा बलिया, उत्तर प्रदेश से हैं। उन्होंने 2026 में गवर्नमेंट पॉलिटेक्निक जिगिरसांद, बलिया से मैकेनिकल इंजीनियरिंग (मेंटेनेंस) में डिप्लोमा किया, और अब IET, डीडीयू गोरखपुर विश्वविद्यालय में बी.टेक मैकेनिकल इंजीनियरिंग के दूसरे वर्ष में हैं (लेटरल एंट्री से 2026 में शुरू); ग्रेजुएशन 2029 में।</span><span class="en">Hariom Mishra is from Ballia, Uttar Pradesh. He completed a diploma in Mechanical Engineering (Maintenance) at Government Polytechnic Jigirsand, Ballia in 2026, and is now in the second year of B.Tech Mechanical Engineering at IET, DDU Gorakhpur University (joined in 2026 through lateral entry), graduating in 2029.</span></p>
         <p><span class="hi">यहाँ के पेज वह खुद लिखते और जाँचते हैं: हर नंबर और नियम आधिकारिक साइट पर देखकर, और हर पेज पर जाँच की तारीख के साथ। कोई गलती दिखे तो सुधारते भी हैं।</span><span class="en">He writes and checks the pages here himself, confirming each number and rule on the official site and putting a checked date on every page. When a mistake is pointed out, he corrects it.</span></p>
         <ul class="profile__links">
-          <li><a class="ncg-btn ncg-btn--secondary" href="https://www.linkedin.com/in/hariom-mishra-7a09a0447" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+          <li><a class="ncg-btn ncg-btn--secondary" href="https://www.linkedin.com/in/hariom-mishra-iet/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
           <li><a class="ncg-btn ncg-btn--secondary" href="https://www.instagram.com/hariom_ietg/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
           <li><a class="ncg-btn ncg-btn--secondary" href="https://github.com/cybernischaya" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         </ul>
@@ -1101,7 +1102,7 @@ def profile_page():
     </div>''')
     body.append("  </div>\n</section>")
     person = '''<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"Person","name":"Hariom","jobTitle":"Founder","url":"https://cybernischaya.github.io/profile/","image":"https://cybernischaya.github.io/assets/img/hariom-800.jpg","worksFor":{"@type":"Organization","name":"Nischaya Cyber Guardians","url":"https://cybernischaya.github.io/"},"sameAs":["https://www.linkedin.com/in/hariom-mishra-7a09a0447","https://www.instagram.com/hariom_ietg/","https://github.com/cybernischaya"]}
+{"@context":"https://schema.org","@type":"Person","name":"Hariom Mishra","alternateName":"Hariom","jobTitle":"Founder","description":"Founder of Nischaya Cyber Guardians (NCG), a free bilingual cyber-safety awareness initiative started in July 2024. Mechanical engineering student: diploma in Mechanical Engineering (Maintenance) from Government Polytechnic Jigirsand, Ballia (2026); now in the second year of B.Tech Mechanical Engineering at IET, DDU Gorakhpur University, graduating in 2029.","url":"https://cybernischaya.github.io/profile/","image":"https://cybernischaya.github.io/assets/img/hariom-800.jpg","worksFor":{"@type":"Organization","name":"Nischaya Cyber Guardians","url":"https://cybernischaya.github.io/","foundingDate":"2024-07"},"alumniOf":{"@type":"CollegeOrUniversity","name":"Government Polytechnic Jigirsand, Ballia"},"affiliation":{"@type":"CollegeOrUniversity","name":"Institute of Engineering and Technology, Deen Dayal Upadhyay Gorakhpur University"},"knowsAbout":["Cyber safety awareness","Online fraud prevention"],"sameAs":["https://www.linkedin.com/in/hariom-mishra-iet/","https://www.instagram.com/hariom_ietg/","https://github.com/cybernischaya"]}
 </script>\n'''
     return (head(title_hi, title_en, desc, path, "/profile/", jsonld=person,
                  title_tag="हरिओम मिश्रा: NCG के संस्थापक")
