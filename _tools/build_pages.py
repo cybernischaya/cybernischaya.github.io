@@ -425,12 +425,12 @@ def sources_block(sources):
     return "<ul>\n            %s\n          </ul>" % "\n            ".join(rows)
 
 
-def reviewed_line():
+def reviewed_line(hi=None, en=None):
     return ('<p class="form-note"><span class="hi">आख़िरी बार जाँचा गया: %s। नियम और नंबर बदल सकते हैं, '
             'इसलिए शिकायत से पहले आधिकारिक साइट पर मौजूदा जानकारी देख लें।</span>'
             '<span class="en">Last reviewed: %s. Rules and numbers can change, so check the current '
             'instructions on the official site before you act.</span></p>'
-            % (LAST_REVIEWED_HI, LAST_REVIEWED_EN))
+            % (hi or LAST_REVIEWED_HI, en or LAST_REVIEWED_EN))
 
 
 def write(path, html):
@@ -629,9 +629,9 @@ def if_scammed():
          "Avoid \"we will recover your money\" agents",
          "Most callers claiming to be cyber cell, a lawyer or a recovery agent are a second scam. Verify through the police station or 1930 before paying anyone."),
         ("अपना हक़ जानें (RBI के नियम)",
-         "कौन सा नियम लागू है यह लेन-देन की तारीख़ तय करती है। 31 दिसंबर 2026 तक के लेन-देन पर 2017 का सर्कुलर: 3 कार्य दिवस में बताने पर ज़िम्मेदारी शून्य, 4 से 7 दिन में सीमित, 7 दिन के बाद बैंक की नीति। 1 जनवरी 2027 से: 5 कैलेंडर दिन में बताने पर ज़िम्मेदारी शून्य, और लापरवाही की हालत में छोटे नुकसान पर मुआवज़ा भी। पूरा ब्यौरा होम पेज पर है।",
+         "कौन सा नियम लागू है यह लेन-देन की तारीख़ तय करती है, और बचाव इस पर भी निर्भर है कि गलती किसकी थी। 31 दिसंबर 2026 तक के लेन-देन पर 2017 का सर्कुलर: ज़िम्मेदारी शून्य तभी जब गलती बैंक की हो, या गड़बड़ी सिस्टम में कहीं और हो और आपने बैंक का संदेश मिलने के 3 कार्य दिवस के अंदर बता दिया हो। 4 से 7 कार्य दिवस में बताने पर ज़िम्मेदारी सीमित रहती है (खाते के हिसाब से ₹5,000, ₹10,000 या ₹25,000 तक), और 7 कार्य दिवस के बाद बैंक की बोर्ड-स्वीकृत नीति लागू होती है। 1 जनवरी 2027 से: गलती बैंक की हो तो ज़िम्मेदारी शून्य; गड़बड़ी सिस्टम में कहीं और हो तो लेन-देन की तारीख़ से 5 कैलेंडर दिन के अंदर बताने पर शून्य, 5 दिन के बाद बैंक की नीति। लापरवाही आपकी हो तो छोटे नुकसान (₹50,000 तक) का मुआवज़ा सिर्फ़ व्यक्ति या एकल स्वामी (sole proprietor) ग्राहक को मिल सकता है, और सिर्फ़ 31 दिसंबर 2027 तक हुई ठगी पर। बैंक को तुरंत बताएँ, देर करने से बचाव घटता है। पूरा ब्यौरा होम पेज पर है।",
          "Know your rights (RBI rules)",
-         "Which rule applies depends on the date of the transaction. Up to 31 December 2026 the 2017 circular applies: report within 3 working days for zero liability, 4 to 7 days for a cap, and after 7 days the bank's policy. From 1 January 2027: zero liability if you report within 5 calendar days, plus compensation for a small loss even where you were negligent. The full detail is on the home page."),
+         "Which rule applies depends on the date of the transaction, and how far it protects you depends on who was at fault. Up to 31 December 2026 the 2017 circular applies: liability is zero only if the fault was the bank's, or if the deficiency lay elsewhere in the system and you told the bank within 3 working days of its message. Reporting in 4 to 7 working days caps your liability (₹5,000, ₹10,000 or ₹25,000 depending on the account), and after 7 working days the bank's Board-approved policy applies. From 1 January 2027: zero liability if the fault was the bank's; where the deficiency lay elsewhere, zero liability only if you reported within 5 calendar days of the transaction, and after 5 days the bank's policy applies. Where the negligence was yours, compensation for a small loss (up to ₹50,000) is available only to an individual or sole-proprietor customer, and only for frauds occurring up to 31 December 2027. Notify your bank immediately; the longer you wait, the less protection you have. The full detail is on the home page."),
     ]
     for hi_t, hi_p, en_t, en_p in steps:
         body.append('          <li><h3><span class="hi">%s</span><span class="en">%s</span></h3><p><span class="hi">%s</span><span class="en">%s</span></p></li>'
@@ -667,7 +667,8 @@ def if_scammed():
                     ("cybercrime.gov.in FAQ (112, 181 और 1930)", "cybercrime.gov.in FAQ (112, 181 and 1930)", "https://cybercrime.gov.in/Webform/Accept.aspx/FAQ.aspx"),
                     ("CSIR-NAL, Cyber Jaagrookta (1930 का 24x7 चालू रहना)", "CSIR-NAL, Cyber Jaagrookta (1930 runs 24x7)", "https://www.nal.res.in/en/cyber-jagrookta"),
                     ("RBI, Limiting Liability of Customers in Unauthorised Electronic Banking Transactions", "RBI, Limiting Liability of Customers in Unauthorised Electronic Banking Transactions", "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=11040"),
-                ]), reviewed_line()))
+                    ("RBI (Commercial Banks – Responsible Business Conduct) Third Amendment Directions, 2026 (1 जनवरी 2027 से)", "RBI (Commercial Banks – Responsible Business Conduct) Third Amendment Directions, 2026 (from 1 January 2027)", "https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13543"),
+                ]), reviewed_line("28 दिसंबर 2026", "28 December 2026")))
     body.append("    </div>")
     body.append("  </div>\n</section>")
     return (head(title_hi, title_en, desc, path, "/if-scammed/", trail=trail,
@@ -1574,3 +1575,4 @@ def checker_page():
 
 if __name__ == "__main__":
     main()
+
